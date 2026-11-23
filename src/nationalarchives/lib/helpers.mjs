@@ -89,25 +89,35 @@ export const updateTimeElement = ($el) => {
   }
 };
 
+const tableWrappersWithTabindex = new WeakSet();
+
 export const checkTableForScroll = ($tableWrapper) => {
   const $caption = $tableWrapper.querySelector("caption");
   if (!($tableWrapper.dataset.tableScrollInitialised === "true")) {
+    /* eslint-disable-next-line no-magic-numbers */
+    if ($tableWrapper.hasAttribute("tabindex") && $tableWrapper.tabIndex >= 0) {
+      tableWrappersWithTabindex.add($tableWrapper);
+    }
     if ($caption && !$caption.id) {
       $caption.id = `table-caption-${uuidv4()}`;
     }
     $tableWrapper.dataset.tableScrollInitialised = "true";
   }
   if ($tableWrapper.scrollWidth > $tableWrapper.clientWidth) {
-    $tableWrapper.setAttribute("tabindex", "0");
-    $tableWrapper.setAttribute("role", "region");
-    if ($caption) {
-      $tableWrapper.setAttribute("aria-labelledby", $caption.id);
+    if (!tableWrappersWithTabindex.has($tableWrapper)) {
+      $tableWrapper.setAttribute("tabindex", "0");
+      $tableWrapper.setAttribute("role", "region");
+      if ($caption) {
+        $tableWrapper.setAttribute("aria-labelledby", $caption.id);
+      }
     }
     $tableWrapper.classList.add("tna-table-wrapper--scroll");
   } else {
-    $tableWrapper.removeAttribute("tabindex");
-    $tableWrapper.removeAttribute("role");
-    $tableWrapper.removeAttribute("aria-labelledby");
+    if (!tableWrappersWithTabindex.has($tableWrapper)) {
+      $tableWrapper.removeAttribute("tabindex");
+      $tableWrapper.removeAttribute("role");
+      $tableWrapper.removeAttribute("aria-labelledby");
+    }
     $tableWrapper.classList.remove("tna-table-wrapper--scroll");
   }
 };

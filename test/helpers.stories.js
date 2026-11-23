@@ -1,5 +1,6 @@
 import { expect } from "storybook/test";
 import {
+  checkTableForScroll,
   iso8601ToPrettyDatetime,
   updateTimeElement,
 } from "../src/nationalarchives/lib/helpers.mjs";
@@ -183,6 +184,95 @@ export const UpdateTimeElement = {
       updateTimeElement($el);
       expect($el.hasAttribute("title")).toBeFalsy();
       expect($el.textContent).toEqual("5 March 2026");
+    });
+  },
+};
+
+export const CheckTableForScroll = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  play: async ({ canvasElement, step }) => {
+    await step("Preserves explicitly supplied scroll region attributes", () => {
+      const wrapper = document.createElement("div");
+      wrapper.style.cssText = "width: 100px; overflow: auto";
+      wrapper.innerHTML =
+        '<table style="width: 50px"><caption id="caption">Table</caption></table>';
+      wrapper.setAttribute("tabindex", "0");
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute("aria-labelledby", "caption");
+      canvasElement.append(wrapper);
+      const table = wrapper.querySelector("table");
+
+      try {
+        expect(wrapper.scrollWidth).toBe(wrapper.clientWidth);
+        checkTableForScroll(wrapper);
+        expect(wrapper.getAttribute("tabindex")).toBe("0");
+
+        table.style.width = "200px";
+        expect(wrapper.scrollWidth).toBeGreaterThan(wrapper.clientWidth);
+        wrapper.focus();
+        expect(document.activeElement).toBe(wrapper);
+        expect(wrapper.getAttribute("tabindex")).toBe("0");
+        expect(wrapper.getAttribute("role")).toBe("region");
+        expect(wrapper.getAttribute("aria-labelledby")).toBe("caption");
+        checkTableForScroll(wrapper);
+        expect(wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+          true,
+        );
+
+        table.style.width = "50px";
+        checkTableForScroll(wrapper);
+        expect(wrapper.getAttribute("tabindex")).toBe("0");
+        expect(wrapper.getAttribute("role")).toBe("region");
+        expect(wrapper.getAttribute("aria-labelledby")).toBe("caption");
+        expect(wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+          false,
+        );
+      } finally {
+        wrapper.remove();
+      }
+    });
+
+    await step("Adds and removes automatically managed attributes", () => {
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = "<table><caption>Table</caption></table>";
+      let scrollWidth = 200;
+      Object.defineProperties(wrapper, {
+        clientWidth: { get: () => 100 },
+        scrollWidth: { get: () => scrollWidth },
+      });
+
+      checkTableForScroll(wrapper);
+      expect(wrapper.getAttribute("tabindex")).toBe("0");
+      expect(wrapper.getAttribute("role")).toBe("region");
+      expect(wrapper.getAttribute("aria-labelledby")).toBe(
+        wrapper.querySelector("caption").id,
+      );
+      expect(wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+        true,
+      );
+
+      scrollWidth = 100;
+      checkTableForScroll(wrapper);
+      expect(wrapper.hasAttribute("tabindex")).toBe(false);
+      expect(wrapper.hasAttribute("role")).toBe(false);
+      expect(wrapper.hasAttribute("aria-labelledby")).toBe(false);
+      expect(wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+        false,
+      );
+    });
+
+    await step("Makes a negatively indexed scrolling wrapper focusable", () => {
+      const wrapper = document.createElement("div");
+      wrapper.setAttribute("tabindex", "-1");
+      Object.defineProperties(wrapper, {
+        clientWidth: { value: 100 },
+        scrollWidth: { value: 200 },
+      });
+
+      checkTableForScroll(wrapper);
+      expect(wrapper.getAttribute("tabindex")).toBe("0");
     });
   },
 };

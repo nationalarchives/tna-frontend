@@ -40,7 +40,8 @@ export default {
       },
     ]),
   ),
-  render: (params) => renderString(Template, { params }),
+  render: (params) =>
+    renderString(Template, { params: { ...params, hideSchema: true } }),
 };
 
 export const Standard = {

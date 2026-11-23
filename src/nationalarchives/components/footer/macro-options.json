@@ -319,6 +319,13 @@
     ]
   },
   {
+    "name": "hideSchema",
+    "type": "boolean",
+    "required": false,
+    "description": "Indicates whether to hide the schema markup for the footer.",
+    "default": false
+  },
+  {
     "name": "classes",
     "type": "string",
     "required": false,

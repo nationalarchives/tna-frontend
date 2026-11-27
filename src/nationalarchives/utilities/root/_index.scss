@@ -1,4 +1,5 @@
 @use "../../variables/borders" as borderVars;
+@use "../../variables/forms" as formVars;
 @use "../../variables/grid" as gridVars;
 @use "../../variables/media" as mediaVars;
 @use "../../variables/spacing" as spacingVars;
@@ -18,6 +19,7 @@
   );
   --border-radius: #{borderVars.$rounded-border-radius};
   --border-radius-none: 0.1px;
+  --input-border-width: #{formVars.$form-field-border-width};
 
   @include colour.colour-css-vars;
 

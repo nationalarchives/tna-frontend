@@ -27,10 +27,7 @@
 
     position: relative;
 
-    @include colour.colour-border(
-      "keyline",
-      formsVars.$form-field-border-width
-    );
+    @include colour.colour-border("keyline", var(--input-border-width));
     @include borders.rounded-border;
 
     &--empty {

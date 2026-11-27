@@ -50,7 +50,7 @@
   &-wrapper {
     display: flex;
     align-items: stretch;
-    gap: formsVars.$form-field-border-width;
+    gap: var(--input-border-width);
 
     .tna-button {
       white-space: nowrap;

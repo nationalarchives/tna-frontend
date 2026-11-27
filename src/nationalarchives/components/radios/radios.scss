@@ -21,12 +21,10 @@
 
     input {
       inline-size: calc(
-        formsVars.$checkbox-radio-size +
-          (formsVars.$form-field-border-width * 2)
+        formsVars.$checkbox-radio-size + (var(--input-border-width) * 2)
       );
       block-size: calc(
-        formsVars.$checkbox-radio-size +
-          (formsVars.$form-field-border-width * 2)
+        formsVars.$checkbox-radio-size + (var(--input-border-width) * 2)
       );
       margin: 0;
       padding: 0;
@@ -49,8 +47,7 @@
       display: block;
 
       line-height: calc(
-        formsVars.$checkbox-radio-size +
-          (formsVars.$form-field-border-width * 2)
+        formsVars.$checkbox-radio-size + (var(--input-border-width) * 2)
       );
 
       cursor: pointer;
@@ -97,7 +94,7 @@
                 ),
                 2
               )} +
-              #{formsVars.$form-field-border-width}
+              #{var(--input-border-width)}
           )
         );
       }
@@ -125,13 +122,12 @@
 
   &--small &__item-label {
     padding-inline-start: calc(
-      formsVars.$checkbox-radio-size-small +
-        (formsVars.$form-field-border-width * 2) + spacing.space(0.75)
+      formsVars.$checkbox-radio-size-small + (var(--input-border-width) * 2) +
+        spacing.space(0.75)
     );
 
     line-height: calc(
-      formsVars.$checkbox-radio-size-small +
-        (formsVars.$form-field-border-width * 2)
+      formsVars.$checkbox-radio-size-small + (var(--input-border-width) * 2)
     );
 
     &::before {
@@ -150,7 +146,7 @@
             ),
             2
           )} +
-          #{formsVars.$form-field-border-width}
+          var(--input-border-width)
       );
     }
   }

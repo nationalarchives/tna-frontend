@@ -8,7 +8,7 @@
   align-self: stretch;
 
   display: flex;
-  gap: formsVars.$form-field-border-width;
+  gap: var(--input-border-width);
 
   &__input {
     min-inline-size: 8rem;

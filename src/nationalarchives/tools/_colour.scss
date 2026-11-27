@@ -101,7 +101,7 @@
   color: var(--input-foreground);
 
   background-color: var(--input-background);
-  @include colour-border("input-border", forms.$form-field-border-width);
+  @include colour-border("input-border", var(--input-border-width));
 
   &:hover {
     outline: a11y.$focus-outline-active-total-width var(--keyline) solid;

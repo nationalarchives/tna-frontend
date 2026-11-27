@@ -22,12 +22,10 @@
 
     input {
       inline-size: calc(
-        formsVars.$checkbox-radio-size +
-          (formsVars.$form-field-border-width * 2)
+        formsVars.$checkbox-radio-size + (var(--input-border-width) * 2)
       );
       block-size: calc(
-        formsVars.$checkbox-radio-size +
-          (formsVars.$form-field-border-width * 2)
+        formsVars.$checkbox-radio-size + (var(--input-border-width) * 2)
       );
       margin: 0;
       padding: 0;
@@ -50,8 +48,7 @@
       display: block;
 
       line-height: calc(
-        formsVars.$checkbox-radio-size +
-          (formsVars.$form-field-border-width * 2)
+        formsVars.$checkbox-radio-size + (var(--input-border-width) * 2)
       );
 
       cursor: pointer;
@@ -95,11 +92,11 @@
               ),
               2
             )} +
-            formsVars.$form-field-border-width
+            var(--input-border-width)
         );
         inset-inline-start: calc(
           #{math.div(formsVars.$checkbox-radio-size, 2)} +
-            formsVars.$form-field-border-width
+            var(--input-border-width)
         );
 
         z-index: 2;
@@ -136,13 +133,12 @@
 
   &--small &__item-label {
     padding-inline-start: calc(
-      formsVars.$checkbox-radio-size-small +
-        (formsVars.$form-field-border-width * 2) + spacing.space(0.75)
+      formsVars.$checkbox-radio-size-small + (var(--input-border-width) * 2) +
+        spacing.space(0.75)
     );
 
     line-height: calc(
-      formsVars.$checkbox-radio-size-small +
-        (formsVars.$form-field-border-width * 2)
+      formsVars.$checkbox-radio-size-small + (var(--input-border-width) * 2)
     );
 
     &::before {
@@ -162,11 +158,11 @@
             ),
             2
           )} +
-          formsVars.$form-field-border-width
+          var(--input-border-width)
       );
       inset-inline-start: calc(
         #{math.div(formsVars.$checkbox-radio-size-small, 2)} +
-          formsVars.$form-field-border-width
+          var(--input-border-width)
       );
 
       border-width: 0 0 formsVars.$checkbox-checkmark-thickness-small

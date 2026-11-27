@@ -39,7 +39,7 @@
   &[rows] {
     min-block-size: calc(
       attr(rows lh, 5lh) + #{spacing.space(0.5, true)} +
-        #{formsVars.$form-field-border-width * 2}
+        (var(--input-border-width) * 2)
     );
   }
 

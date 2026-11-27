@@ -5,19 +5,22 @@
 
 .tna-select {
   max-inline-size: 100%;
-  block-size: calc(2rem + 6px);
-  padding: 0 spacing.space(1, true) 0 spacing.space(0.5, true);
+  min-block-size: calc(2rem + (var(--input-border-width) * 2));
+  padding: spacing.space(0.25, true) spacing.space(1, true)
+    spacing.space(0.25, true) spacing.space(0.5, true);
 
   display: block;
 
-  line-height: 2rem;
+  line-height: 1rem;
+  text-indent: 0;
 
   @include colour.colour-input;
 
   @include borders.rounded-border;
 
   // &--styled {
-  //   padding: 0 spacing.space(2.5, true) 0 spacing.space(0.75, true);
+  //   padding-inline-start: spacing.space(0.75, true);
+  //   padding-inline-end: spacing.space(2.5, true);
 
   //   appearance: none;
 

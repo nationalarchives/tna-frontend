@@ -94,6 +94,12 @@
         "type": "string",
         "required": false,
         "description": "An optional Font Awesome icon, without the `fa-` prefix."
+      },
+      {
+        "name": "iconSvg",
+        "type": "string",
+        "required": false,
+        "description": "The SVG to use as the icon. Setting this overwrites the `icon` property."
       }
     ]
   },

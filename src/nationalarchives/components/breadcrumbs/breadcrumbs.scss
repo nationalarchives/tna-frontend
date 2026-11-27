@@ -5,7 +5,9 @@
 @use "../../tools/typography";
 
 .tna-breadcrumbs {
-  border-radius: 0.1px;
+  $root: &;
+
+  border-radius: var(--border-radius-none);
 
   @include a11y.focus-indicator-only-on-keyboard-focus;
 
@@ -22,7 +24,7 @@
   &__item {
     display: flex;
 
-    + .tna-breadcrumbs__item {
+    + #{&} {
       &::before {
         content: "\203A";
         content: "\203A" / "";
@@ -66,7 +68,7 @@
     background-color: transparent;
 
     border: none;
-    border-radius: 0.1px;
+    border-radius: var(--border-radius-none);
 
     cursor: pointer;
 
@@ -79,7 +81,8 @@
   }
 
   @include media.on-mobile {
-    &--collapsed &__item:not(:first-child, &__item--expandable, :last-child) {
+    &--collapsed
+      &__item:not(:first-child, #{&}__item--expandable, :last-child) {
       display: none;
     }
   }

@@ -14,7 +14,7 @@
 
   list-style: none;
 
-  border-radius: 0.1px;
+  border-radius: var(--border-radius-none);
 
   @include a11y.focus-indicator-only-on-keyboard-focus;
 

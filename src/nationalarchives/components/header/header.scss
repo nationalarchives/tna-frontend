@@ -125,7 +125,7 @@
 
     border: 0 transparent solid;
     border-width: 0.25rem 0;
-    border-radius: 0.1px;
+    border-radius: var(--border-radius-none);
 
     cursor: pointer;
 
@@ -208,7 +208,7 @@
       @include typography.interacted-text-decoration;
     }
 
-    .fa-solid {
+    &-icon {
       margin-inline-end: spacing.space(0.375);
     }
   }

@@ -65,13 +65,11 @@
 
     grid-area: image;
 
-    border-radius: bordersVars.$rounded-border-radius 0 0
-      bordersVars.$rounded-border-radius;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
   }
 
   &#{$modifierClass}#{&}--flipped &__image-container {
-    border-radius: 0 bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
   }
 
   &#{$modifierClass} &__body {
@@ -95,8 +93,8 @@
     padding-block-start: spacing.space(0.5);
 
     @include colour.thick-keyline-dark(top);
-    border-radius: 0.1px 0.1px bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius;
+    border-radius: var(--border-radius-none) var(--border-radius-none)
+      var(--border-radius) var(--border-radius);
   }
 
   &__heading {
@@ -128,14 +126,14 @@
   @include a11y.faux-full-outline("&--full-click &__heading-link");
 
   &--full-click#{&}:not(:has(&__image-container)) &__heading-link::before {
-    border-radius: 0.1px 0.1px bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius;
+    border-radius: var(--border-radius-none) var(--border-radius-none)
+      var(--border-radius) var(--border-radius);
   }
 
   &--full-click#{&}--padded#{&}:not(:has(&__image-container))
     &__heading-link::before {
-    border-radius: 0.1px 0.1px bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius;
+    border-radius: var(--border-radius-none) var(--border-radius-none)
+      var(--border-radius) var(--border-radius);
   }
 
   &--full-click:not(:has(&__image-container)) &__heading-link {
@@ -156,8 +154,7 @@
 
     position: relative;
 
-    border-radius: bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius 0 0;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
 
     order: 1;
 
@@ -217,8 +214,8 @@
   }
 
   &--padded:not(:has(&__image-container)) {
-    border-radius: 0.1px 0.1px bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius;
+    border-radius: var(--border-radius-none) var(--border-radius-none)
+      var(--border-radius) var(--border-radius);
   }
 
   &--padded &__heading,
@@ -264,13 +261,12 @@
     }
 
     &__image-container {
-      border-radius: bordersVars.$rounded-border-radius
-        bordersVars.$rounded-border-radius 0 0;
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
     }
 
     &:not(:has(&__image-container)) {
-      border-radius: 0.1px 0.1px bordersVars.$rounded-border-radius
-        bordersVars.$rounded-border-radius;
+      border-radius: var(--border-radius-none) var(--border-radius-none)
+        var(--border-radius) var(--border-radius);
     }
 
     &--full-click:not(&--padded) &__heading-link::before {
@@ -279,8 +275,8 @@
 
     &--full-click:not(:has(&__image-container), &--padded)
       &__heading-link::before {
-      border-radius: 0.1px 0.1px bordersVars.$rounded-border-radius
-        bordersVars.$rounded-border-radius;
+      border-radius: var(--border-radius-none) var(--border-radius-none)
+        var(--border-radius) var(--border-radius);
     }
 
     &--padded {

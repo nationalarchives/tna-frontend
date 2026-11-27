@@ -1,4 +1,5 @@
 @use "sass:math";
+
 @use "../../tools/borders";
 @use "../../tools/colour";
 @use "../../tools/media";
@@ -6,9 +7,13 @@
 @use "../../tools/typography";
 @use "button-group";
 
+$button-font-size: 18 !default;
+$button-font-size-small: 14 !default;
 $button-border-width: 4px !default;
 
 .tna-button {
+  $root: &;
+
   padding: spacing.space(0.25) spacing.space(1);
 
   display: inline-flex;
@@ -19,6 +24,8 @@ $button-border-width: 4px !default;
   line-height: 2rem;
   text-align: center;
   text-decoration: none;
+
+  direction: ltr;
   text-wrap: balance;
 
   background-color: var(--button-background);
@@ -28,7 +35,7 @@ $button-border-width: 4px !default;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 
-  @include typography.font-size(18);
+  @include typography.font-size($button-font-size);
   @include typography.main-font-weight-bold;
 
   @include colour.colour-border("button-background", $button-border-width);
@@ -47,18 +54,22 @@ $button-border-width: 4px !default;
     background: transparent;
   }
 
-  .fa-solid {
-    display: block;
-  }
-
-  svg {
-    block-size: 1.1em;
+  & &__icon {
+    inline-size: auto;
+    max-inline-size: 1.5rem;
+    block-size: 2rem;
 
     align-self: center;
 
+    display: flex;
+
     flex-shrink: 0;
+    justify-content: center;
+
+    line-height: 2rem;
 
     fill: currentColor;
+    @include typography.font-size($button-font-size);
   }
 
   &--plain {
@@ -68,7 +79,7 @@ $button-border-width: 4px !default;
     background-color: transparent;
 
     border-color: transparent;
-    border-radius: 0.1px;
+    border-radius: var(--border-radius-none);
 
     &,
     &:link,
@@ -83,11 +94,11 @@ $button-border-width: 4px !default;
     &:hover {
       @include typography.interacted-text-decoration;
     }
-  }
 
-  &--plain#{&}--no-visited-state {
-    &:visited {
-      color: var(--link);
+    &#{$root}--no-visited-state {
+      &:visited {
+        color: var(--link);
+      }
     }
   }
 
@@ -110,7 +121,7 @@ $button-border-width: 4px !default;
   &--icon-right {
     flex-direction: row-reverse;
 
-    &:has(.fa-solid) {
+    &:has(#{$root}__icon) {
       align-items: center;
     }
   }
@@ -119,46 +130,46 @@ $button-border-width: 4px !default;
   &-group--small & {
     padding: 0 spacing.space(0.5);
 
-    gap: spacing.space(0.375);
+    gap: spacing.space(0.5);
 
     line-height: 1.5rem;
-    @include typography.font-size(14);
+    @include typography.font-size($button-font-size-small);
+
+    #{$root}__icon {
+      @include typography.font-size($button-font-size-small);
+      block-size: 1rem;
+
+      line-height: 1rem;
+    }
   }
 
   @mixin icon-only {
     padding-inline: 0;
 
-    gap: 0;
+    gap: 0 !important;
 
     font-size: 0 !important;
     line-height: 0 !important;
 
-    .fa-solid {
-      inline-size: 2.5rem;
-
-      line-height: 2rem;
-
-      @include typography.font-size(18);
-    }
-
-    svg {
+    #{$root}__icon {
+      inline-size: 2rem;
+      max-inline-size: none;
       block-size: 1.5rem;
-      margin: 0.5rem;
+      margin: 0.25rem;
+
+      line-height: 1.5rem;
     }
   }
 
   @mixin icon-only-small {
     padding-inline: 0;
 
-    .fa-solid {
-      inline-size: 1.5rem;
+    #{$root}__icon {
+      inline-size: 1rem;
+      block-size: 1rem;
 
-      line-height: 1.5rem;
-    }
-
-    svg {
-      block-size: 1.2rem;
-      margin: 0.5rem;
+      line-height: 1rem;
+      // margin: 0.25rem;
     }
   }
 

@@ -55,8 +55,7 @@
 
       background-color: var(--background);
 
-      border-radius: bordersVars.$rounded-border-radius
-        bordersVars.$rounded-border-radius 0 0;
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
 
       @include colour.colour-border("keyline");
 
@@ -100,8 +99,8 @@
 
     background: transparent;
 
-    border-radius: #{bordersVars.$rounded-border-radius - 1px}
-      #{bordersVars.$rounded-border-radius - 1px} 0 0;
+    border-radius: calc(var(--border-radius) - 1px) #{var(--border-radius) -
+      1px} 0 0;
   }
 
   &__items {
@@ -120,8 +119,8 @@
   &__item {
     margin-block-start: -1px;
 
-    border-radius: 0.1px 0.1px #{bordersVars.$rounded-border-radius}
-      #{bordersVars.$rounded-border-radius};
+    border-radius: var(--border-radius-none) var(--border-radius-none)
+      var(--border-radius) var(--border-radius);
 
     @include a11y.focus-indicator-only-on-keyboard-focus;
   }

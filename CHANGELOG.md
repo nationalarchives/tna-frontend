@@ -9,11 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Allow changing the title text for the buttons of an accordion
-- The buttons on the cookie banner component can be customised
-- The "Page" prefix of the buttons in a pagination component can be customised
-- Date input labels can be customised
-- More header and phase banner component content can be customised
+- Internationalisation and localisation support for text across a number of components
 - Smooth scrolling added for users who don't share a preference for reduced motion
 - Added a `autoVerticalResize` option to the textarea component that automatically resizes the area on modern browsers (requires support for [`field-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing))
 - Added support for a sticky first column on scrollable tables using `tna-table-wrapper--sticky-first-column`
@@ -40,6 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Changed SCSS variable `$interactive-text-decoration-thickness` to `$interacted-text-decoration-thickness` in tools and utilities
 - Update footer to specify schema organisation type and add Wikipedia link
 - Updated the schema.org markup in the footer component to JSON-LD
+- Better support for SVG icons across a number of components
+- Button icons now need a `tna-button__icon` class, chip list icons need a `tna-chip__icon` class and definition list icons need a `tna-dl--icon` class
+- Changed `tna-button-group--full` to `tna-button-group--fill`
 
 ### Deprecated
 

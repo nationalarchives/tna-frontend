@@ -54,8 +54,7 @@
       inset-block: 0;
       inset-inline-start: 0;
 
-      border-radius: bordersVars.$rounded-border-radius 0 0
-        bordersVars.$rounded-border-radius;
+      border-radius: var(--border-radius) 0 0 var(--border-radius);
 
       @include colour.thick-keyline-accent(left);
     }

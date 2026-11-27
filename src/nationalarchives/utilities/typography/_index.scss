@@ -59,7 +59,7 @@ p {
 a {
   @include typography.interactable-text-decoration;
 
-  border-radius: 0.1px;
+  border-radius: var(--border-radius-none);
 
   &,
   &:link {
@@ -110,13 +110,17 @@ small {
       text-decoration-thickness: 0.1875em;
       text-underline-offset: 0.0625em;
 
-      .fa-solid {
+      .tna-chip__icon {
         color: inherit;
       }
     }
   }
 
-  .fa-solid {
+  .tna-chip__icon {
+    width: 1em;
+
+    align-self: stretch;
+
     color: var(--icon-light);
 
     @include colour.on-high-contrast {
@@ -133,14 +137,14 @@ small {
   background-color: transparent;
 
   border: none;
-  border-radius: 0.1px;
+  border-radius: var(--border-radius-none);
 
   @at-root #{selector.unify("a", &)} {
     &:hover {
       @include typography.interacted-text-decoration;
     }
 
-    .fa-solid {
+    .tna-chip__icon {
       color: inherit;
     }
   }
@@ -156,7 +160,7 @@ small {
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 
-  .fa-solid {
+  .tna-chip__icon {
     color: var(--accent-chip-icon);
   }
 }

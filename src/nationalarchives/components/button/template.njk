@@ -22,9 +22,11 @@
 {%- if params.title and params.title != params.text %} title="{{ params.title }}" aria-label="{{ params.title }}"{% elif (params.iconOnly or params.iconOnlyOnMobile) and params.text %} title="{{ params.text }}"{% endif %}
 {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
   {% if params.icon -%}
-  <i class="fa-solid fa-{{ params.icon }}" aria-hidden="true"></i>
+  <i class="tna-button__icon fa-solid fa-{{ params.icon }}" aria-hidden="true"></i>
   {% elif params.iconSvg -%}
-  {{ params.iconSvg | safe }}
+  <span class="tna-button__icon">
+    {{ params.iconSvg | safe }}
+  </span>
   {% endif -%}
   {% if params.html -%}
   {{ params.html | safe }}

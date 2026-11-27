@@ -147,7 +147,7 @@ ol {
     }
   }
 
-  &:has(> dt > .fa-solid, > dt > .fa-brands):not(&--zebra) {
+  &:has(> dt > .tna-dl--icon):not(&--zebra) {
     > dd {
       padding-inline-start: spacing.space(2);
     }
@@ -155,6 +155,8 @@ ol {
 }
 
 .tna-dl {
+  $root: &;
+
   @include spacing.space-above;
 
   display: grid;
@@ -185,8 +187,7 @@ ol {
     @include typography.main-font-weight-bold;
     position: relative;
 
-    .fa-solid,
-    .fa-brands {
+    #{$root}--icon {
       display: block;
 
       position: absolute;
@@ -199,7 +200,7 @@ ol {
     }
   }
 
-  &:has(> dt > .fa-solid, > dt > .fa-brands) {
+  &:has(> dt > #{$root}--icon) {
     > dt {
       padding-inline-start: spacing.space(2);
     }
@@ -209,6 +210,10 @@ ol {
     padding-inline-start: spacing.space(1);
 
     grid-column-start: 2;
+  }
+
+  &--icon {
+    color: #f0a;
   }
 
   &--lined {
@@ -221,8 +226,7 @@ ol {
       padding-block-start: spacing.space(0.5);
       @include colour.colour-border("keyline", 1px, solid, block-start);
 
-      .fa-solid,
-      .fa-brands {
+      #{$root}--icon {
         inset-block-start: spacing.space(0.5);
       }
     }
@@ -239,8 +243,7 @@ ol {
     }
 
     > dt {
-      .fa-solid,
-      .fa-brands {
+      #{$root}--icon {
         inset-block-start: spacing.space(0.5);
         inset-inline-start: spacing.space(1);
       }
@@ -252,7 +255,7 @@ ol {
       @include colour.tint;
     }
 
-    &:has(> dt > .fa-solid, > dt > .fa-brands) {
+    &:has(> dt > #{$root}--icon) {
       > dt {
         padding-inline-start: spacing.space(3);
       }

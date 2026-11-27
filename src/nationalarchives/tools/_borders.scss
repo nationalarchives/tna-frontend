@@ -1,5 +1,3 @@
-@use "../variables/borders";
-
 @mixin rounded-border {
-  border-radius: borders.$rounded-border-radius;
+  border-radius: var(--border-radius);
 }

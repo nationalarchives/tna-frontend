@@ -51,7 +51,7 @@
         "href": "#",
         "icon": "heart"
       },
-      "html": "<a href=\"#\" class=\"tna-button\"><i class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
+      "html": "<a href=\"#\" class=\"tna-button\"><i class=\"tna-button__icon fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
     },
     {
       "name": "with right aligned icon",
@@ -61,7 +61,7 @@
         "icon": "heart",
         "rightAlignIcon": true
       },
-      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-right\"><i class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
+      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-right\"><i class=\"tna-button__icon fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
     },
     {
       "name": "icon only",
@@ -71,7 +71,7 @@
         "icon": "heart",
         "iconOnly": true
       },
-      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only\" title=\"Log in\"><i class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
+      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only\" title=\"Log in\"><i class=\"tna-button__icon fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
     },
     {
       "name": "icon only with title",
@@ -82,7 +82,7 @@
         "icon": "heart",
         "iconOnly": true
       },
-      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only\" title=\"Log in to the service\" aria-label=\"Log in to the service\"><i class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
+      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only\" title=\"Log in to the service\" aria-label=\"Log in to the service\"><i class=\"tna-button__icon fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
     },
     {
       "name": "icon only on mobile",
@@ -92,7 +92,7 @@
         "icon": "heart",
         "iconOnlyOnMobile": true
       },
-      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only-mobile\" title=\"Log in\"><i class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
+      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only-mobile\" title=\"Log in\"><i class=\"tna-button__icon fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
     },
     {
       "name": "icon only on mobile with title",
@@ -103,7 +103,7 @@
         "icon": "heart",
         "iconOnlyOnMobile": true
       },
-      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only-mobile\" title=\"Log in to the service\" aria-label=\"Log in to the service\"><i class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
+      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only-mobile\" title=\"Log in to the service\" aria-label=\"Log in to the service\"><i class=\"tna-button__icon fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
     },
     {
       "name": "icon only and right aligned (ignore rightAlignIcon)",
@@ -114,7 +114,7 @@
         "iconOnly": true,
         "rightAlignIcon": true
       },
-      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only\" title=\"Log in\"><i class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
+      "html": "<a href=\"#\" class=\"tna-button tna-button--icon-only\" title=\"Log in\"><i class=\"tna-button__icon fa-solid fa-heart\" aria-hidden=\"true\"></i>Log in</a>"
     },
     {
       "name": "small",

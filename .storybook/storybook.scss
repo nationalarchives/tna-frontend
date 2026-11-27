@@ -4,6 +4,8 @@
   $tna-font-path: "../fonts"
 );
 
+@use "../src/nationalarchives/utilities";
+
 @use "../src/nationalarchives/tools/colour";
 @use "../src/nationalarchives/tools/media";
 @use "../src/nationalarchives/tools/spacing";

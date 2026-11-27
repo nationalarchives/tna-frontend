@@ -1,3 +1,4 @@
+@use "../../variables/borders" as borderVars;
 @use "../../variables/grid" as gridVars;
 @use "../../variables/media" as mediaVars;
 @use "../../variables/spacing" as spacingVars;
@@ -15,6 +16,8 @@
     5vw,
     #{gridVars.$gutter-width}rem
   );
+  --border-radius: #{borderVars.$rounded-border-radius};
+  --border-radius-none: 0.1px;
 
   @include colour.colour-css-vars;
 

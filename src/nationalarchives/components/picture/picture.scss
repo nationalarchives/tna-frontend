@@ -23,8 +23,7 @@
   }
 
   &__image-wrapper:has(+ #{&}__transcript:not([hidden])) {
-    border-radius: bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius 0 0;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
   }
 
   &__image {
@@ -52,8 +51,7 @@
 
     overflow: auto;
 
-    border-radius: 0 0 bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
   }
 
   &__caption {

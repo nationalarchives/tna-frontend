@@ -27,7 +27,7 @@ $code-block-top-bar-height: spacing.space(2);
 
     direction: ltr;
 
-    border-radius: 0.1px;
+    border-radius: var(--border-radius-none);
 
     code[class*="language-"] {
       background: transparent;

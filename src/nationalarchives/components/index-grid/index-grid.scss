@@ -50,8 +50,7 @@
     inline-size: 100%;
     block-size: auto;
 
-    border-radius: bordersVars.$rounded-border-radius
-      bordersVars.$rounded-border-radius 0 0;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
 
     pointer-events: none;
 

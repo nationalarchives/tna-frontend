@@ -13,7 +13,7 @@
   grid-template: min-content min-content 1fr / 2fr 1fr;
   gap: 0 spacing.space(1);
 
-  border-radius: 0.1px;
+  border-radius: var(--border-radius-none);
 
   &__header {
     padding-block-end: spacing.space(1);
@@ -39,7 +39,7 @@
     position: relative;
     z-index: 1;
 
-    border-radius: 0.1px;
+    border-radius: var(--border-radius-none);
 
     .tna-template--clicked &:focus {
       @include a11y.no-focus-outline;
@@ -122,7 +122,7 @@
     background: transparent;
 
     border: none;
-    border-radius: 0.1px;
+    border-radius: var(--border-radius-none);
 
     opacity: 0;
 
@@ -271,7 +271,7 @@
 
     background-color: var(--background);
 
-    border-radius: 0 0 bordersVars.$rounded-border-radius 0;
+    border-radius: 0 0 var(--border-radius) 0;
     @include typography.font-size(24);
     @include typography.main-font-weight-bold;
   }
@@ -327,7 +327,7 @@
   }
 
   &--bounded &__item-figure-inner {
-    border-radius: 0.1px;
+    border-radius: var(--border-radius-none);
   }
 
   &--bounded &__item-description {

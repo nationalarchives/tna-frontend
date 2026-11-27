@@ -51,7 +51,7 @@
       background: none;
 
       border: none;
-      border-radius: 0.1px;
+      border-radius: var(--border-radius-none);
 
       cursor: pointer;
 
@@ -152,10 +152,6 @@
 
           &:hover {
             @include typography.interacted-text-decoration;
-          }
-
-          .fa-solid {
-            margin-inline-start: spacing.space(0.75);
           }
         }
       }

@@ -77,7 +77,7 @@
 
         @include colour.colour-input;
 
-        border-radius: 0.1px;
+        border-radius: var(--border-radius-none);
         @include borders.rounded-border;
       }
 

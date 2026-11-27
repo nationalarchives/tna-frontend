@@ -25,6 +25,12 @@ img {
   font-style: italic;
 }
 
+svg {
+  path {
+    fill: currentColor;
+  }
+}
+
 button,
 input,
 select,

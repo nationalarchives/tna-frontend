@@ -13,16 +13,19 @@ window.global = window;
 
 document.documentElement.classList.add("tna-storybook");
 
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
-    initAll();
-    document
+export const mount = (context) => async () => {
+  const previousChild = context.canvasElement.firstChild;
+  await context.renderToCanvas();
+
+  if (context.canvasElement.firstChild !== previousChild) {
+    initAll({ scope: context.canvasElement });
+    context.canvasElement
       .querySelectorAll('.tna-code-block > pre > code[class*="language-"]')
       .forEach(($block) => Prism.highlightElement($block));
-  },
-  false,
-);
+  }
+
+  return context.canvas;
+};
 
 export const parameters = {
   actions: {},

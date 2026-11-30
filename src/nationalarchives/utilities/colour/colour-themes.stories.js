@@ -1,3 +1,5 @@
+import { expect, within } from "storybook/test";
+
 import { renderInlineString } from "../../../../.storybook/nunjucks.js";
 import Accordion from "../../components/accordion/template.njk?raw";
 import Breadcrumbs from "../../components/breadcrumbs/template.njk?raw";
@@ -1305,6 +1307,13 @@ System.args = {
   theme: "system",
   accent: "pink",
   direction: "ltr",
+};
+System.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const button = canvas.getByRole("button", { name: "Menu" });
+  await expect(button).toBeVisible();
+  await expect(button).not.toHaveAttribute("hidden");
+  await expect(button).not.toHaveAttribute("aria-expanded", "true");
 };
 
 export const Light = Template.bind({});

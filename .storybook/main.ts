@@ -22,7 +22,7 @@ export default {
     "@storybook/addon-vitest",
   ],
   staticDirs: ["../src/nationalarchives/assets"],
-  async viteFinal(config) {
+  async viteFinal(config: any) {
     const { mergeConfig } = await import("vite");
 
     return mergeConfig(config, {

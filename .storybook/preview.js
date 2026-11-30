@@ -5,7 +5,6 @@ import "./storybook.scss";
 import { a11yConfig } from "./storybook-config";
 import { customViewports } from "./viewports";
 import Cookies from "@nationalarchives/cookies/src/index.js";
-// import { EventTracker, GA4 } from "../src/nationalarchives/analytics.mjs";
 import { initAll } from "../src/nationalarchives/all.mjs";
 import Prism from "prismjs";
 
@@ -45,46 +44,9 @@ export const parameters = {
   },
 };
 
-// class MockEventTracker extends EventTracker {
-//   constructor(documentScope) {
-//     super({ documentScope });
-//     this.initAll();
-//     console.log({
-//       ...this.getTnaMetaTags(),
-//       ...this.getUserPreferences(),
-//       "gtm.start": new Date().getTime(),
-//       event: "gtm.js",
-//     });
-//   }
-
-//   recordEvent(eventName, data, rootData = {}) {
-//     super.recordEvent(eventName, data, rootData);
-//     console.log("EventTracker", this.events[this.events.length - 1]);
-//   }
-// }
-
-// class MockGA4Tracking extends GA4 {
-//   constructor(documentScope) {
-//     super({ documentScope });
-//   }
-
-//   pushToDataLayer(data) {
-//     super.pushToDataLayer();
-//     console.log("GA4", data);
-//   }
-// }
-
 export const decorators = [
   (Story, ctx) => {
-    window.dataLayer = [];
     new Cookies({ secure: false }).deleteAll();
-    const story = Story();
-    // if (window && ctx.args.disableMockAnalytics !== true) {
-    //   setTimeout(() => {
-    //     new MockEventTracker(ctx.canvasElement);
-    //     new MockGA4Tracking(ctx.canvasElement);
-    //   }, 1);
-    // }
-    return story;
+    return Story();
   },
 ];

@@ -75,6 +75,57 @@ export const Standard = {
   },
 };
 
+export const Wide = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  args: {
+    previous: {
+      href: "#",
+    },
+    items: [
+      {
+        number: 1,
+        href: "#",
+      },
+      {
+        ellipsis: true,
+      },
+      {
+        number: 5,
+        href: "#",
+      },
+      {
+        number: 6,
+        href: "#",
+      },
+      {
+        number: 7,
+        current: true,
+        href: "#",
+      },
+      {
+        number: 8,
+        href: "#",
+      },
+      {
+        number: 9,
+        href: "#",
+      },
+      {
+        ellipsis: true,
+      },
+      {
+        number: 42,
+        href: "#",
+      },
+    ],
+    next: {
+      href: "#",
+    },
+  },
+};
+
 export const First = {
   parameters: {
     chromatic: { disableSnapshot: true },

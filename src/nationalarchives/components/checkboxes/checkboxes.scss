@@ -42,7 +42,8 @@
 
     &-label {
       padding-inline-start: calc(
-        formsVars.$checkbox-radio-size + spacing.space(1)
+        formsVars.$checkbox-radio-size + spacing.space(1) +
+          (var(--input-border-width) * 2)
       );
 
       display: block;

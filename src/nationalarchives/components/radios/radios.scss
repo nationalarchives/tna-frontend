@@ -41,7 +41,8 @@
 
     &-label {
       padding-inline-start: calc(
-        formsVars.$checkbox-radio-size + spacing.space(1)
+        formsVars.$checkbox-radio-size + spacing.space(1) +
+          (var(--input-border-width) * 2)
       );
 
       display: block;
@@ -58,9 +59,6 @@
 
         position: absolute;
 
-        inset-block-start: 0;
-        inset-inline-start: 0;
-
         border-radius: 100%;
       }
 
@@ -69,6 +67,9 @@
         block-size: formsVars.$checkbox-radio-size;
 
         display: block;
+
+        inset-block-start: 0;
+        inset-inline-start: 0;
 
         z-index: 1;
 
@@ -79,6 +80,9 @@
         margin: formsVars.$radio-padding;
 
         display: none;
+
+        inset-block-start: var(--input-border-width);
+        inset-inline-start: var(--input-border-width);
 
         z-index: 2;
 
@@ -93,8 +97,7 @@
                     (formsVars.$radio-padding * 2)
                 ),
                 2
-              )} +
-              #{var(--input-border-width)}
+              )}
           )
         );
       }
@@ -145,8 +148,7 @@
                 (formsVars.$radio-padding-small * 2)
             ),
             2
-          )} +
-          var(--input-border-width)
+          )}
       );
     }
   }

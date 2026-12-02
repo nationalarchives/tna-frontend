@@ -24,7 +24,7 @@
   @include colour.colour-css-vars;
 
   @each $size, $amount in spacingVars.$spacing {
-    --spacing-#{$size}: #{$amount};
+    --spacing-#{$size}: #{$amount}rem;
   }
 
   @media (prefers-contrast: more) {
@@ -33,7 +33,7 @@
 
   @include media.on-mobile {
     @each $size, $amount in spacingVars.$spacing-mobile {
-      --spacing-#{$size}: #{$amount};
+      --spacing-#{$size}: #{$amount}rem;
     }
   }
 }

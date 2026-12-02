@@ -51,6 +51,7 @@
     "@babel/core": "^8.0.0",
     "@babel/preset-env": "^8.0.0",
     "@mdx-js/react": "^3.0.1",
+    "@nationalarchives/analytics": "^0.1.0-alpha6",
     "@nationalarchives/eslint-config": "^0.2.0",
     "@nationalarchives/stylelint-config": "^0.1.1",
     "@storybook/addon-a11y": "^10.6.9",

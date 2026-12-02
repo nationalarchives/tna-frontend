@@ -61,6 +61,7 @@ export class Accordion {
     $headingButton.classList.add("tna-accordion__summary");
     $headingButton.setAttribute("type", "button");
     $headingButton.setAttribute("aria-controls", $content.id);
+    $headingButton.setAttribute("data-tna-analytics-event", "tna.select_feature");
     $headingButton.innerText = $heading.innerText;
     $heading.innerText = "";
     $heading.appendChild($headingButton);

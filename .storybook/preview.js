@@ -7,6 +7,11 @@ import { customViewports } from "./viewports";
 import Cookies from "@nationalarchives/cookies/src/index.js";
 import { initAll } from "../src/nationalarchives/all.mjs";
 import Prism from "prismjs";
+import {
+  AccordionClickMonitor,
+  AnalyticsLifecycleManager,
+  DebuggingReporter,
+} from "@nationalarchives/analytics";
 
 // For cookie banner tests
 window.global = window;
@@ -49,7 +54,24 @@ export const parameters = {
 
 export const decorators = [
   (Story, ctx) => {
-    new Cookies({ secure: false }).deleteAll();
+    const cookies = new Cookies({ secure: false });
+    console.log(cookies.all);
+    cookies.deleteAll();
+    console.log(cookies.all);
+    cookies.init();
+    console.log(cookies.all);
+    cookies.enablePreference("usage");
+    console.log(cookies.all);
+
+  window.ANALYTICS_DEBUG = true;
+  const analyticsLifecycleManager = new AnalyticsLifecycleManager({
+    cookies: new Cookies({ secure: false }),
+    reporters: [new DebuggingReporter()],
+    monitors: [new AccordionClickMonitor()],
+  });
+  console.log(analyticsLifecycleManager);
+
     return Story();
   },
 ];
+

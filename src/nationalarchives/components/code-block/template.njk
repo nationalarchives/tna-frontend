@@ -6,7 +6,7 @@
   {{ tnaButton({
     text: params.copy.label | default("Copy code"),
     title: ((params.copy.titlePrefix | default("Copy code for")) ~ " " ~ params.filename) if params.filename else "",
-    plain: true,
+    style: 'plain',
     small: true,
     buttonElement: true,
     classes: "tna-code-block__copy",

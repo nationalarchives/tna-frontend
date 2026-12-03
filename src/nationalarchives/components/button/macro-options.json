@@ -36,24 +36,16 @@
     "description": "The SVG to use as the icon. Setting this overwrites the `icon` property."
   },
   {
-    "name": "accent",
-    "type": "boolean",
+    "name": "style",
+    "type": "string",
     "required": false,
-    "description": "If `true`, set the colour of the button to the page’s accent colour.",
-    "default": false
+    "description": "Can be either `plain`, `start` or `destructive`. `plain` will remove the background colour of the button and make it look more like a link, `start` is typically used on start pages, and `destructive` indicates a potentially harmful action."
   },
   {
     "name": "small",
     "type": "boolean",
     "required": false,
     "description": "If `true`, make the button smaller.",
-    "default": false
-  },
-  {
-    "name": "plain",
-    "type": "boolean",
-    "required": false,
-    "description": "If `true`, remove the background colour of the button and make it look more like a link.",
     "default": false
   },
   {

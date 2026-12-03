@@ -193,7 +193,7 @@ const Template = ({ theme, accent, direction }) => {
             ${renderInlineString(Button, {
               params: {
                 text: "Plain button",
-                plain: true,
+                style: "plain",
               },
             })}
           </div>

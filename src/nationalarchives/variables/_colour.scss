@@ -79,6 +79,10 @@ $colour-palette-light: (
   "button-background": var(--brand-black),
   "button-hover-text": var(--brand-black),
   "button-hover-background": var(--brand-white),
+  "button-start-text": var(--brand-white),
+  "button-start-background": var(--brand-forest),
+  "button-destructive-text": var(--brand-white),
+  "button-destructive-background": #c20000,
   "contrast-background": #1e1e1e,
   "contrast-font-base": var(--brand-white),
   "contrast-font-dark": var(--brand-white),
@@ -111,8 +115,6 @@ $colour-palette-light: (
   "accent-button-background": var(--brand-black),
   "accent-button-hover-text": var(--brand-black),
   "accent-button-hover-background": var(--brand-white),
-  "button-accented-text": var(--brand-black),
-  "button-accented-background": var(--brand-grey),
 ) !default;
 
 /*
@@ -142,6 +144,10 @@ $colour-palette-dark: (
   "button-background": var(--brand-white),
   "button-hover-text": var(--brand-white),
   "button-hover-background": var(--brand-black),
+  // "button-start-text": var(--brand-black),
+  "button-start-background": #007c4b,
+  // "button-destructive-text": var(--brand-black),
+  "button-destructive-background": #d90100,
   "contrast-background": #101112,
   "accent-border": var(--brand-light-grey),
   "accent-border-bright": var(--brand-white),
@@ -172,7 +178,6 @@ $colour-palette-high-contrast-light: map.merge(
     "accent-border": var(--brand-dark-grey),
     "accent-border-bright": var(--brand-white),
     "accent-font-light": brand-colour("black", 0.8),
-    "button-accented-background": #8f9997,
   )
 ) !default;
 
@@ -200,6 +205,5 @@ $colour-palette-high-contrast-dark: map.merge(
     "contrast-font-light": brand-colour("white", 0.8),
     "contrast-link-visited": #a8f,
     "accent-font-light": brand-colour("black", 0.8),
-    "button-accented-background": #8f9997,
   )
 ) !default;

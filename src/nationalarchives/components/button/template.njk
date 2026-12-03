@@ -1,12 +1,15 @@
 {%- set containerClasses = [params.classes] if params.classes else [] -%}
-{%- if params.accent -%}
-  {%- set containerClasses = containerClasses.concat('tna-button--accent') -%}
+{%- set iconSvg = params.iconSvg -%}
+{%- if params.style == 'plain' -%}
+  {%- set containerClasses = containerClasses.concat('tna-button--plain') -%}
+{%- elif params.style == 'start' -%}
+  {%- set containerClasses = containerClasses.concat('tna-button--start', 'tna-button--icon-right') -%}
+  {%- set iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>' -%}
+{%- elif params.style == 'destructive' -%}
+  {%- set containerClasses = containerClasses.concat('tna-button--destructive') -%}
 {%- endif -%}
 {%- if params.small -%}
   {%- set containerClasses = containerClasses.concat('tna-button--small') -%}
-{%- endif -%}
-{%- if params.plain -%}
-  {%- set containerClasses = containerClasses.concat('tna-button--plain') -%}
 {%- endif -%}
 {%- if params.iconOnly -%}
   {%- set containerClasses = containerClasses.concat('tna-button--icon-only') -%}
@@ -21,12 +24,12 @@
 {%- if params.buttonElement %} type="{{ params.buttonType or 'button' }}"{% endif -%}
 {%- if params.title and params.title != params.text %} title="{{ params.title }}" aria-label="{{ params.title }}"{% elif (params.iconOnly or params.iconOnlyOnMobile) and params.text %} title="{{ params.text }}"{% endif %}
 {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
-  {% if params.icon -%}
-  <i class="tna-button__icon fa-solid fa-{{ params.icon }}" aria-hidden="true"></i>
-  {% elif params.iconSvg -%}
+  {% if iconSvg -%}
   <span class="tna-button__icon">
-    {{ params.iconSvg | safe }}
+    {{ iconSvg | safe }}
   </span>
+  {% elif params.icon -%}
+  <i class="tna-button__icon fa-solid fa-{{ params.icon }}" aria-hidden="true"></i>
   {% endif -%}
   {% if params.html -%}
   {{ params.html | safe }}

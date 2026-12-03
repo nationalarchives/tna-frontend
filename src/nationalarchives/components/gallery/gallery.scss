@@ -153,15 +153,6 @@
   }
 
   &__navigation-button-label {
-    @include colour.accent;
-
-    &,
-    &:hover {
-      color: var(--button-accented-text);
-
-      background-color: var(--button-accented-background);
-      @include colour.colour-border("button-accented-background");
-    }
   }
 
   &__navigation-button-icon {

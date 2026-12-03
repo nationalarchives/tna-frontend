@@ -59,7 +59,7 @@ export const CallsToAction = {
       {
         text: "Reject this request",
         href: "#",
-        plain: true,
+        style: "plain",
       },
     ],
     disableAdornableLogo: true,

@@ -117,15 +117,8 @@ const accents = [
             ${renderInlineString(Button, {
               params: {
                 text: "Button",
+                style: "plain",
                 small: true,
-                accent: true,
-              },
-            })}
-            ${renderInlineString(Button, {
-              params: {
-                text: "Button",
-                small: true,
-                plain: true,
               },
             })}
           </div>
@@ -273,6 +266,42 @@ const accents = [
                 ],
               },
             })}
+            <ul class="tna-button-group">
+              <li>
+                ${renderInlineString(Button, {
+                  params: {
+                    text: "Button",
+                    small: true,
+                  },
+                })}
+              </li>
+              <li>
+                ${
+                  block
+                    ? ""
+                    : renderInlineString(Button, {
+                        params: {
+                          text: "Button",
+                          style: "start",
+                          small: true,
+                        },
+                      })
+                }
+              </li>
+              <li>
+                ${
+                  block
+                    ? ""
+                    : renderInlineString(Button, {
+                        params: {
+                          text: "Button",
+                          style: "destructive",
+                          small: true,
+                        },
+                      })
+                }
+              </li>
+            </ul>
           </div>
         </div>
       </div>`,

@@ -57,7 +57,7 @@ $button-border-width: 4px !default;
   & &__icon {
     inline-size: auto;
     max-inline-size: 1.5rem;
-    block-size: 2rem;
+    block-size: 1.5rem;
 
     align-self: center;
 
@@ -66,7 +66,7 @@ $button-border-width: 4px !default;
     flex-shrink: 0;
     justify-content: center;
 
-    line-height: 2rem;
+    line-height: 1.5rem;
 
     fill: currentColor;
     @include typography.font-size($button-font-size);
@@ -102,15 +102,31 @@ $button-border-width: 4px !default;
     }
   }
 
-  &--accent {
-    background-color: var(--button-accented-background);
+  &--start {
+    background-color: var(--button-start-background);
 
-    @include colour.colour-border("button-accented-background");
+    border-color: var(--button-start-background);
 
     &,
     &:link,
     &:visited {
-      color: var(--button-accented-text);
+      color: var(--button-start-text);
+    }
+
+    &:hover {
+      color: var(--font-dark);
+    }
+  }
+
+  &--destructive {
+    background-color: var(--button-destructive-background);
+
+    border-color: var(--button-destructive-background);
+
+    &,
+    &:link,
+    &:visited {
+      color: var(--button-destructive-text);
     }
 
     &:hover {

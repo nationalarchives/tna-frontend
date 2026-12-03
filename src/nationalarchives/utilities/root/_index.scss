@@ -28,6 +28,8 @@
   }
 
   @media (prefers-contrast: more) {
+    --input-border-width: #{formVars.$form-field-border-width * 1.5};
+
     @include colour.colour-css-vars-high-contrast;
   }
 

@@ -74,5 +74,5 @@ PlainChipList.args = {
       href: "#",
     },
   ],
-  plain: true,
+  style: "plain",
 };

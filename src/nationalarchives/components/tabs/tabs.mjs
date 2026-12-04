@@ -25,6 +25,11 @@ export class Tabs {
     }
     this.previousTabIndex = this.currentTabIndex;
 
+    this.direction =
+      document.documentElement.dir ||
+      getComputedStyle(this.$module).direction ||
+      "ltr";
+
     this.allowClose = this.$module.dataset.allowClose === "true";
 
     this.init();
@@ -63,11 +68,19 @@ export class Tabs {
     let preventDefaultKeyAction = false;
     switch (itemLinkKeyDownEvent.key) {
       case "ArrowLeft":
-        this.previousTab();
+        if (this.direction === "rtl") {
+          this.nextTab();
+        } else {
+          this.previousTab();
+        }
         preventDefaultKeyAction = true;
         break;
       case "ArrowRight":
-        this.nextTab();
+        if (this.direction === "rtl") {
+          this.previousTab();
+        } else {
+          this.nextTab();
+        }
         preventDefaultKeyAction = true;
         break;
       case "Home":

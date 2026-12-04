@@ -124,7 +124,7 @@ small {
 %chip-plain {
   padding: 0;
 
-  text-align: left;
+  text-align: start;
 
   background-color: transparent;
 
@@ -233,6 +233,10 @@ small {
 
       @include colour.colour-border("link", 0.125em, solid, block-start);
       @include colour.colour-border("link", 0.125em, solid, inline-end);
+    }
+
+    &:dir(rtl)::after {
+      transform: rotate(-45deg);
     }
 
     &:not(.tna-link--no-visited-state):visited {

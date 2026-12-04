@@ -23,7 +23,7 @@
   }
 
   &__item {
-    padding: 0 spacing.space(0.125) 0 spacing.space(0.75);
+    padding-inline: spacing.space(0.75) spacing.space(0.125);
 
     display: flex;
     align-items: center;
@@ -80,7 +80,7 @@
       position: absolute;
 
       inset-block-start: 0.25rem;
-      inset-inline-start: 50%;
+      left: 50%;
 
       @include colour.colour-border("font-base", 2px, solid, inline-start);
     }
@@ -92,6 +92,14 @@
     &::after {
       transform: rotate(-45deg);
     }
+
+    // &:dir(rtl) &::before {
+    //   transform: rotate(-45deg);
+    // }
+
+    // &:dir(rtl) &::after {
+    //   transform: rotate(45deg);
+    // }
 
     &:hover {
       @include colour.contrast;

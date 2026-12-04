@@ -19,8 +19,6 @@
 
   color-scheme: only light;
 
-  // color: var(--font-base);
-
   @include colour.accent-light;
 
   @include colour.thick-keyline-brand(inline-start, "yellow");
@@ -39,6 +37,7 @@
     block-size: 2rem;
 
     display: block;
+    box-sizing: content-box;
 
     color: var(--font-dark);
 

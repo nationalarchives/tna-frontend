@@ -60,8 +60,8 @@
   &__summary {
     inline-size: 100%;
     margin: 0;
-    padding: spacing.space(0.5) spacing.space(3) spacing.space(0.5)
-      spacing.space(1);
+    padding-block: spacing.space(0.5);
+    padding-inline: spacing.space(1) spacing.space(3);
 
     display: block;
 
@@ -70,7 +70,7 @@
     color: var(--font-dark);
 
     line-height: inherit;
-    text-align: left;
+    text-align: start;
 
     list-style: none;
 

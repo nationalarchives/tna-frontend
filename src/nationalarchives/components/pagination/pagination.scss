@@ -22,11 +22,11 @@
 
   &__prev-next {
     &--prev {
-      text-align: left;
+      text-align: start;
     }
 
     &--next {
-      text-align: right;
+      text-align: end;
     }
 
     &-button {
@@ -62,6 +62,12 @@
 
           align-self: flex-start;
         }
+      }
+    }
+
+    &:dir(rtl) {
+      .tna-button__icon {
+        transform: rotate(180deg);
       }
     }
   }
@@ -123,7 +129,7 @@
 
     &:not(:has(&__list)) &__prev-next {
       &--next {
-        text-align: left;
+        text-align: start;
       }
 
       &-button {

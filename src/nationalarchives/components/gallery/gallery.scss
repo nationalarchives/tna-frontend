@@ -165,30 +165,12 @@
   }
 
   &__navigation-button-icon {
-    content: "";
-
-    inline-size: 0.75rem;
-    block-size: 0.75rem;
-
-    display: block;
-    flex: none;
-
-    @include colour.colour-border("font-dark", 4px, solid, block-start);
-    @include colour.colour-border("font-dark", 4px, solid, inline-end);
-
-    transform-origin: 50% 50%;
-  }
-
-  &__navigation-prev &__navigation-button-icon {
-    transform: rotate(-135deg);
-  }
-
-  &__navigation-next &__navigation-button-icon {
-    transform: rotate(45deg);
+    &:dir(rtl) {
+      transform: rotate(180deg);
+    }
   }
 
   &__navigation {
-    max-block-size: 40rem;
     max-block-size: clamp(15rem, calc(100vh - #{spacing.space(2)}), 40rem);
     padding: spacing.space(1);
 

@@ -5,15 +5,17 @@
 @mixin visually-hidden {
   inline-size: 1px !important;
   block-size: 1px !important;
-  margin: 0 !important;
+  margin: -1px !important;
   padding: 0 !important;
 
   overflow: hidden !important;
 
   position: absolute !important;
-  top: -9999px !important;
-  left: -9999px !important;
+  inset-block-start: 0 !important;
+  inset-inline-start: 0 !important;
   z-index: -1 !important;
+
+  white-space: nowrap !important;
 
   background-color: transparent !important;
 

@@ -93,7 +93,7 @@ $code-block-top-bar-height: spacing.space(2);
   code[class*="language-"],
   pre[class*="language-"] {
     color: light-dark(#393a34, #f8f8f2);
-    text-align: left;
+    text-align: end;
     direction: ltr;
     word-break: normal;
 

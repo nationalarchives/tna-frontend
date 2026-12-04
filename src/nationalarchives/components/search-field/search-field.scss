@@ -12,7 +12,6 @@
 
   &__input {
     min-inline-size: 8rem;
-    inline-size: 0;
     padding: 0 spacing.space(0.375, true);
 
     display: block;
@@ -26,6 +25,5 @@
   }
 
   &__button {
-    padding-block: 0;
   }
 }

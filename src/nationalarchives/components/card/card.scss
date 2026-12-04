@@ -92,7 +92,7 @@
   &:not(:has(&__image-container)) {
     padding-block-start: spacing.space(0.5);
 
-    @include colour.thick-keyline-dark(top);
+    @include colour.thick-keyline-dark(block-start);
     border-radius: var(--border-radius-none) var(--border-radius-none)
       var(--border-radius) var(--border-radius);
   }
@@ -252,7 +252,7 @@
     }
 
     &--full-click:not(:has(&__image-container)) {
-      @include colour.thick-keyline-dark(top);
+      @include colour.thick-keyline-dark(block-start);
     }
 
     &__heading,

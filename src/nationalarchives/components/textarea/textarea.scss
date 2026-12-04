@@ -65,7 +65,7 @@
 }
 
 .tna-textarea-count {
-  margin-top: spacing.space(0.5);
+  margin-block-start: spacing.space(0.5);
 
   &--error {
     color: var(--form-error-text);

@@ -18,8 +18,8 @@
 
   position: absolute !important;
 
-  inset-block-start: -100vh !important;
-  inset-inline-start: -100vw !important;
+  top: -100vh !important;
+  left: -100vw !important;
 
   white-space: nowrap !important;
 

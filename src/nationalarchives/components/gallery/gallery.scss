@@ -90,7 +90,7 @@
 
     align-self: flex-start;
 
-    @include colour.thick-keyline-dark(left);
+    @include colour.thick-keyline-dark(inline-start);
   }
 
   &__navigation-buttons {

@@ -45,7 +45,7 @@
   &--error {
     padding-inline-start: spacing.space(1);
 
-    @include colour.thick-keyline-error(left);
+    @include colour.thick-keyline-error(inline-start);
   }
 
   &--small-hint &__hint {

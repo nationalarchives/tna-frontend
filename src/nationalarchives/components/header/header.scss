@@ -261,7 +261,7 @@
 
     &--selected {
       &::after {
-        @include colour.thick-keyline-dark(top);
+        @include colour.thick-keyline-dark(block-start);
       }
     }
   }

@@ -31,7 +31,7 @@
   }
 
   &__item {
-    @include colour.thick-keyline-transparent(left);
+    @include colour.thick-keyline-transparent(inline-start);
 
     padding: 0 0 0 spacing.space(0.25);
 
@@ -79,6 +79,6 @@
   @include a11y.faux-full-outline("&--full-click &__link");
 
   &--full-click &__item:has(&__link:hover) {
-    @include colour.thick-keyline(left);
+    @include colour.thick-keyline(inline-start);
   }
 }

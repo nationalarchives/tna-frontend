@@ -24,7 +24,7 @@
   {% if params.icon -%}
   <i class="tna-button__icon fa-solid fa-{{ params.icon }}" aria-hidden="true"></i>
   {% elif params.iconSvg -%}
-  <span class="tna-button__icon">
+  <span class="tna-button__icon" aria-hidden="true">
     {{ params.iconSvg | safe }}
   </span>
   {% endif -%}

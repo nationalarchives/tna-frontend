@@ -140,12 +140,12 @@ $table-overflow-shadow-colour-hidden: rgb(0 0 0 / 0%);
   }
 
   &__head &__header {
-    @include colour.thick-keyline-dark(bottom);
+    @include colour.thick-keyline-dark(block-end);
   }
 
   &__foot &__header,
   &__foot &__cell {
-    @include colour.thick-keyline-dark(top);
+    @include colour.thick-keyline-dark(block-start);
   }
 
   p {

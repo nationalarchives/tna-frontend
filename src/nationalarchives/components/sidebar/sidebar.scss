@@ -50,7 +50,7 @@
     margin-block-start: spacing.space(0.25);
     padding-inline-start: spacing.space(2);
 
-    @include colour.thick-keyline("left");
+    @include colour.thick-keyline(inline-start);
   }
 
   /*
@@ -82,7 +82,7 @@
   &--pages &__item--current {
     padding-inline-start: spacing.space(0.75);
 
-    @include colour.thick-keyline-accent(left);
+    @include colour.thick-keyline-accent(inline-start);
   }
 
   &--pages &__item--current > &__link {

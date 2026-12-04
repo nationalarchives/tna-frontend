@@ -34,7 +34,6 @@ const argTypes = {
   direction: {
     control: "radio",
     options: ["ltr", "rtl"],
-    defaultValue: "ltr",
   },
 };
 

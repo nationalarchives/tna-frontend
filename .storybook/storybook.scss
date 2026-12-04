@@ -235,7 +235,7 @@
     .accent-border-example {
       padding-inline-start: spacing.space(1);
 
-      @include colour.thick-keyline-accent(left);
+      @include colour.thick-keyline-accent(inline-start);
     }
 
     &:first-child {

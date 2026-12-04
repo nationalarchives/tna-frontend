@@ -38,7 +38,7 @@
       @include colour.accent-light;
 
       @include borders.rounded-border;
-      @include colour.thick-keyline-accent(left);
+      @include colour.thick-keyline-accent(inline-start);
     }
 
     &-enable-settings-cookies {
@@ -244,12 +244,12 @@
   }
 
   @include colour.on-high-contrast-and-forced-colours {
-    @include colour.thick-keyline-dark(top);
+    @include colour.thick-keyline-dark(block-start);
 
     &__navigation {
       &-block {
         &-items {
-          @include colour.thick-keyline-dark(top);
+          @include colour.thick-keyline-dark(block-start);
         }
       }
     }

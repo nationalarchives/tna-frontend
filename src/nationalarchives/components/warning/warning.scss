@@ -23,7 +23,7 @@
 
   @include colour.accent-light;
 
-  @include colour.thick-keyline-brand(left, "yellow");
+  @include colour.thick-keyline-brand(inline-start, "yellow");
   @include borders.rounded-border;
 
   @include media.on-tiny {

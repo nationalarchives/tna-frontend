@@ -84,7 +84,7 @@
       position: absolute;
       inset: 0 auto 0 calc(1.5rem - #{math.div(borders.$thick-border-width, 2)});
 
-      @include colour.thick-keyline(left);
+      @include colour.thick-keyline(inline-start);
     }
   }
 

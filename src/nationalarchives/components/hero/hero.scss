@@ -55,6 +55,9 @@ $over-overflow: $shift-overflow !default;
   }
 
   &__details-summary {
+    display: flex;
+    align-items: center;
+
     position: absolute;
     inset-block-start: spacing.space(0.5);
     inset-inline-end: spacing.space(0.5);
@@ -92,7 +95,8 @@ $over-overflow: $shift-overflow !default;
       position: absolute;
 
       inset-block-start: 50%;
-      inset-inline-start: 50%;
+      // inset-inline-start: 50%;
+      left: 50%;
 
       background-color: var(--font-dark);
 
@@ -115,16 +119,18 @@ $over-overflow: $shift-overflow !default;
     }
 
     &-icon {
-      font-size: 0;
+      display: none;
     }
   }
 
   &__details-summary-icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
   }
 
   &__information {
-    padding: spacing.space(0.625) spacing.space(3.25) spacing.space(0.625)
-      spacing.space(1);
+    padding-block: spacing.space(0.625);
+    padding-inline: spacing.space(1) spacing.space(3.25);
 
     position: absolute;
     inset-inline: 0;
@@ -155,8 +161,7 @@ $over-overflow: $shift-overflow !default;
   }
 
   &__content {
-    padding-block: spacing.space($vertical-padding-small)
-      spacing.space($vertical-padding-small);
+    padding-block: spacing.space($vertical-padding-small);
   }
 
   &__content-inner {
@@ -205,7 +210,6 @@ $over-overflow: $shift-overflow !default;
     }
 
     &__information {
-      // max-inline-size: math.div(gridVars.$largest-container-width, 2);
       max-inline-size: calc(var(--container-width) / 2);
 
       inset-inline-start: auto;
@@ -213,8 +217,7 @@ $over-overflow: $shift-overflow !default;
 
     &--split &__content {
       inline-size: 50%;
-      padding-block: spacing.space($vertical-padding-large)
-        spacing.space($vertical-padding-large);
+      padding-block: spacing.space($vertical-padding-large);
     }
 
     &--split &__content-inner {

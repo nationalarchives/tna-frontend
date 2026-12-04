@@ -20,14 +20,6 @@
   -webkit-font-smoothing: antialiased;
   @include typography.main-font;
 
-  * {
-    box-sizing: border-box;
-  }
-
-  &[dir="rtl"] {
-    direction: rtl;
-  }
-
   @include colour.on-high-contrast {
     @include typography.main-font-weight-medium;
   }
@@ -422,7 +414,7 @@ small {
   margin-inline: 0;
   padding: spacing.space(1) spacing.space(1) spacing.space(1) spacing.space(2);
 
-  @include colour.thick-keyline-accent(left);
+  @include colour.thick-keyline-accent(inline-start);
 
   // &::before {
   //   content: "\201C";

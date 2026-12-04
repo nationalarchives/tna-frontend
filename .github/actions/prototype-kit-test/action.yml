@@ -66,7 +66,7 @@ runs:
         echo -e "{% from \"nationalarchives/components/secondary-navigation/macro.njk\" import tnaSecondaryNavigation %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/select/macro.njk\" import tnaSelect %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/sidebar/macro.njk\" import tnaSidebar %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
-        echo -e "{% from \"nationalarchives/components/skip-link/macro.njk\" import tnaSkipLink %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
+        echo -e "{% from \"nationalarchives/components/skip-links/macro.njk\" import tnaSkipLinks %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/tabs/macro.njk\" import tnaTabs %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/tags/macro.njk\" import tnaTags %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/text-input/macro.njk\" import tnaTextInput %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
@@ -109,7 +109,7 @@ runs:
         echo "{{ tnaSecondaryNavigation({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaSelect({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaSidebar({}) }}" >> prototype/app/views/index.html &&
-        echo "{{ tnaSkipLink({}) }}" >> prototype/app/views/index.html &&
+        echo "{{ tnaSkipLinks({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaTabs({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaTags({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaTextInput({}) }}" >> prototype/app/views/index.html &&
@@ -166,7 +166,7 @@ runs:
         curl --silent http://localhost:3000 | grep 'class="tna-secondary-navigation' || (echo "Secondary navigation component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-select' || (echo "Select component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-sidebar' || (echo "Sidebar component not found" && exit 1)
-        curl --silent http://localhost:3000 | grep 'class="tna-skip-link' || (echo "Skip link component not found" && exit 1)
+        curl --silent http://localhost:3000 | grep 'class="tna-skip-links' || (echo "Skip link component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-tabs' || (echo "Tabs component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-text-input' || (echo "Text input component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-textarea' || (echo "Textarea component not found" && exit 1)

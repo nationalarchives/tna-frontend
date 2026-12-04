@@ -1,0 +1,58 @@
+{
+  "component": "skip link",
+  "fixtures": [
+    {
+      "name": "minimal",
+      "options": {},
+      "html": "<nav class=\"tna-skip-links\" aria-label=\"Skip links\" data-module=\"tna-skip-links\"><ul class=\"tna-skip-links__list\"><li class=\"tna-skip-links__item\"><a href=\"#main-content\" class=\"tna-skip-links__link\">Skip to main content</a></li></ul></nav>"
+    },
+    {
+      "name": "custom",
+      "options": {
+        "text": "Skip down",
+        "href": "main"
+      },
+      "html": "<nav class=\"tna-skip-links\" aria-label=\"Skip links\" data-module=\"tna-skip-links\"><ul class=\"tna-skip-links__list\"><li class=\"tna-skip-links__item\"><a href=\"#main\" class=\"tna-skip-links__link\">Skip down</a></li></ul></nav>"
+    },
+    {
+      "name": "additional items",
+      "options": {
+        "items": [
+          {
+            "text": "Skip to results",
+            "href": "results"
+          },
+          {
+            "text": "Skip to filters",
+            "href": "filters"
+          }
+        ]
+      },
+      "html": "<nav class=\"tna-skip-links\" aria-label=\"Skip links\" data-module=\"tna-skip-links\"><ul class=\"tna-skip-links__list\"><li class=\"tna-skip-links__item\"><a href=\"#main-content\" class=\"tna-skip-links__link\">Skip to main content</a></li><li class=\"tna-skip-links__item\"><a href=\"#results\" class=\"tna-skip-links__link\">Skip to results</a></li><li class=\"tna-skip-links__item\"><a href=\"#filters\" class=\"tna-skip-links__link\">Skip to filters</a></li></ul></nav>"
+    },
+    {
+      "name": "custom aria label",
+      "options": {
+        "ariaLabel": "Skip to"
+      },
+      "html": "<nav class=\"tna-skip-links\" aria-label=\"Skip to\" data-module=\"tna-skip-links\"><ul class=\"tna-skip-links__list\"><li class=\"tna-skip-links__item\"><a href=\"#main-content\" class=\"tna-skip-links__link\">Skip to main content</a></li></ul></nav>"
+    },
+    {
+      "name": "with classes",
+      "options": {
+        "classes": "tna-skip-links--demo"
+      },
+      "html": "<nav class=\"tna-skip-links\" aria-label=\"Skip links\" data-module=\"tna-skip-links\"><ul class=\"tna-skip-links__list\"><li class=\"tna-skip-links__item\"><a href=\"#main-content\" class=\"tna-skip-links__link\">Skip to main content</a></li></ul></nav>"
+    },
+    {
+      "name": "with attributes",
+      "options": {
+        "attributes": {
+          "data-fixturetest": "pass",
+          "data-fixturetest2": ""
+        }
+      },
+      "html": "<nav class=\"tna-skip-links\" aria-label=\"Skip links\" data-module=\"tna-skip-links\" data-fixturetest=\"pass\" data-fixturetest2><ul class=\"tna-skip-links__list\"><li class=\"tna-skip-links__item\"><a href=\"#main-content\" class=\"tna-skip-links__link\">Skip to main content</a></li></ul></nav>"
+    }
+  ]
+}

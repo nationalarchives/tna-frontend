@@ -41,7 +41,6 @@
 
     &--link {
       &,
-      &:link,
       &:visited {
         color: inherit;
       }
@@ -188,7 +187,6 @@
     text-decoration: none;
 
     &,
-    &:link,
     &:visited {
       color: var(--font-light);
     }
@@ -197,7 +195,6 @@
     &:focus-visible,
     &--selected {
       &,
-      &:link,
       &:visited {
         color: var(--font-base);
       }
@@ -254,7 +251,6 @@
     }
 
     &,
-    &:link,
     &:visited {
       color: inherit;
     }
@@ -320,7 +316,6 @@
       padding: spacing.space(0.5) 0;
 
       &,
-      &:link,
       &:visited {
         color: var(--font-light);
       }

@@ -1,0 +1,14 @@
+{%- set containerClasses = [params.classes] if params.classes else [] -%}
+{%- set classes = containerClasses | join(' ') -%}
+<nav class="tna-skip-links" aria-label="{{ params.ariaLabel or 'Skip links' }}" data-module="tna-skip-links"{% for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
+  <ul class="tna-skip-links__list">
+    <li class="tna-skip-links__item">
+      <a href="#{{ params.href or 'main-content' }}" class="tna-skip-links__link">{{ params.text or 'Skip to main content' }}</a>
+    </li>
+    {%- for item in params.items %}
+    <li class="tna-skip-links__item">
+      <a href="#{{ item.href }}" class="tna-skip-links__link">{{ item.text }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>

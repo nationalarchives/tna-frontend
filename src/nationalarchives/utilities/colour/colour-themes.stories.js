@@ -16,7 +16,7 @@ import Picture from "../../components/picture/template.njk?raw";
 import Radios from "../../components/radios/template.njk?raw";
 import SearchField from "../../components/search-field/template.njk?raw";
 import Select from "../../components/select/template.njk?raw";
-import SkipLink from "../../components/skip-link/template.njk?raw";
+import SkipLinks from "../../components/skip-links/template.njk?raw";
 import Tabs from "../../components/tabs/template.njk?raw";
 import TextInput from "../../components/text-input/template.njk?raw";
 import Textarea from "../../components/textarea/template.njk?raw";
@@ -90,9 +90,19 @@ const Template = ({ theme, accent, direction }) => {
 
   return `<div class="${tnaTemplateClasses.join(" ")}"${direction === "rtl" ? ' dir="rtl"' : ""}>
   <div class="${tnaTemplateBodyClasses.join(" ")}">
-    ${renderInlineString(SkipLink, {
+    ${renderInlineString(SkipLinks, {
       params: {
         href: "main-content",
+        items: [
+          {
+            text: "Skip to headings section",
+            href: "headings",
+          },
+          {
+            text: "Skip to forms section",
+            href: "forms",
+          },
+        ],
       },
     })}
     ${renderInlineString(PhaseBanner, {
@@ -233,7 +243,7 @@ const Template = ({ theme, accent, direction }) => {
         </div>
       </div>
       <hr>
-      <div class="tna-container tna-section">
+      <div id="headings" class="tna-container tna-section">
         <div class="tna-column tna-column--full">
           <h1 class="tna-heading-xl">
             This is a heading (XL)
@@ -1153,7 +1163,7 @@ const Template = ({ theme, accent, direction }) => {
           </div>
         </div>
       </div>
-      <div class="tna-section">
+      <div id="forms" class="tna-section">
         <div class="tna-container">
           <div class="tna-column tna-column--width-2-3 tna-column--full-small tna-column--full-tiny">
             <form>

@@ -46,7 +46,6 @@
 
     &--link {
       &,
-      &:link,
       &:visited {
         color: var(--font-base);
       }
@@ -184,7 +183,6 @@
     @include colour.colour-border("keyline", 1px, solid, block-end);
 
     &,
-    &:link,
     &:visited {
       color: var(--font-base);
     }
@@ -216,7 +214,6 @@
     text-decoration: none;
 
     &,
-    &:link,
     &:visited {
       color: var(--font-light);
     }

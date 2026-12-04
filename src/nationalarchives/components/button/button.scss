@@ -41,7 +41,6 @@ $button-border-width: 4px !default;
   @include borders.rounded-border;
 
   &,
-  &:link,
   &:visited {
     color: var(--button-text);
   }
@@ -81,7 +80,6 @@ $button-border-width: 4px !default;
     border-radius: var(--border-radius-none);
 
     &,
-    &:link,
     &:hover {
       color: var(--link);
     }
@@ -107,7 +105,6 @@ $button-border-width: 4px !default;
     @include colour.colour-border("button-accented-background");
 
     &,
-    &:link,
     &:visited {
       color: var(--button-accented-text);
     }

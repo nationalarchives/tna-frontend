@@ -31,7 +31,6 @@
     @include typography.main-font-weight-bold;
 
     &,
-    &:link,
     &:visited {
       color: var(--form-error-text);
     }

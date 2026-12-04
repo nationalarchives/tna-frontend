@@ -57,11 +57,6 @@
 
     cursor: pointer;
 
-    &,
-    &:link {
-      color: var(--link);
-    }
-
     &:visited {
       color: var(--link-visited);
     }

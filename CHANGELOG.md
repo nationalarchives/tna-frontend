@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Better support for SVG icons across a number of components
 - Button icons now need a `tna-button__icon` class, chip list icons need a `tna-chip__icon` class and definition list icons need a `tna-dl--icon` class
 - Changed `tna-button-group--full` to `tna-button-group--fill`
+- Refactored skip link component to add support for multiple skip links and improved accessibility, renamed from `skip-link` to `skip-links` in templates, scripts and styles
 
 ### Deprecated
 
@@ -51,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed support for `tna-background-[tint|contrast|accent|accent-light]` classes - use `tna-block-` instead
 - Secondary navigation component no longer has an `noUnindentation` option
 - Static error pages on release are no longer published
+- Removed explicit `:link` styles from links
 
 ### Fixed
 

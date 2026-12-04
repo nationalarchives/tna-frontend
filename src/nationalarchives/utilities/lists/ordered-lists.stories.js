@@ -117,7 +117,7 @@ const OrderedListNestedClasslessChildrenTemplate = ({
           <li>bodyStart
             <ol>
               <li>cookies</li>
-              <li>skipLink</li>
+              <li>SkipLinks</li>
             </ol>
           </li>
           <li>header</li>

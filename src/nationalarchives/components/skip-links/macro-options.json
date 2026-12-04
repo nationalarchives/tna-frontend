@@ -1,0 +1,51 @@
+[
+  {
+    "name": "text",
+    "type": "string",
+    "required": false,
+    "description": "If set, the text to appear in the main skip link.",
+    "default": "Skip to main content"
+  },
+  {
+    "name": "href",
+    "type": "string",
+    "required": false,
+    "description": "If set, the ID of the main element to skip to.",
+    "default": "#main-content"
+  },
+  {
+    "name": "items",
+    "type": "array",
+    "required": false,
+    "description": "An array of additional skip link items, each with text and href properties.",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "The text for the skip link item."
+      },
+      "href": {
+        "type": "string",
+        "description": "The ID of the element to skip to."
+      }
+    }
+  },
+  {
+    "name": "ariaLabel",
+    "type": "string",
+    "required": false,
+    "description": "Custom aria-label for the skip link navigation.",
+    "default": "Skip links"
+  },
+  {
+    "name": "classes",
+    "type": "string",
+    "required": false,
+    "description": "Classes to add to the skip link."
+  },
+  {
+    "name": "attributes",
+    "type": "object",
+    "required": false,
+    "description": "HTML attributes (for example data attributes) to add to the skip link."
+  }
+]

@@ -13,7 +13,7 @@ import { GlobalHeader } from "../src/nationalarchives/components/global-header/g
 import { Header } from "../src/nationalarchives/components/header/header.mjs";
 import { Picture } from "../src/nationalarchives/components/picture/picture.mjs";
 import { Sidebar } from "../src/nationalarchives/components/sidebar/sidebar.mjs";
-import { SkipLink } from "../src/nationalarchives/components/skip-link/skip-link.mjs";
+import { SkipLinks } from "../src/nationalarchives/components/skip-links/skip-links.mjs";
 import { Tabs } from "../src/nationalarchives/components/tabs/tabs.mjs";
 import { TextInputPassword } from "../src/nationalarchives/components/text-input/text-input.mjs";
 import { TextAreaItemisedRows } from "../src/nationalarchives/components/textarea/textarea.mjs";
@@ -41,7 +41,9 @@ export default {
       <div data-module="tna-global-header"></div>
       <div data-module="tna-header"></div>
       <div data-module="tna-picture"></div>
-      <div data-module="tna-skip-link"></div>
+      <div data-module="tna-skip-links">
+        <a href="#main-content" class="tna-skip-links__link">Jump to main content</a>
+      </div>
       <div data-module="tna-tabs"></div>
       <div data-module="tna-text-input"></div>
       <div data-module="tna-textarea-itemised-rows"></div>
@@ -78,7 +80,7 @@ export const Initialised = {
     new Header();
     new Picture();
     new Sidebar();
-    new SkipLink();
+    new SkipLinks();
     new Tabs();
     new TextInputPassword();
     new TextAreaItemisedRows();

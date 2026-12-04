@@ -49,14 +49,10 @@ p {
 }
 
 a {
+  color: var(--link);
   @include typography.interactable-text-decoration;
 
   border-radius: var(--border-radius-none);
-
-  &,
-  &:link {
-    color: var(--link);
-  }
 
   &:visited {
     color: var(--link-visited);

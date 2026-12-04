@@ -3,7 +3,7 @@
 {%- from "nationalarchives/components/cookie-banner/macro.njk" import tnaCookieBanner -%}
 {%- from "nationalarchives/components/footer/macro.njk" import tnaFooter -%}
 {%- from "nationalarchives/components/header/macro.njk" import tnaHeader -%}
-{%- from "nationalarchives/components/skip-link/macro.njk" import tnaSkipLink -%}
+{%- from "nationalarchives/components/skip-links/macro.njk" import tnaSkipLinks -%}
 
 {%- from "nationalarchives/templates/macros/page-site-title-display.njk" import tnaPageSiteTitleDisplay -%}
 
@@ -37,12 +37,12 @@
         }) | indent(6) }}
       {% endblock cookies %}
       
-      {% block skipLink %}
-      {{ tnaSkipLink({
+      {% block SkipLinks %}
+      {{ tnaSkipLinks({
         href: 'main-content',
         text: 'Skip to main content'
       }) | indent(6) }}
-      {% endblock skipLink %}
+      {% endblock SkipLinks %}
     {% endblock bodyStart %}
 
     {% block header %}

@@ -12,7 +12,7 @@ import { GlobalHeader } from "./components/global-header/global-header.mjs";
 import { Header } from "./components/header/header.mjs";
 import { Picture } from "./components/picture/picture.mjs";
 import { Sidebar } from "./components/sidebar/sidebar.mjs";
-import { SkipLink } from "./components/skip-link/skip-link.mjs";
+import { SkipLinks } from "./components/skip-links/skip-links.mjs";
 import { Tabs } from "./components/tabs/tabs.mjs";
 import { TextInputPassword } from "./components/text-input/text-input.mjs";
 import {
@@ -149,9 +149,9 @@ const initAll = (options = {}) => {
     new Sidebar($sidebar, { scrollTopThreshold, disableHighlightSize });
   }
 
-  const $skipLinks = $scope.querySelectorAll('[data-module="tna-skip-link"]');
-  $skipLinks.forEach(($skipLink) => {
-    new SkipLink($skipLink);
+  const $skipLinks = $scope.querySelectorAll('[data-module="tna-skip-links"]');
+  $skipLinks.forEach(($skipLinkModule) => {
+    new SkipLinks($skipLinkModule);
   });
 
   const $tabs = $scope.querySelectorAll('[data-module="tna-tabs"]');
@@ -231,7 +231,7 @@ export {
   Header,
   Picture,
   Sidebar,
-  SkipLink,
+  SkipLinks,
   Tabs,
   TextInputPassword,
   TextAreaItemisedRows,

@@ -128,7 +128,7 @@ const checkExists = [
   ...componentFiles("secondary-navigation"),
   ...componentFiles("select"),
   ...componentFiles("sidebar", "Sidebar"),
-  ...componentFiles("skip-link", "SkipLink"),
+  ...componentFiles("skip-links", "SkipLinks"),
   ...componentFiles("tabs", "Tabs"),
   ...componentFiles("tags"),
   ...componentFiles("text-input", "TextInputPassword"),

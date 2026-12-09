@@ -208,7 +208,7 @@ test("character count uses locale-specific plural messages", () => {
 
 test("progressive dates accept translated and existing month names", () => {
   withDocument(
-    fixture("date-input", "progressive with translated month names"),
+    fixture("date-input", "with translated month names"),
     (document) => {
       const root = document.querySelector(".tna-date-input");
       const component = new DateInputProgressive(root);

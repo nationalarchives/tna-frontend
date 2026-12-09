@@ -15,6 +15,12 @@ export default {
       items: { control: "object" },
       id: { control: "text" },
       bounded: { control: "boolean" },
+      imageCountText: { control: "text" },
+      previousText: { control: "text" },
+      nextText: { control: "text" },
+      previousAriaLabel: { control: "text" },
+      nextAriaLabel: { control: "text" },
+      thumbnailAriaLabel: { control: "text" },
       classes: { control: "text" },
       attributes: { control: "object" },
     }).map(([key, value]) => [

@@ -126,8 +126,10 @@ export class Gallery {
       }
     });
     this.currentId = id;
-    /* eslint-disable-next-line no-magic-numbers */
-    this.$liveRegion.textContent = `Image ${this.getCurrentItemIndex() + 1} of ${this.$items.length}`;
+    this.$liveRegion.textContent =
+      this.$itemsContainer.querySelector(
+        ".tna-gallery__item:not([hidden]) .tna-gallery__item-header",
+      )?.textContent || "";
   }
 
   getCurrentItemIndex() {

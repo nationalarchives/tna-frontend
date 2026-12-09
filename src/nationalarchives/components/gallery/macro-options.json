@@ -75,6 +75,48 @@
     "description": "A unique ID for the gallery component."
   },
   {
+    "name": "imageCountText",
+    "type": "string",
+    "required": false,
+    "description": "Image position text. Use `{current}` and `{total}` for the image number and total.",
+    "default": "Image {current} of {total}"
+  },
+  {
+    "name": "previousText",
+    "type": "string",
+    "required": false,
+    "description": "Text for the previous image button.",
+    "default": "Previous"
+  },
+  {
+    "name": "previousAriaLabel",
+    "type": "string",
+    "required": false,
+    "description": "Accessible label for the previous image button. By default it describes the previous image and, when present, the gallery title.",
+    "default": "Show previous gallery image"
+  },
+  {
+    "name": "nextText",
+    "type": "string",
+    "required": false,
+    "description": "Text for the next image button.",
+    "default": "Next"
+  },
+  {
+    "name": "nextAriaLabel",
+    "type": "string",
+    "required": false,
+    "description": "Accessible label for the next image button. By default it describes the next image and, when present, the gallery title.",
+    "default": "Show next gallery image"
+  },
+  {
+    "name": "thumbnailAriaLabel",
+    "type": "string",
+    "required": false,
+    "description": "Accessible label for thumbnail buttons. Use `{current}` and `{total}` for the image number and total. If the `title` is present, it will default to `Show image {current} of {total} of '{title}' gallery`.",
+    "default": "Show gallery image {current} of {total}"
+  },
+  {
     "name": "bounded",
     "type": "boolean",
     "required": false,

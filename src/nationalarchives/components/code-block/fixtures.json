@@ -59,7 +59,7 @@
           "copiedLabel": "Code copie"
         }
       },
-      "html": "<div class=\"tna-code-block\" title=\"example.txt\" data-module=\"tna-code-block\" data-copied-label=\"Code copie\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy code for example.txt\" aria-label=\"Copy code for example.txt\" hidden aria-live=\"assertive\">Copier</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Bloc de code: example.txt\"><code class=\"language-plain\">example</code></pre></div>"
+      "html": "<div class=\"tna-code-block\" title=\"example.txt\" data-copied-label=\"Code copie\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy this code block for example.txt\" aria-label=\"Copy this code block for example.txt\" hidden aria-live=\"assertive\">Copier</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Bloc de code: example.txt\"><code class=\"language-plain\">example</code></pre></div>"
     },
     {
       "name": "with classes",

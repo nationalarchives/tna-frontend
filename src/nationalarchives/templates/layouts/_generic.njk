@@ -7,6 +7,8 @@
 
 {%- from "nationalarchives/templates/macros/page-site-title-display.njk" import tnaPageSiteTitleDisplay -%}
 
+{%- set siteTitle = siteTitle | default('The National Archives') -%}
+
 <!DOCTYPE html>
 <html lang="{{ htmlLang | default('en') }}" class="tna-template{% if theme and theme != 'light' %} tna-template--{{ theme }}-theme{% endif %}{% if themeAccent %} tna-template--{{ themeAccent }}-accent{% endif %}{% if htmlClasses %} {{ htmlClasses }}{% endif %}"{% for attribute, value in htmlAttributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
   <head>
@@ -33,6 +35,7 @@
       
       {% block cookies %}
         {{ tnaCookieBanner({
+          serviceName: siteTitle,
           cookiesUrl: '#/cookies'
         }) | indent(6) }}
       {% endblock cookies %}

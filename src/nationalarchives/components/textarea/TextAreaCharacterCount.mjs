@@ -34,18 +34,29 @@ export default class TextAreaCharacterCount {
       throw new Error(`Unsupported count type: ${this.countType}`);
     }
     this.config = countConfigOptions[this.countType];
+    if (this.$formFieldInput.dataset.countMessages) {
+      this.messages = JSON.parse(this.$formFieldInput.dataset.countMessages);
+    }
 
     this.init(options);
   }
 
   init(options) {
+    const language =
+      options.language ||
+      this.$formFieldInput.closest("[lang]")?.lang ||
+      navigator.language ||
+      "en";
+    if (this.messages) {
+      this.pluralRules = new Intl.PluralRules(language);
+      this.numberFormat = new Intl.NumberFormat(language);
+    }
     this.segmenter = null;
     if (
       typeof Intl !== "undefined" &&
       typeof Intl.Segmenter === "function" &&
       this.config.segmenterGranularity
     ) {
-      const language = options.language || navigator.language || "en";
       this.segmenter = new Intl.Segmenter(language, {
         granularity: this.config.segmenterGranularity,
       });
@@ -141,6 +152,22 @@ export default class TextAreaCharacterCount {
 
   getCurrentLengthMessage() {
     const currentLength = this.getCurrentLength();
+    if (this.messages) {
+      const difference = Math.abs(this.max - currentLength);
+      let kind = "remaining";
+      if (currentLength > this.max) {
+        kind = "tooMany";
+      }
+      const messages = this.messages[kind];
+      const category = this.pluralRules.select(difference);
+      const message = messages && (messages[category] || messages.other);
+      if (message) {
+        return message.replaceAll(
+          "{count}",
+          this.numberFormat.format(difference),
+        );
+      }
+    }
 
     const [singularLabel, pluralLabel] = this.config.labels;
     let typeLabel = pluralLabel;

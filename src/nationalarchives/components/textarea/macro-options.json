@@ -53,6 +53,13 @@
         "type": "string",
         "required": true,
         "description": "The error text to display."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "The visually hidden prefix for the error.",
+        "default": "Error:"
       }
     ]
   },
@@ -74,6 +81,41 @@
         "required": false,
         "description": "The type of character count to display. Can be `length`, `characters` or `words`. `length` counts the number of raw characters used, `characters` counts the number of visual characters, and `words` counts the number of words.",
         "default": "length"
+      },
+      {
+        "name": "initialText",
+        "type": "string",
+        "required": false,
+        "description": "Count message shown before JavaScript runs. Use `{max}` for the maximum. Use `{max}` as a placeholder for the maximum number of characters.",
+        "default": "You can enter up to {max} {countType}."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "required": false,
+        "description": "Messages for the current count. Each of `remaining` and `tooMany` is an object keyed by [CLDR plural categories](https://cldr.unicode.org/index/cldr-spec/plural-rules) (`zero`, `one`, `two`, `few`, `many`, `other`). Include `other` as a fallback and use `{count}` for the number. The nearest `lang` attribute selects plural rules and number formatting.",
+        "params": [
+          {
+            "name": "remaining",
+            "type": "object",
+            "required": false,
+            "description": "Plural-category messages for the number remaining. Use `{count}` as a placeholder for the number remaining.",
+            "default": {
+              "one": "{count} remaining",
+              "other": "{count} remaining"
+            }
+          },
+          {
+            "name": "tooMany",
+            "type": "object",
+            "required": false,
+            "description": "Plural-category messages for the number over the limit. Use `{count}` as a placeholder for the number over the limit.",
+            "default": {
+              "one": "{count} too many",
+              "other": "{count} too many"
+            }
+          }
+        ]
       },
       {
         "name": "threshold",
@@ -102,7 +144,7 @@
     "name": "autocapitalize",
     "type": "string",
     "required": false,
-    "description": "If `true`, enable [automatic capitalization](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize) for the text input. This is not supported in all browsers.",
+    "description": "If `true`, enable [automatic capitalisation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize) for the text input. This is not supported in all browsers.",
     "default": "off"
   },
   {
@@ -138,6 +180,80 @@
     "required": false,
     "description": "If `true`, when JavaScript is available, parse each row of the textarea content into a list of items. Ignored if `characterCount` is enabled.",
     "default": false
+  },
+  {
+    "name": "itemiseRowsLabels",
+    "type": "object",
+    "required": false,
+    "description": "Labels and announcements for the enhanced itemised rows input.",
+    "params": [
+      {
+        "name": "enhancedHint",
+        "type": "string",
+        "required": false,
+        "description": "Hint shown when the input is enhanced.",
+        "default": "Enter an item and press enter"
+      },
+      {
+        "name": "add",
+        "type": "string",
+        "required": false,
+        "description": "Text for the add button.",
+        "default": "Add"
+      },
+      {
+        "name": "addAriaLabel",
+        "type": "string",
+        "required": false,
+        "description": "Accessible add button label. Use `{label}` for the field label.",
+        "default": "Add to list for '{label}'"
+      },
+      {
+        "name": "alreadyAdded",
+        "type": "string",
+        "required": false,
+        "description": "Announcement for a duplicate item. Use `{value}` for the item.",
+        "default": "'{value}' already added"
+      },
+      {
+        "name": "added",
+        "type": "string",
+        "required": false,
+        "description": "Announcement for an added item. Use `{value}` for the item.",
+        "default": "'{value}' added"
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "required": false,
+        "description": "Announcement when attempting to add an empty item.",
+        "default": "Enter an item to add"
+      },
+      {
+        "name": "removed",
+        "type": "string",
+        "required": false,
+        "description": "Announcement for a removed item. Use `{value}` for the item.",
+        "default": "'{value}' removed"
+      },
+      {
+        "name": "remove",
+        "type": "string",
+        "required": false,
+        "description": "Text for an item's remove button. Use `{value}` for the item.",
+        "default": "Remove '{value}'"
+      },
+      {
+        "name": "count",
+        "type": "object",
+        "required": false,
+        "description": "Count messages keyed by [CLDR plural categories](https://cldr.unicode.org/index/cldr-spec/plural-rules) (`zero`, `one`, `two`, `few`, `many`, `other`). Include `other` as a fallback and use `{count}` for the number. The nearest `lang` attribute selects plural rules and number formatting.",
+        "default": {
+          "one": "{count} item added",
+          "other": "{count} items added"
+        }
+      }
+    ]
   },
   {
     "name": "formItemClasses",

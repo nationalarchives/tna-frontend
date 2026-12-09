@@ -24,10 +24,21 @@ export default class TextAreaItemisedRows {
       throw new Error("Expected a textarea element");
     }
 
-    const { enhancedHint } = options;
-    this.enhancedHint = "Enter an item and press enter";
-    if (enhancedHint) {
-      this.enhancedHint = enhancedHint;
+    this.labels = JSON.parse(
+      this.$formItemInput.dataset.itemiseRowsLabels || "{}",
+    );
+    this.enhancedHint =
+      options.enhancedHint ||
+      this.labels.enhancedHint ||
+      "Enter an item and press enter";
+    if (this.labels.count) {
+      const language =
+        options.language ||
+        this.$formItemInput.closest("[lang]")?.lang ||
+        navigator.language ||
+        "en";
+      this.pluralRules = new Intl.PluralRules(language);
+      this.numberFormat = new Intl.NumberFormat(language);
     }
 
     this.values = this.$formItemInput.value
@@ -65,10 +76,13 @@ export default class TextAreaItemisedRows {
       "tna-button",
       "tna-button--small",
     );
-    this.$formFieldNewInputAddButton.innerText = "Add";
+    this.$formFieldNewInputAddButton.innerText = this.labels.add || "Add";
     this.$formFieldNewInputAddButton.setAttribute(
       "aria-label",
-      `Add to list for '${this.$formItemHeader.innerText}'`,
+      (this.labels.addAriaLabel || "Add to list for '{label}'").replaceAll(
+        "{label}",
+        this.$formItemHeader.innerText,
+      ),
     );
     this.$formItemBody.appendChild(this.$formFieldNewInputAddButton);
     this.$formFieldNewInputAddButton.addEventListener("click", () => {
@@ -135,15 +149,25 @@ export default class TextAreaItemisedRows {
     const newValue = this.normaliseValue(value);
     if (newValue) {
       if (this.isValueInList(newValue)) {
-        this.updateAriaText(`'${newValue}' already added`);
+        this.updateAriaText(
+          (this.labels.alreadyAdded || "'{value}' already added").replaceAll(
+            "{value}",
+            newValue,
+          ),
+        );
       } else {
         this.values.push(newValue);
         this.$formItemInput.value = this.values.join("\n");
         this.updateList();
-        this.updateAriaText(`'${newValue}' added`);
+        this.updateAriaText(
+          (this.labels.added || "'{value}' added").replaceAll(
+            "{value}",
+            newValue,
+          ),
+        );
       }
     } else {
-      this.updateAriaText("Enter an item to add");
+      this.updateAriaText(this.labels.empty || "Enter an item to add");
     }
     this.$formFieldNewInput.value = "";
     this.$formFieldNewInput.focus();
@@ -157,7 +181,12 @@ export default class TextAreaItemisedRows {
       );
       this.$formItemInput.value = this.values.join("\n");
       this.updateList();
-      this.updateAriaText(`'${removeValue}' removed`);
+      this.updateAriaText(
+        (this.labels.removed || "'{value}' removed").replaceAll(
+          "{value}",
+          removeValue,
+        ),
+      );
     }
     if (this.values.length) {
       this.$valuesList.setAttribute("tabindex", "0");
@@ -178,7 +207,9 @@ export default class TextAreaItemisedRows {
         $item.appendChild($itemLabel);
 
         const $removeItemButton = document.createElement("button");
-        $removeItemButton.innerText = `Remove '${value}'`;
+        $removeItemButton.innerText = (
+          this.labels.remove || "Remove '{value}'"
+        ).replaceAll("{value}", value);
         $removeItemButton.setAttribute("type", "button");
         $removeItemButton.classList.add("tna-compound-filters__link");
         $removeItemButton.addEventListener("click", () => {
@@ -189,6 +220,17 @@ export default class TextAreaItemisedRows {
       })
       .forEach(($item) => this.$valuesList.appendChild($item));
 
+    if (this.labels.count) {
+      const category = this.pluralRules.select(this.values.length);
+      const message = this.labels.count[category] || this.labels.count.other;
+      if (message) {
+        this.$formFieldCounter.innerText = message.replaceAll(
+          "{count}",
+          this.numberFormat.format(this.values.length),
+        );
+        return;
+      }
+    }
     let innerTextItemValue = "item";
     /* eslint-disable-next-line no-magic-numbers */
     if (this.values.length !== 1) {

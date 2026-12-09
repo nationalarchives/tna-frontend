@@ -16,12 +16,18 @@
   {%- if params.characterCount.countType %} data-count-type="{{ params.characterCount.countType }}"{%- endif %}
   {%- if params.characterCount.threshold %} data-count-threshold="{{ params.characterCount.threshold }}"{%- endif %}
   {%- if params.characterCount.debounceDuration %} data-debounce-duration="{{ params.characterCount.debounceDuration }}"{%- endif %}
+  {%- if params.characterCount.messages %} data-count-messages="{{ params.characterCount.messages | dump }}"{%- endif %}
   {%- endif %}
+  {%- if params.itemiseRows and params.itemiseRowsLabels %} data-itemise-rows-labels="{{ params.itemiseRowsLabels | dump }}"{%- endif %}
   {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>{{ params.value }}</textarea>
   {%- if params.characterCount %}
+  {%- if params.characterCount.initialText %}
+  {%- set characterCountMessage = params.characterCount.initialText | replace('{max}', params.characterCount.max) %}
+  {%- else %}
   {%- set characterCountMessage %}
     You can enter up to {{ params.characterCount.max }} {{ params.characterCount.countType | default('characters') }}
   {%- endset %}
+  {%- endif %}
   <div id="{{ params.id }}-count" class="tna-visually-hidden">{{ characterCountMessage }}</div>
   <p class="tna-textarea-count" aria-hidden="true">{{ characterCountMessage }}</p>
   <div class="tna-textarea-count__screen-reader-status tna-visually-hidden" aria-live="polite">{{ characterCountMessage }}</div>

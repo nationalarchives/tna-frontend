@@ -222,6 +222,67 @@
         }
       },
       "html": "<div class=\"tna-form-item\" data-testattribute=\"foobar\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"feedback\">Enter your feedback</label></div><div class=\"tna-form-item__body\"><textarea id=\"feedback\" class=\"tna-textarea\" name=\"name\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" rows=\"5\"></textarea></div></div>"
+    },
+    {
+      "name": "with translated error prefix",
+      "options": {
+        "label": "Enter your feedback",
+        "headingSize": "m",
+        "id": "feedback",
+        "name": "feedback",
+        "error": {
+          "text": "Valeur incorrecte",
+          "label": "Erreur :"
+        }
+      },
+      "html": "<div class=\"tna-form-item tna-form-item--error\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"feedback\">Enter your feedback</label></div><p id=\"feedback-error\" class=\"tna-form-item__error\"><span class=\"tna-visually-hidden\">Erreur :</span> Valeur incorrecte</p><div class=\"tna-form-item__body\"><textarea id=\"feedback\" class=\"tna-textarea\" name=\"feedback\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" rows=\"5\" aria-describedby=\" feedback-error \"></textarea></div></div>"
+    },
+    {
+      "name": "with translated itemised row labels",
+      "options": {
+        "id": "items",
+        "name": "items",
+        "label": "Elements",
+        "itemiseRows": true,
+        "itemiseRowsLabels": {
+          "enhancedHint": "Saisissez un element",
+          "add": "Ajouter",
+          "addAriaLabel": "Ajouter a {label}",
+          "alreadyAdded": "{value} existe deja",
+          "added": "{value} ajoute",
+          "empty": "Saisissez une valeur",
+          "removed": "{value} supprime",
+          "remove": "Supprimer {value}",
+          "count": {
+            "one": "{count} element ajoute",
+            "other": "{count} elements ajoutes"
+          }
+        }
+      },
+      "html": "<div class=\"tna-form-item\" data-module=\"tna-textarea-itemised-rows\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"items\">Elements</label></div><div class=\"tna-form-item__body\"><textarea id=\"items\" class=\"tna-textarea\" name=\"items\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" rows=\"5\" data-itemise-rows-labels=\"{&quot;enhancedHint&quot;:&quot;Saisissez un element&quot;,&quot;add&quot;:&quot;Ajouter&quot;,&quot;addAriaLabel&quot;:&quot;Ajouter a {label}&quot;,&quot;alreadyAdded&quot;:&quot;{value} existe deja&quot;,&quot;added&quot;:&quot;{value} ajoute&quot;,&quot;empty&quot;:&quot;Saisissez une valeur&quot;,&quot;removed&quot;:&quot;{value} supprime&quot;,&quot;remove&quot;:&quot;Supprimer {value}&quot;,&quot;count&quot;:{&quot;one&quot;:&quot;{count} element ajoute&quot;,&quot;other&quot;:&quot;{count} elements ajoutes&quot;}}\"></textarea></div></div>"
+    },
+    {
+      "name": "with translated count messages",
+      "options": {
+        "id": "message",
+        "name": "message",
+        "label": "Message",
+        "characterCount": {
+          "max": 2,
+          "initialText": "Maximum : {max}",
+          "messages": {
+            "remaining": {
+              "one": "{count} caractere restant",
+              "other": "{count} caracteres restants"
+            },
+            "tooMany": {
+              "one": "{count} caractere en trop",
+              "other": "{count} caracteres en trop"
+            }
+          }
+        }
+      },
+      "html": "<div class=\"tna-form-item\" data-module=\"tna-textarea-character-count\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"message\">Message</label></div><div class=\"tna-form-item__body\"><textarea id=\"message\" class=\"tna-textarea\" name=\"message\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" rows=\"5\" aria-describedby=\"  message-count\" data-max-length=\"2\" data-count-messages=\"{&quot;remaining&quot;:{&quot;one&quot;:&quot;{count} caractere restant&quot;,&quot;other&quot;:&quot;{count} caracteres restants&quot;},&quot;tooMany&quot;:{&quot;one&quot;:&quot;{count} caractere en trop&quot;,&quot;other&quot;:&quot;{count} caracteres en trop&quot;}}\"></textarea><div id=\"message-count\" class=\"tna-visually-hidden\">Maximum : 2</div><p class=\"tna-textarea-count\" aria-hidden=\"true\">Maximum : 2</p><div class=\"tna-textarea-count__screen-reader-status tna-visually-hidden\" aria-live=\"polite\">Maximum : 2</div></div></div>"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 {%- set containerClasses = [params.classes] if params.classes else [] -%}
 {%- set classes = containerClasses | join(' ') -%}
-<div class="tna-code-block{% if classes %} {{ classes }}{% endif %}"{% if params.filename %} title="{{ params.filename }}"{% endif %}{%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}{% if params.copy.enabled %} data-module="tna-code-block"{% endif %}>
+<div class="tna-code-block{% if classes %} {{ classes }}{% endif %}"{% if params.filename %} title="{{ params.filename }}"{% endif %}{% if params.copy.copiedLabel %} data-copied-label="{{ params.copy.copiedLabel }}"{% endif %}{%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}{% if params.copy.enabled %} data-module="tna-code-block"{% endif %}>
   {{ tnaButton({
     text: params.copy.label | default("Copy code"),
     title: ((params.copy.titlePrefix | default("Copy code for")) ~ " " ~ params.filename) if params.filename else "",
@@ -15,5 +15,5 @@
       "aria-live": "assertive"
     }
   }) }}
-  <pre class="tna-code-block__pre" tabindex="0" role="region" aria-label="Code block{% if params.filename %}: {{ params.filename }}{% endif %}"><code class="language-{{ params.language or 'plain' }}">{%- if caller -%}{{ caller() }}{%- else -%}{{ params.code }}{%- endif -%}</code></pre>
+  <pre class="tna-code-block__pre" tabindex="0" role="region" aria-label="{{ params.ariaLabel or 'Code block' }}{% if params.filename %}: {{ params.filename }}{% endif %}"><code class="language-{{ params.language or 'plain' }}">{%- if caller -%}{{ caller() }}{%- else -%}{{ params.code }}{%- endif -%}</code></pre>
 </div>

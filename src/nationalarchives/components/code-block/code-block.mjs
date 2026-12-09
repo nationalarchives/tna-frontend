@@ -21,7 +21,8 @@ export class CodeBlock {
     this.$copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(this.$code.innerText);
-        this.$copyButton.innerText = "Code copied";
+        this.$copyButton.innerText =
+          this.$module.dataset.copiedLabel || "Code copied";
       } catch {
         this.$copyButton.innerText = this.copyButtonStartingText;
       }

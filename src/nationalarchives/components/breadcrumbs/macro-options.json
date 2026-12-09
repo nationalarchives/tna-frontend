@@ -40,6 +40,13 @@
     "default": "Breadcrumbs"
   },
   {
+    "name": "expandLabel",
+    "type": "string",
+    "required": false,
+    "description": "The accessible label for the button that expands collapsed breadcrumbs.",
+    "default": "Expand breadcrumbs"
+  },
+  {
     "name": "classes",
     "type": "string",
     "required": false,

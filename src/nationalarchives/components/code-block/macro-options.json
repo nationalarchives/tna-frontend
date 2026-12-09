@@ -19,6 +19,13 @@
     "description": "If set, adds the programming language of the code block which enables syntax highlighting with Prism.js."
   },
   {
+    "name": "ariaLabel",
+    "type": "string",
+    "required": false,
+    "description": "The accessible label for the code region. The filename, if present, is appended.",
+    "default": "Code block"
+  },
+  {
     "name": "copy",
     "type": "object",
     "required": false,
@@ -37,6 +44,13 @@
         "required": false,
         "description": "The visible label for the copy button.",
         "default": "Copy code"
+      },
+      {
+        "name": "copiedLabel",
+        "type": "string",
+        "required": false,
+        "description": "The button label after code has been copied.",
+        "default": "Code copied"
       },
       {
         "name": "titlePrefix",

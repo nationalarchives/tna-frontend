@@ -34,8 +34,11 @@ export class Breadcrumbs {
 
     const $expandButton = document.createElement("button");
     $expandButton.classList.add("tna-breadcrumbs__link");
-    $expandButton.innerHTML =
-      "<span class='tna-visually-hidden'>Expand breadcrumbs</span>&hellip;";
+    const $expandLabel = document.createElement("span");
+    $expandLabel.classList.add("tna-visually-hidden");
+    $expandLabel.textContent =
+      this.$module.dataset.expandLabel || "Expand breadcrumbs";
+    $expandButton.append($expandLabel, "\u2026");
     $expandButton.setAttribute("type", "button");
     $expandButton.setAttribute("aria-expanded", "false");
     $expandButton.setAttribute("aria-controls", uniqueId);

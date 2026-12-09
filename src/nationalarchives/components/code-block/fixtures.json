@@ -47,17 +47,19 @@
       "html": "<div class=\"tna-code-block\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\">Copy this code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
     },
     {
-      "name": "with custom copy button and filename",
+      "name": "with translated labels",
       "options": {
-        "code": "Plaintext code block",
-        "filename": "index.html",
+        "code": "example",
+        "filename": "example.txt",
+        "ariaLabel": "Bloc de code",
         "copy": {
           "enabled": true,
-          "label": "Copy this code",
-          "titlePrefix": "Copy this code block for"
+          "titlePrefix": "Copy this code block for",
+          "label": "Copier",
+          "copiedLabel": "Code copie"
         }
       },
-      "html": "<div class=\"tna-code-block\" title=\"index.html\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy this code block for index.html\" aria-label=\"Copy this code block for index.html\" hidden aria-live=\"assertive\">Copy this code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block: index.html\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
+      "html": "<div class=\"tna-code-block\" title=\"example.txt\" data-module=\"tna-code-block\" data-copied-label=\"Code copie\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy code for example.txt\" aria-label=\"Copy code for example.txt\" hidden aria-live=\"assertive\">Copier</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Bloc de code: example.txt\"><code class=\"language-plain\">example</code></pre></div>"
     },
     {
       "name": "with classes",

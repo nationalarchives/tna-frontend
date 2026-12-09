@@ -252,46 +252,6 @@
     &__navigation-item-link {
       @include typography.font-size(16);
     }
-
-    &--collapse-on-medium &__navigation-wrapper {
-      inline-size: 100%;
-    }
-
-    &--collapse-on-medium &__top-navigation-wrapper {
-      flex: 1;
-
-      order: 2;
-    }
-
-    &--collapse-on-medium &__main {
-      padding-block-end: spacing.space(1);
-    }
-
-    &--collapse-on-medium &__logo {
-      gap: spacing.space(0.75);
-    }
-
-    &--collapse-on-medium &__logo-wrapper {
-      margin-block: spacing.space(0.5) spacing.space(0.5);
-    }
-
-    &--collapse-on-medium .tna-logo {
-      inline-size: 5rem;
-    }
-
-    &--collapse-on-medium &__logo-strapline {
-      line-height: math.div(5rem, 3);
-    }
-
-    &--collapse-on-medium &__navigation {
-      margin-block-end: spacing.space(0.5);
-    }
-
-    &--collapse-on-medium &__navigation,
-    &--collapse-on-medium &__navigation-item,
-    &--collapse-on-medium &__navigation-item-link {
-      block-size: auto;
-    }
   }
 
   @include media.on-mobile {

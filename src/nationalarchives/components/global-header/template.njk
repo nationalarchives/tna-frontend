@@ -2,16 +2,13 @@
 {%- from "nationalarchives/templates/partials/logo/macro.njk" import tnaLogo -%}
 
 {%- set containerClasses = [params.classes] if params.classes else [] -%}
-{%- if params.collapseOnMedium -%}
-  {%- set containerClasses = containerClasses.concat('tna-global-header--collapse-on-medium') -%}
-{%- endif -%}
 {%- set classes = containerClasses | join(' ') -%}
 
 {% if "logo" in params %}
   {% set logo = params.logo %}
 {% elif params.defaultContent %}
   {% set logo = {
-    href: (params.defaultContentBaseURL or "") ~ "/",
+    href: (params.defaultContentBaseURL | default("")) ~ "/",
     title: "The National Archives home page"
   } %}
 {% else %}
@@ -24,27 +21,27 @@
   {% set navigation = [
     {
       text: "Visit",
-      href: (params.defaultContentBaseURL or "") ~ "/visit/"
+      href: (params.defaultContentBaseURL | default("")) ~ "/visit/"
     },
     {
       text: "What’s on",
-      href: (params.defaultContentBaseURL or "") ~ "/whats-on/"
+      href: (params.defaultContentBaseURL | default("")) ~ "/whats-on/"
     },
     {
       text: "Explore the collection",
-      href: (params.defaultContentBaseURL or "") ~ "/explore-the-collection/"
+      href: (params.defaultContentBaseURL | default("")) ~ "/explore-the-collection/"
     },
     {
       text: "Help using the archive",
-      href: (params.defaultContentBaseURL or "") ~ "/help-with-your-research/"
+      href: (params.defaultContentBaseURL | default("")) ~ "/help-with-your-research/"
     },
     {
       text: "Education",
-      href: (params.defaultContentBaseURL or "") ~ "/education/"
+      href: (params.defaultContentBaseURL | default("")) ~ "/education/"
     },
     {
       text: "Professional guidance and services",
-      href: (params.defaultContentBaseURL or "") ~ "/professional-guidance-and-services/"
+      href: (params.defaultContentBaseURL | default("")) ~ "/professional-guidance-and-services/"
     }
   ] %}
 {% else %}
@@ -57,7 +54,7 @@
   {% set topNavigation = [
     {
       text: "Search",
-      href: (params.defaultContentBaseURL or "") ~ "/search/",
+      href: (params.defaultContentBaseURL | default("")) ~ "/search/",
       icon: "search"
     },
     {
@@ -92,14 +89,14 @@
     </div>
     {%- if topNavigation | length or navigation | length %}
     <div class="tna-column tna-column--order-2 tna-global-header__navigation-button-wrapper">
-      <button class="tna-global-header__navigation-button" type="button" aria-controls="{{ (params.navigationId or 'tna-header__navigation') if (navigation | length) else '' }} {{ (params.topNavigationId or 'tna-header__top-navigation') if (topNavigation | length) else '' }}" hidden>
-        Menu
+      <button class="tna-global-header__navigation-button" type="button" aria-controls="{{ (params.navigationId | default('tna-header__navigation')) if (navigation | length) else '' }} {{ (params.topNavigationId | default('tna-header__top-navigation')) if (topNavigation | length) else '' }}"{% if params.openMenuLabel %} data-open-menu-label="{{ params.openMenuLabel }}"{% endif %}{% if params.closeMenuLabel %} data-close-menu-label="{{ params.closeMenuLabel }}"{% endif %} hidden>
+        {{ params.menuButtonText | default('Menu') }}
         <span class="tna-global-header__hamburger"></span>
       </button>
     </div>
     {%- endif %}
     {%- if navigation | length %}
-    <nav class="tna-column tna-column--full-small tna-column--full-tiny tna-column--order-3 tna-global-header__navigation-wrapper" id="{{ params.navigationId or 'tna-header__navigation' }}" aria-label="Primary">
+    <nav class="tna-column tna-column--full-small tna-column--full-tiny tna-column--order-3 tna-global-header__navigation-wrapper" id="{{ params.navigationId | default('tna-header__navigation') }}" aria-label="{{ params.navigationAriaLabel | default('Primary') }}">
       <ul class="tna-global-header__navigation">
         {%- for item in navigation %}
         <li class="tna-global-header__navigation-item">
@@ -110,7 +107,7 @@
     </nav>
     {%- endif %}
     {%- if topNavigation | length %}
-    <nav class="tna-column tna-column--full tna-column--order-1 tna-column--order-4-small tna-column--order-4-tiny tna-global-header__top-navigation-wrapper" id="{{ params.topNavigationId or 'tna-header__top-navigation' }}" aria-label="Secondary">
+    <nav class="tna-column tna-column--full tna-column--order-1 tna-column--order-4-small tna-column--order-4-tiny tna-global-header__top-navigation-wrapper" id="{{ params.topNavigationId | default('tna-header__top-navigation') }}" aria-label="{{ params.topNavigationAriaLabel | default('Secondary') }}">
       <ul class="tna-global-header__top-navigation">
         {%- for item in topNavigation %}
         <li class="tna-global-header__top-navigation-item">

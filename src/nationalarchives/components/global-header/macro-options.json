@@ -91,6 +91,41 @@
     ]
   },
   {
+    "name": "menuButtonText",
+    "type": "string",
+    "required": false,
+    "description": "The text for the menu button.",
+    "default": "Menu"
+  },
+  {
+    "name": "openMenuLabel",
+    "type": "string",
+    "required": false,
+    "description": "The title of the menu button when the menu is closed.",
+    "default": "Open menu"
+  },
+  {
+    "name": "closeMenuLabel",
+    "type": "string",
+    "required": false,
+    "description": "The title of the menu button when the menu is open.",
+    "default": "Close menu"
+  },
+  {
+    "name": "navigationAriaLabel",
+    "type": "string",
+    "required": false,
+    "description": "The accessible label for the main navigation.",
+    "default": "Primary"
+  },
+  {
+    "name": "topNavigationAriaLabel",
+    "type": "string",
+    "required": false,
+    "description": "The accessible label for the top navigation.",
+    "default": "Secondary"
+  },
+  {
     "name": "navigationId",
     "type": "string",
     "required": false,

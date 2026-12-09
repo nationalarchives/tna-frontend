@@ -71,7 +71,10 @@ export class GlobalHeader {
       this.$topNavigation.setAttribute("aria-hidden", "true");
     }
     this.$toggleButton.setAttribute("aria-expanded", "false");
-    this.$toggleButton.setAttribute("title", "Open menu");
+    this.$toggleButton.setAttribute(
+      "title",
+      this.$toggleButton.dataset.openMenuLabel || "Open menu",
+    );
     this.$toggleButton.classList.remove(
       "tna-global-header__navigation-button--opened",
     );
@@ -91,7 +94,10 @@ export class GlobalHeader {
       this.$topNavigation.setAttribute("aria-hidden", "false");
     }
     this.$toggleButton.setAttribute("aria-expanded", "true");
-    this.$toggleButton.setAttribute("title", "Close menu");
+    this.$toggleButton.setAttribute(
+      "title",
+      this.$toggleButton.dataset.closeMenuLabel || "Close menu",
+    );
     this.$toggleButton.classList.add(
       "tna-global-header__navigation-button--opened",
     );

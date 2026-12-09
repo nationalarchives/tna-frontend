@@ -53,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Secondary navigation component no longer has an `noUnindentation` option
 - Static error pages on release are no longer published
 - Removed explicit `:link` styles from links
+- Removed support for the `collapseOnMedium` option in the global header component
 
 ### Fixed
 

@@ -15,7 +15,11 @@ export default {
       logo: { control: "object" },
       topNavigation: { control: "object" },
       navigation: { control: "object" },
-      collapseOnMedium: { control: "boolean" },
+      menuButtonText: { control: "text" },
+      openMenuLabel: { control: "text" },
+      closeMenuLabel: { control: "text" },
+      navigationAriaLabel: { control: "text" },
+      topNavigationAriaLabel: { control: "text" },
       navigationId: { control: "text" },
       topNavigationId: { control: "text" },
       phaseBanner: { control: "object" },
@@ -95,23 +99,6 @@ export const Medium = {
 
     await expect($navigationItems).toBeVisible();
     await expect($navigationToggle).not.toBeVisible();
-  },
-};
-
-export const MediumCollapsed = {
-  parameters: {
-    chromatic: {
-      disableSnapshot: true,
-    },
-  },
-  globals: {
-    viewport: { value: "medium" },
-  },
-  args: {
-    defaultContent: true,
-    defaultContentBaseURL: "#",
-    collapseOnMedium: true,
-    classes: "tna-global-header--demo",
   },
 };
 

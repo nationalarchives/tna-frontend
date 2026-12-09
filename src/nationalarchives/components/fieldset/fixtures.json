@@ -100,6 +100,21 @@
         }
       },
       "html": "<div class=\"tna-fieldset\" data-testattribute=\"foobar\"><fieldset class=\"tna-fieldset__inner\"><legend class=\"tna-fieldset__legend\"><span class=\"tna-fieldset__heading tna-heading-m\">Fieldset</span></legend><div class=\"tna-fieldset__body\"><div>CONTENT</div></div></fieldset></div>"
+    },
+    {
+      "name": "with translated error prefix",
+      "options": {
+        "legend": "Fieldset",
+        "headingSize": "m",
+        "id": "fieldset",
+        "name": "fieldset",
+        "html": "<div>CONTENT</div>",
+        "error": {
+          "text": "Valeur incorrecte",
+          "label": "Erreur :"
+        }
+      },
+      "html": "<div class=\"tna-fieldset tna-fieldset--error\"><fieldset class=\"tna-fieldset__inner\" aria-describedby=\"fieldset-error\"><legend class=\"tna-fieldset__legend\"><span class=\"tna-fieldset__heading tna-heading-m\">Fieldset</span></legend><p id=\"fieldset-error\" class=\"tna-fieldset__error\"><span class=\"tna-visually-hidden\">Erreur :</span> Valeur incorrecte</p><div class=\"tna-fieldset__body\"><div>CONTENT</div></div></fieldset></div>"
     }
   ]
 }

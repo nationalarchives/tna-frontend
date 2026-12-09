@@ -115,6 +115,20 @@
         }
       },
       "html": "<div class=\"tna-form-item\" data-testattribute=\"foobar\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"date\">Enter a start date</label></div><div class=\"tna-form-item__body\"><input type=\"date\" id=\"date\" class=\"tna-date-search\" name=\"date\" value=\"\"></div></div>"
+    },
+    {
+      "name": "with translated error prefix",
+      "options": {
+        "label": "Enter a start date",
+        "headingSize": "m",
+        "id": "date",
+        "name": "date",
+        "error": {
+          "text": "Valeur incorrecte",
+          "label": "Erreur :"
+        }
+      },
+      "html": "<div class=\"tna-form-item tna-form-item--error\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"date\">Enter a start date</label></div><p id=\"date-error\" class=\"tna-form-item__error\"><span class=\"tna-visually-hidden\">Erreur :</span> Valeur incorrecte</p><div class=\"tna-form-item__body\"><input type=\"date\" id=\"date\" class=\"tna-date-search\" name=\"date\" value=\"\" aria-describedby=\" date-error\"></div></div>"
     }
   ]
 }

@@ -107,6 +107,13 @@
     "default": "Page"
   },
   {
+    "name": "ellipsisLabel",
+    "type": "string",
+    "required": false,
+    "description": "The visually hidden label for an ellipsis.",
+    "default": "Ellipsis"
+  },
+  {
     "name": "landmarkLabel",
     "type": "string",
     "required": false,

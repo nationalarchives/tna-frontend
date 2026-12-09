@@ -100,6 +100,13 @@
     ]
   },
   {
+    "name": "imageCaptionLabel",
+    "type": "string",
+    "required": false,
+    "description": "Label for the image caption disclosure.",
+    "default": "About this image"
+  },
+  {
     "name": "imageCaption",
     "type": "string",
     "required": false,

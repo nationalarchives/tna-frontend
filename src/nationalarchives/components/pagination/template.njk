@@ -24,7 +24,7 @@
       {% if item.ellipsis -%}
       <li class="tna-pagination__item tna-pagination__item--ellipses">
         <span aria-hidden="true">&ctdot;</span>
-        <span class="tna-visually-hidden">Ellipsis</span>
+        <span class="tna-visually-hidden">{{ params.ellipsisLabel or 'Ellipsis' }}</span>
       </li>
       {% else -%}
       <li class="tna-pagination__item{{ ' tna-pagination__item--current' if item.current }}">

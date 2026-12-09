@@ -3,6 +3,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { renderString } from "../../../../.storybook/nunjucks.js";
 import { customViewports } from "../../../../.storybook/viewports";
 
+import { Header } from "./header.mjs";
 import macroOptions from "./macro-options.json";
 import Template from "./template.njk?raw";
 
@@ -191,6 +192,10 @@ export const Mobile = {
     await step("Close the menu with Escape key", async () => {
       await userEvent.click($navigationToggle);
       await expect($navigationItems).toBeVisible();
+      await userEvent.keyboard("x");
+      await expect($navigationItems).toBeVisible();
+      await userEvent.keyboard("{Escape}");
+      await expect($navigationItems).not.toBeVisible();
       await userEvent.keyboard("{Escape}");
       await expect($navigationItems).not.toBeVisible();
     });
@@ -236,5 +241,65 @@ export const WithPhaseBanner = {
       message: `This is a new service – <a href="#">give us your feedback</a> to help improve it.`,
     },
     classes: "tna-header--demo",
+  },
+};
+
+export const LegacyMediaQueryListener = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  render: () =>
+    `<header class="tna-header">
+      <button class="tna-header__navigation-button" type="button" hidden></button>
+      <nav class="tna-header__navigation">
+        <a href="#" tabindex="0">Visit</a>
+      </nav>
+    </header>`,
+  play: async ({ canvasElement }) => {
+    const matchMediaDescriptor = Object.getOwnPropertyDescriptor(
+        window,
+        "matchMedia",
+      ),
+      module = canvasElement.querySelector(".tna-header");
+    let mediaQueryListener = null;
+    const mediaQuery = {
+      matches: true,
+      addListener(listener) {
+        mediaQueryListener = listener;
+      },
+    };
+
+    try {
+      Object.defineProperty(window, "matchMedia", {
+        configurable: true,
+        value: () => mediaQuery,
+      });
+      const header = new Header(module);
+      await expect(header.menuOpened).toBe(false);
+
+      const navigation = module.querySelector(".tna-header__navigation"),
+        toggle = module.querySelector(".tna-header__navigation-button"),
+        link = navigation.querySelector("a");
+
+      await expect(navigation).not.toBeVisible();
+      await expect(link).toHaveAttribute("tabindex", "-1");
+
+      mediaQuery.matches = false;
+      await expect(mediaQueryListener).toBeTypeOf("function");
+      mediaQueryListener();
+      await expect(navigation).toBeVisible();
+      await expect(link).toHaveAttribute("tabindex", "0");
+
+      mediaQuery.matches = true;
+      await userEvent.click(toggle);
+      await expect(navigation).toBeVisible();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    } finally {
+      if (matchMediaDescriptor) {
+        Object.defineProperty(window, "matchMedia", matchMediaDescriptor);
+      } else {
+        Reflect.deleteProperty(window, "matchMedia");
+      }
+    }
   },
 };

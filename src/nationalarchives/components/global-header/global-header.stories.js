@@ -3,6 +3,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { renderString } from "../../../../.storybook/nunjucks.js";
 import { customViewports } from "../../../../.storybook/viewports";
 
+import { GlobalHeader } from "./global-header.mjs";
 import macroOptions from "./macro-options.json";
 import Template from "./template.njk?raw";
 
@@ -164,6 +165,10 @@ export const Mobile = {
     await step("Close the menu with Escape key", async () => {
       await userEvent.click($navigationToggle);
       await expect($navigationItems).toBeVisible();
+      await userEvent.keyboard("x");
+      await expect($navigationItems).toBeVisible();
+      await userEvent.keyboard("{Escape}");
+      await expect($navigationItems).not.toBeVisible();
       await userEvent.keyboard("{Escape}");
       await expect($navigationItems).not.toBeVisible();
     });
@@ -223,5 +228,102 @@ export const TopNavigationOnly = {
     await userEvent.click(toggle);
     await expect(navigation).not.toBeVisible();
     await expect(toggle).toHaveAttribute("title", "Open top navigation");
+  },
+};
+
+export const NavigationOnly = {
+  globals: {
+    viewport: { value: "small" },
+  },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  args: {
+    logo: {
+      href: "#/",
+      title: "The National Archives",
+    },
+    navigation: [
+      {
+        text: "Visit",
+        href: "#visit",
+      },
+    ],
+    topNavigation: [],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      navigation = canvasElement.querySelector(
+        ".tna-global-header__navigation-wrapper",
+      ),
+      toggle = canvas.getByRole("button");
+
+    await expect(navigation).not.toBeVisible();
+    await userEvent.click(toggle);
+    await expect(navigation).toBeVisible();
+    await userEvent.click(toggle);
+    await expect(navigation).not.toBeVisible();
+  },
+};
+
+export const LegacyMediaQueryListener = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  render: () =>
+    `<header class="tna-global-header">
+      <button class="tna-global-header__navigation-button" type="button" hidden></button>
+      <nav class="tna-global-header__navigation-wrapper">
+        <a href="#" tabindex="0">Visit</a>
+      </nav>
+    </header>`,
+  play: async ({ canvasElement }) => {
+    const matchMediaDescriptor = Object.getOwnPropertyDescriptor(
+        window,
+        "matchMedia",
+      ),
+      module = canvasElement.querySelector(".tna-global-header");
+    let mediaQueryListener = null;
+    const mediaQuery = {
+      matches: true,
+      addListener(listener) {
+        mediaQueryListener = listener;
+      },
+    };
+
+    try {
+      Object.defineProperty(window, "matchMedia", {
+        configurable: true,
+        value: () => mediaQuery,
+      });
+      const globalHeader = new GlobalHeader(module);
+      await expect(globalHeader.menuOpened).toBe(false);
+
+      const navigation = module.querySelector(
+          ".tna-global-header__navigation-wrapper",
+        ),
+        toggle = module.querySelector(".tna-global-header__navigation-button"),
+        link = navigation.querySelector("a");
+
+      await expect(navigation).not.toBeVisible();
+      await expect(link).toHaveAttribute("tabindex", "-1");
+
+      mediaQuery.matches = false;
+      await expect(mediaQueryListener).toBeTypeOf("function");
+      mediaQueryListener();
+      await expect(navigation).toBeVisible();
+      await expect(link).toHaveAttribute("tabindex", "0");
+
+      mediaQuery.matches = true;
+      await userEvent.click(toggle);
+      await expect(navigation).toBeVisible();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    } finally {
+      if (matchMediaDescriptor) {
+        Object.defineProperty(window, "matchMedia", matchMediaDescriptor);
+      } else {
+        Reflect.deleteProperty(window, "matchMedia");
+      }
+    }
   },
 };

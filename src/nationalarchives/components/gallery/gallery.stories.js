@@ -139,6 +139,13 @@ export const Standard = {
     await expect(
       canvasElement.querySelector(".tna-gallery__items"),
     ).not.toHaveAttribute("tabindex");
+
+    thumbnail.removeAttribute("aria-controls");
+    await userEvent.click(thumbnail);
+    await expect(items.every((item) => item.hidden)).toBe(true);
+    await expect(
+      canvasElement.querySelector(".tna-gallery__items--hide-item-titles"),
+    ).toHaveTextContent("");
   },
 };
 

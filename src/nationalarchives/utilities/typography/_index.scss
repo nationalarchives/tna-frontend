@@ -23,6 +23,10 @@
   @include colour.on-high-contrast {
     @include typography.main-font-weight-medium;
   }
+
+  &[dir="rtl"], [dir="rtl"] {
+  direction: rtl;
+}
 }
 
 .tna-template__body {

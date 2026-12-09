@@ -87,6 +87,7 @@ export const Progressive = {
     id: "date13",
     name: "date13",
     progressive: true,
+    monthNames: ["Foo"],
     classes: "tna-date-input--demo",
   },
   play: async ({ canvasElement, step }) => {
@@ -95,7 +96,7 @@ export const Progressive = {
       monthInput = canvas.getByLabelText("Month"),
       dayInput = canvas.getByLabelText("Day");
 
-    fireEvent.pageShow(canvasElement);
+    window.dispatchEvent(new PageTransitionEvent("pageshow"));
 
     await expect(yearInput).toBeVisible();
     await expect(monthInput).not.toBeVisible();
@@ -135,7 +136,7 @@ export const Progressive = {
     });
 
     await step("Try valid months", async () => {
-      const validMonths = ["01", "12", "jan", " jan", "6"];
+      const validMonths = ["01", "12", "jan", " jan", "6", "foo"];
       for (const month of validMonths) {
         await userEvent.clear(monthInput);
         await userEvent.type(monthInput, month);
@@ -153,7 +154,7 @@ export const Progressive = {
       await expect(dayInput).not.toBeVisible();
       await userEvent.type(yearInput, "2004");
       expect(monthInput).toBeVisible();
-      expect(monthInput).toHaveValue("6");
+      expect(monthInput).toHaveValue("foo");
       expect(dayInput).toBeVisible();
       expect(dayInput).toHaveValue("01");
     });
@@ -161,7 +162,7 @@ export const Progressive = {
     await userEvent.clear(dayInput);
     await userEvent.clear(monthInput);
     await userEvent.clear(yearInput);
-    fireEvent.pageShow(canvasElement);
+    window.dispatchEvent(new PageTransitionEvent("pageshow"));
   },
 };
 

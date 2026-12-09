@@ -75,6 +75,7 @@ export const ThemeSelector = {
         secure: false,
       });
       cookies.enablePreference("settings");
+      cookies.set("theme", "light");
       return Story();
     },
   ],
@@ -117,6 +118,13 @@ export const ThemeSelector = {
     await expect($tnaTemplate).toHaveClass("tna-template--light-theme");
     await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
     await expect(cookies.get("theme")).toBe("light");
+
+    $lightThemeButton.value = "invalid";
+    await userEvent.click($lightThemeButton);
+    await expect($tnaTemplate).not.toHaveClass("tna-template--light-theme");
+    await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
+    await expect(cookies.get("theme")).toBe("light");
+    $lightThemeButton.value = "light";
   },
 };
 
@@ -154,6 +162,14 @@ export const ThemeSelectorWithoutCookies = {
     await expect($tnaTemplate).toHaveClass("tna-template--light-theme");
     await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
     await expect(cookies.preference("settings")).toBe(false);
+    await expect(cookies.exists("theme")).toBe(false);
+
+    cookies.enablePreference("settings");
+    await expect($themeSelectorNotice).not.toBeVisible();
+    await expect(cookies.get("theme")).toBe("light");
+
+    cookies.disablePreference("settings");
+    await expect($themeSelectorNotice).toBeVisible();
     await expect(cookies.exists("theme")).toBe(false);
 
     await userEvent.click($darkThemeButton);

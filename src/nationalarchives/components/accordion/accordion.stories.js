@@ -2,6 +2,7 @@ import { expect, fireEvent, within } from "storybook/test";
 
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
+import { Accordion } from "./accordion.mjs";
 import macroOptions from "./macro-options.json";
 import Template from "./template.njk?raw";
 
@@ -246,6 +247,16 @@ export const ToggleAllButton = {
         $details.querySelector(".tna-accordion__content"),
       ).not.toBeVisible();
     });
+  },
+};
+
+export const MissingModule = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  args: {},
+  play: async () => {
+    await expect(() => new Accordion(null)).not.toThrow();
   },
 };
 

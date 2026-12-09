@@ -78,21 +78,49 @@ export const WithCopyButton = {
     },
   },
   play: async ({ canvasElement }) => {
-    // Click the copy button and check the clipboard content
     const canvas = within(canvasElement);
+    const { clipboard } = navigator,
+      originalWriteText = clipboard.writeText.bind(clipboard);
+    clipboard.writeText = (text) =>
+      Promise.resolve(expect(text).toContain("const uuidv4"));
+
     await fireEvent.focus(canvasElement.ownerDocument);
     const copyButton = canvas.getByRole("button", { name: /Copy this code/i });
     await fireEvent.click(copyButton);
-    //   const clipboardText = await navigator.clipboard.readText();
-    //   expect(clipboardText).toBe(`const uuidv4 = () =>
-    // ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/gu, (c) =>
-    //   (
-    //     c ^
-    //     (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
-    //   ).toString(16),
-    // );`);
-    // expect(await copyButton.textContent).toBe("Code copied");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await expect(copyButton).toHaveTextContent("Code copied");
+
     await fireEvent.blur(copyButton);
     expect(await copyButton.textContent).toBe("Copy this code");
+    clipboard.writeText = originalWriteText;
+  },
+};
+
+export const CopyFailure = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  args: {
+    language: "plaintext",
+    code: "Content that cannot be copied",
+    copy: {
+      enabled: true,
+      label: "Copy this code",
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      copyButton = canvas.getByRole("button", { name: "Copy this code" }),
+      { clipboard } = navigator,
+      originalWriteText = clipboard.writeText.bind(clipboard);
+
+    clipboard.writeText = () =>
+      Promise.reject(new Error("Clipboard unavailable"));
+
+    await fireEvent.click(copyButton);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await expect(copyButton).toHaveTextContent("Copy this code");
+
+    clipboard.writeText = originalWriteText;
   },
 };

@@ -1,3 +1,5 @@
+import { expect, fireEvent, userEvent, within } from "storybook/test";
+
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
 import macroOptions from "./macro-options.json";
@@ -63,5 +65,24 @@ export const Standard = {
       },
     ],
     classes: "tna-picture--demo",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      toggle = canvas.getByRole("button", { name: "Open transcript" }),
+      transcript = canvasElement.querySelector(".tna-picture__transcript");
+
+    await expect(toggle).toBeVisible();
+    await expect(transcript).not.toBeVisible();
+
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(toggle).toHaveTextContent("Close transcript");
+    await expect(transcript).toBeVisible();
+
+    await fireEvent.keyDown(transcript, { key: "Escape" });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveTextContent("Open transcript");
+    await expect(transcript).not.toBeVisible();
+    await expect(toggle).toHaveFocus();
   },
 };

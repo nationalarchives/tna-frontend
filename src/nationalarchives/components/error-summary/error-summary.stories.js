@@ -1,3 +1,5 @@
+import { expect, userEvent, within } from "storybook/test";
+
 import {
   renderInlineString,
   renderString,
@@ -90,4 +92,12 @@ const FormTemplate = ({ items }) =>
 export const ScrollExample = FormTemplate.bind({});
 ScrollExample.args = {
   items: 24,
+};
+ScrollExample.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement),
+    link = canvas.getByRole("link", { name: "Error on field 1" }),
+    input = canvasElement.querySelector("#input-1");
+
+  await userEvent.click(link);
+  await expect(input).toHaveFocus();
 };

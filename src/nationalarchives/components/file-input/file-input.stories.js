@@ -1,3 +1,5 @@
+import { expect, fireEvent, userEvent, within } from "storybook/test";
+
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
 import macroOptions from "./macro-options.json";
@@ -103,5 +105,21 @@ export const Droppable = {
     name: "file4",
     droppable: true,
     classes: "tna-text-input--demo",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      input = canvas.getByLabelText("Upload a file"),
+      area = canvasElement.querySelector(".tna-file-input__droppable"),
+      file = new File(["example"], "example.txt", { type: "text/plain" });
+
+    await userEvent.upload(input, file);
+    await expect(area).not.toHaveClass("tna-file-input__droppable--empty");
+    await expect(
+      canvasElement.querySelector(".tna-file-input__droppable-status"),
+    ).toHaveTextContent("example.txt");
+
+    input.value = "";
+    await fireEvent.change(input);
+    await expect(area).toHaveClass("tna-file-input__droppable--empty");
   },
 };

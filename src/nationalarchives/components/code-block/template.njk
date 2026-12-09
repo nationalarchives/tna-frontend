@@ -15,5 +15,5 @@
       "aria-live": "assertive"
     }
   }) }}
-  <pre class="tna-code-block__pre" tabindex="0" role="region" aria-label="{{ params.ariaLabel | default('Code block') }}{% if params.filename %}: {{ params.filename }}{% endif %}"><code class="language-{{ params.language | default('plain') }}">{%- if caller -%}{{ caller() }}{%- else -%}{{ params.code }}{%- endif -%}</code></pre>
+  <pre class="tna-code-block__pre" tabindex="0" role="region" aria-label="{{ params.ariaLabel | default('Code block') }}{% if params.filename %}: {{ params.filename }}{% endif %}" dir="ltr"><code class="language-{{ params.language | default('plain') }}">{%- if caller -%}{{ caller() }}{%- else -%}{{ params.code }}{%- endif -%}</code></pre>
 </div>

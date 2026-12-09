@@ -1,3 +1,5 @@
+import { expect, userEvent, within } from "storybook/test";
+
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
 import macroOptions from "./macro-options.json";
@@ -76,6 +78,39 @@ export const Standard = {
       })),
     id: "test",
     classes: "tna-gallery--demo",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      module = canvasElement.querySelector('[data-module="tna-gallery"]'),
+      items = Array.from(canvasElement.querySelectorAll(".tna-gallery__item")),
+      next = canvas.getByRole("button", { name: /next gallery image/i }),
+      previous = canvas.getByRole("button", {
+        name: /previous gallery image/i,
+      });
+
+    await expect(items[0]).toBeVisible();
+    await expect(items[1]).not.toBeVisible();
+
+    await userEvent.click(next);
+    await expect(items[0]).not.toBeVisible();
+    await expect(items[1]).toBeVisible();
+
+    await userEvent.click(previous);
+    await expect(items[0]).toBeVisible();
+    await expect(items[1]).not.toBeVisible();
+
+    await module.focus();
+    await userEvent.keyboard("{End}");
+    await expect(items[items.length - 1]).toBeVisible();
+
+    await userEvent.keyboard("{Home}");
+    await expect(items[0]).toBeVisible();
+
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(items[1]).toBeVisible();
+
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(items[0]).toBeVisible();
   },
 };
 

@@ -24,9 +24,10 @@
     @include typography.main-font-weight-medium;
   }
 
-  &[dir="rtl"], [dir="rtl"] {
-  direction: rtl;
-}
+  &[dir="rtl"],
+  [dir="rtl"] {
+    direction: rtl;
+  }
 }
 
 .tna-template__body {

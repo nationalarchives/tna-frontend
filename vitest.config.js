@@ -21,6 +21,14 @@ export default defineConfig({
     projects: [
       {
         extends: true,
+        test: {
+          name: "unit",
+          browser: { enabled: false },
+          include: ["test/**/*.test.mjs"],
+        },
+      },
+      {
+        extends: true,
         plugins: [
           storybookTest({ configDir: path.join(dirname, ".storybook") }),
         ],

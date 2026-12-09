@@ -31,5 +31,5 @@ runs:
       run: npx wait-on http://127.0.0.1:6006
       shell: bash
     - name: Run Storybook tests
-      run: npm run test:stories
+      run: npm run test:unit
       shell: bash

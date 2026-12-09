@@ -2540,6 +2540,7 @@ Version bump
 
 - Removed vendor-specific CSS values for IE10 from grid classes (`display: -ms-flexbox;`)
 - Hero component background images now require a width and height
+
 ### Fixed
 
 - The fallback font family for `supria-sans-condensed` was changed to `sans-serif` rather than `monospace`

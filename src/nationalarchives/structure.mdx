@@ -1,0 +1,64 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Project structure" />
+
+# Project structure
+
+The source for the frontend package lives in `src/nationalarchives/`. Storybook documents and exercises the source; the package build produces the files distributed to users.
+
+## Repository
+
+```text
+.
+├── .github/                 GitHub Actions workflows and actions
+├── .storybook/              Storybook configuration and support files
+├── src/nationalarchives/    Package source and Storybook documentation
+├── tasks/                   Build, fixture and package test scripts
+├── test/                    Vitest tests and additional Storybook test stories
+├── package.json             Dependencies and npm commands
+├── vitest.config.js         Vitest projects and coverage configuration
+└── webpack.config.js        JavaScript build configuration
+```
+
+Commands also create local output directories, including `package/` for the distributable build, `storybook/` for the Storybook build, `fixtures-html/` for generated fixture HTML and `coverage/` for coverage reports. These are outputs rather than the source files to edit.
+
+## Frontend source
+
+```text
+src/nationalarchives/
+├── assets/           Fonts and images
+├── components/       Component templates, styles, stories and tests
+├── lib/              Shared JavaScript and Sass helpers
+├── templates/        Page and email templates, partials and fixtures
+├── tools/            Shared Sass mixins and functions
+├── utilities/        Global styles and utility classes
+├── variables/        Shared Sass variables
+├── all.mjs           Main JavaScript entry point
+├── all+analytics.mjs JavaScript entry point including analytics
+├── all.scss          Main Sass entry point
+├── analytics.mjs     Analytics implementation
+└── *.mdx             Storybook documentation pages
+```
+
+Other Sass entry points include `print.scss`, `prototype-kit.scss` and `font-awesome.scss`. Sass `_index.scss` files group modules for use elsewhere. The package build compiles Sass and JavaScript into `package/nationalarchives/` and copies the source files needed by consumers. Storybook stories and MDX documentation are not included in the built package.
+
+## Component directories
+
+Each component has its own directory under `src/nationalarchives/components/`. For example, the accordion contains:
+
+```text
+accordion/
+├── _index.scss            Sass module entry point
+├── accordion.scss         Component styles
+├── accordion.mjs          Component JavaScript
+├── accordion.stories.js   Storybook examples and interaction tests
+├── analytics.js           Analytics event configuration
+├── fixtures.json          Input options and expected rendered HTML
+├── macro-options.json     Descriptions, types and defaults for macro options
+├── macro.njk              Public Nunjucks macro
+└── template.njk           Nunjucks markup rendered by the macro
+```
+
+Not every component needs every file: JavaScript and analytics are optional, and some components have additional style, JavaScript or story files. Shared component Sass entry points also live directly in `components/`.
+
+The macro passes its `params` to the template. Document its options in `macro-options.json` and add fixtures for rendering changes. Stories provide examples and, where needed, browser interaction tests; some use the macro option descriptions in Storybook controls. For commands and testing guidance, see the **Docs / Tests** page in Storybook.

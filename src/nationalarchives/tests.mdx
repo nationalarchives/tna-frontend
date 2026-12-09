@@ -1,0 +1,74 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Tests" />
+
+# Tests
+
+Install dependencies with the Node.js version in [`.nvmrc`](../.nvmrc), then install the Chromium browser used by Playwright:
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+On Linux, Playwright may also require system dependencies; see `npx playwright install --help`.
+
+## Running checks
+
+Run all checks, including linting, HTML validation, fixtures, Vitest and the package build and tests:
+
+```sh
+npm test
+```
+
+Individual commands are available:
+
+| Command                   | Purpose                                                                    |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `npm run lint:check`      | Check formatting, styles and JavaScript.                                   |
+| `npm run test:statichtml` | Generate HTML from fixtures and validate it.                               |
+| `npm run test:fixtures`   | Compare rendered component and template fixtures with their expected HTML. |
+| `npm run test:unit`       | Run both Vitest projects and generate coverage.                            |
+| `npm run build:package`   | Build the distributable package in `package/`.                             |
+| `npm run test:package`    | Check the built package; run the build first.                              |
+
+`npm run lint:fix` applies supported formatting and lint fixes.
+
+## Vitest and Storybook
+
+The Vitest configuration defines two projects:
+
+- `unit` runs `test/**/*.test.mjs` in Node.js. Use this for tests that do not need a real browser; tests that need a DOM can use JSDOM.
+- `storybook` runs the Storybook stories in headless Chromium. Use stories for browser-dependent behaviour, such as layout and scrolling, and component interactions. Stories are discovered in `src/` and `test/`.
+
+Despite its name, `npm run test:unit` runs **both** projects. To run one project or a single test file, pass arguments to Vitest:
+
+```sh
+npm run test:unit -- --project unit
+npm run test:unit -- --project storybook
+npm run test:unit -- test/helpers.test.mjs
+```
+
+Start Storybook with `npm start` to explore stories interactively. Stories in `test/` appear under **Tests** in the sidebar, and their `play` functions can be inspected in the Interactions panel. Running selected stories only tests those stories.
+
+## Coverage
+
+Vitest uses V8 coverage for JavaScript under `src/`. A full `npm run test:unit` combines coverage from both projects, including the Node tests, and writes the HTML report to `coverage/index.html`. Coverage is also reported on failure when coverage data is available. Running a single project or selected tests produces a report for that selection, not the full suite.
+
+## Fixtures
+
+Component fixtures live in `src/nationalarchives/components/<component>/fixtures.json`; template fixtures live in `src/nationalarchives/templates/fixtures.json`. Each fixture provides options and expected HTML. Add a fixture for new template behaviour, including translated labels and their default values where relevant.
+
+When expected output intentionally changes, regenerate fixture HTML with:
+
+```sh
+npm run update:fixtures
+npm run test:fixtures
+npm run test:statichtml
+```
+
+The update command can change fixtures across components and templates. Review the diff to ensure every changed expectation is intentional; do not use it to hide unexpected rendering changes.
+
+## Continuous integration
+
+The CI workflow runs lint, fixture and HTML checks, and both Vitest projects. It also builds and tests the package in a separate job. Pull requests additionally run Chromatic for Storybook visual testing.

@@ -127,6 +127,64 @@
         }
       },
       "html": "<div class=\"tna-form-item\" data-testattribute=\"foobar\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"file\">Upload a file</label></div><div class=\"tna-form-item__body\"><input id=\"file\" class=\"tna-file-input\" name=\"file\" type=\"file\"></div></div>"
+    },
+    {
+      "name": "with translated error prefix",
+      "options": {
+        "label": "Upload a file",
+        "headingSize": "m",
+        "id": "file",
+        "name": "file",
+        "error": {
+          "text": "Valeur incorrecte",
+          "label": "Erreur :"
+        }
+      },
+      "html": "<div class=\"tna-form-item tna-form-item--error\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"file\">Upload a file</label></div><p id=\"file-error\" class=\"tna-form-item__error\"><span class=\"tna-visually-hidden\">Erreur :</span> Valeur incorrecte</p><div class=\"tna-form-item__body\"><input id=\"file\" class=\"tna-file-input\" name=\"file\" type=\"file\" aria-describedby=\" file-error\"></div></div>"
+    },
+    {
+      "name": "with plural-category selected labels",
+      "options": {
+        "id": "files",
+        "name": "files",
+        "label": "Files",
+        "droppable": true,
+        "multiple": true,
+        "labels": {
+          "selected": {
+            "one": "{count} one",
+            "few": "{count} few",
+            "many": "{count} many",
+            "other": "{count} other"
+          }
+        }
+      },
+      "html": "<div class=\"tna-form-item\" data-module=\"tna-file-input\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"files\">Files</label></div><div class=\"tna-form-item__body\"><input id=\"files\" class=\"tna-file-input\" name=\"files\" type=\"file\" multiple data-selected-messages=\"{&quot;one&quot;:&quot;{count} one&quot;,&quot;few&quot;:&quot;{count} few&quot;,&quot;many&quot;:&quot;{count} many&quot;,&quot;other&quot;:&quot;{count} other&quot;}\"></div></div>"
+    },
+    {
+      "name": "with translated drag and drop labels",
+      "options": {
+        "id": "files",
+        "name": "files",
+        "label": "Fichiers",
+        "droppable": true,
+        "multiple": true,
+        "labels": {
+          "noFileSelected": "Aucun fichier",
+          "noFilesSelected": "Aucun fichier selectionne",
+          "chooseFile": "Choisir un fichier",
+          "chooseFiles": "Choisir des fichiers",
+          "orDropFile": "ou deposer un fichier",
+          "orDropFiles": "ou deposer des fichiers",
+          "dropFileHere": "Deposer le fichier ici",
+          "dropFilesHere": "Deposer les fichiers ici",
+          "enteredDropZone": "Zone active",
+          "leftDropZone": "Zone inactive",
+          "fileSelected": "{count} fichier selectionne",
+          "filesSelected": "{count} fichiers selectionnes"
+        }
+      },
+      "html": "<div class=\"tna-form-item\" data-module=\"tna-file-input\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"files\">Fichiers</label></div><div class=\"tna-form-item__body\"><input id=\"files\" class=\"tna-file-input\" name=\"files\" type=\"file\" multiple data-no-file-selected=\"Aucun fichier\" data-no-files-selected=\"Aucun fichier selectionne\" data-choose-file=\"Choisir un fichier\" data-choose-files=\"Choisir des fichiers\" data-or-drop-file=\"ou deposer un fichier\" data-or-drop-files=\"ou deposer des fichiers\" data-drop-file-here=\"Deposer le fichier ici\" data-drop-files-here=\"Deposer les fichiers ici\" data-entered-drop-zone=\"Zone active\" data-left-drop-zone=\"Zone inactive\" data-file-selected=\"{count} fichier selectionne\" data-files-selected=\"{count} fichiers selectionnes\"></div></div>"
     }
   ]
 }

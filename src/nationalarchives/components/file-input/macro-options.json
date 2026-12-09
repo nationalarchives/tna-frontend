@@ -37,6 +37,108 @@
     "description": "An optional hint to display above the form field."
   },
   {
+    "name": "labels",
+    "type": "object",
+    "required": false,
+    "description": "Text used by the enhanced drag and drop file input.",
+    "params": [
+      {
+        "name": "noFileSelected",
+        "type": "string",
+        "required": false,
+        "description": "Status when no file is selected.",
+        "default": "No file selected"
+      },
+      {
+        "name": "noFilesSelected",
+        "type": "string",
+        "required": false,
+        "description": "Status when no files are selected.",
+        "default": "No files selected"
+      },
+      {
+        "name": "chooseFile",
+        "type": "string",
+        "required": false,
+        "description": "Text prompting the user to choose one file.",
+        "default": "Choose file"
+      },
+      {
+        "name": "chooseFiles",
+        "type": "string",
+        "required": false,
+        "description": "Text prompting the user to choose files.",
+        "default": "Choose files"
+      },
+      {
+        "name": "orDropFile",
+        "type": "string",
+        "required": false,
+        "description": "Text prompting the user to drop one file.",
+        "default": "or drop file"
+      },
+      {
+        "name": "orDropFiles",
+        "type": "string",
+        "required": false,
+        "description": "Text prompting the user to drop files.",
+        "default": "or drop files"
+      },
+      {
+        "name": "dropFileHere",
+        "type": "string",
+        "required": false,
+        "description": "Drop target text for one file.",
+        "default": "Drop file here"
+      },
+      {
+        "name": "dropFilesHere",
+        "type": "string",
+        "required": false,
+        "description": "Drop target text for files.",
+        "default": "Drop files here"
+      },
+      {
+        "name": "enteredDropZone",
+        "type": "string",
+        "required": false,
+        "description": "Announcement when a file enters the drop zone.",
+        "default": "Entered drop zone"
+      },
+      {
+        "name": "leftDropZone",
+        "type": "string",
+        "required": false,
+        "description": "Announcement when a file leaves the drop zone.",
+        "default": "Left drop zone"
+      },
+      {
+        "name": "fileSelected",
+        "type": "string",
+        "required": false,
+        "description": "Status when one file is selected in a multiple file input. Use `{count}` for the number.",
+        "default": "{count} file selected"
+      },
+      {
+        "name": "filesSelected",
+        "type": "string",
+        "required": false,
+        "description": "Status when multiple files are selected. Use `{count}` for the number.",
+        "default": "{count} files selected"
+      },
+      {
+        "name": "selected",
+        "type": "object",
+        "required": false,
+        "description": "Optional selected-file messages keyed by [CLDR plural categories](https://cldr.unicode.org/index/cldr-spec/plural-rules) (`zero`, `one`, `two`, `few`, `many`, `other`). Include `other` as a fallback and use `{count}` for the number. Overrides `fileSelected` and `filesSelected` when a matching message is provided. The nearest `lang` attribute selects plural rules and number formatting.",
+        "default": {
+          "zero": "{count} file selected",
+          "other": "{count} files selected"
+        }
+      }
+    ]
+  },
+  {
     "name": "multiple",
     "type": "boolean",
     "required": false,
@@ -61,6 +163,13 @@
         "type": "string",
         "required": true,
         "description": "The error text to display."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "The visually hidden prefix for the error.",
+        "default": "Error:"
       }
     ]
   },

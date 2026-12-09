@@ -18,6 +18,7 @@ export default {
       hint: { control: "text" },
       multiple: { control: "boolean" },
       droppable: { control: "boolean" },
+      labels: { control: "object" },
       error: { control: "object" },
       formItemClasses: { control: "text" },
       formItemAttributes: { control: "object" },

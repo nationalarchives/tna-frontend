@@ -13,6 +13,21 @@
   <input id="{{ params.id }}" class="tna-file-input{% if params.classes %} {{ params.classes }}{% endif %}" name="{{ params.name }}" type="file"
   {%- if params.hint or params.error %} aria-describedby="{%- if params.hint -%}{{ params.id }}-hint{%- endif %} {% if params.error -%}{{ params.id }}-error{%- endif -%}"{%- endif %}
   {%- if params.multiple %} multiple{%- endif %}
+  {%- if params.droppable %}
+    {%- if params.labels.noFileSelected %} data-no-file-selected="{{ params.labels.noFileSelected }}"{% endif %}
+    {%- if params.labels.noFilesSelected %} data-no-files-selected="{{ params.labels.noFilesSelected }}"{% endif %}
+    {%- if params.labels.chooseFile %} data-choose-file="{{ params.labels.chooseFile }}"{% endif %}
+    {%- if params.labels.chooseFiles %} data-choose-files="{{ params.labels.chooseFiles }}"{% endif %}
+    {%- if params.labels.orDropFile %} data-or-drop-file="{{ params.labels.orDropFile }}"{% endif %}
+    {%- if params.labels.orDropFiles %} data-or-drop-files="{{ params.labels.orDropFiles }}"{% endif %}
+    {%- if params.labels.dropFileHere %} data-drop-file-here="{{ params.labels.dropFileHere }}"{% endif %}
+    {%- if params.labels.dropFilesHere %} data-drop-files-here="{{ params.labels.dropFilesHere }}"{% endif %}
+    {%- if params.labels.enteredDropZone %} data-entered-drop-zone="{{ params.labels.enteredDropZone }}"{% endif %}
+    {%- if params.labels.leftDropZone %} data-left-drop-zone="{{ params.labels.leftDropZone }}"{% endif %}
+    {%- if params.labels.fileSelected %} data-file-selected="{{ params.labels.fileSelected }}"{% endif %}
+    {%- if params.labels.filesSelected %} data-files-selected="{{ params.labels.filesSelected }}"{% endif %}
+    {%- if params.labels.selected %} data-selected-messages="{{ params.labels.selected | dump }}"{% endif %}
+  {%- endif %}
   {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}
   {%- for attribute, value in extraAttributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
 {%- endcall %}

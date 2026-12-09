@@ -123,13 +123,13 @@
 
   &__droppable--over {
     &::before {
-      content: "Drop file here";
+      content: attr(data-drop-file-here);
     }
   }
 
   &__droppable--over-multiple {
     &::before {
-      content: "Drop files here";
+      content: attr(data-drop-files-here);
     }
   }
 }

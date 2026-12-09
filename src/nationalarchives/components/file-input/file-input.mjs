@@ -4,11 +4,23 @@ export class FileInputDroppable {
     this.$body = this.$module?.querySelector(".tna-form-item__body");
     this.$input = this.$body?.querySelector(".tna-file-input");
 
-    if (!this.$module || !this.$body || !this.$input) {
+    const supportsIntl =
+      typeof Intl !== "undefined" &&
+      typeof Intl.PluralRules === "function" &&
+      typeof Intl.NumberFormat === "function";
+
+    if (!this.$module || !this.$body || !this.$input || !supportsIntl) {
       return;
     }
 
     this.acceptMutltipleFiles = this.$input.hasAttribute("multiple");
+    if (this.$input.dataset.selectedMessages) {
+      this.selectedMessages = JSON.parse(this.$input.dataset.selectedMessages);
+      const language =
+        this.$input.closest("[lang]")?.lang || navigator.language || "en";
+      this.pluralRules = new Intl.PluralRules(language);
+      this.numberFormat = new Intl.NumberFormat(language);
+    }
 
     this.init();
 
@@ -27,6 +39,10 @@ export class FileInputDroppable {
       "tna-file-input__droppable",
       "tna-file-input__droppable--empty",
     );
+    this.$droppableArea.dataset.dropFileHere =
+      this.$input.dataset.dropFileHere || "Drop file here";
+    this.$droppableArea.dataset.dropFilesHere =
+      this.$input.dataset.dropFilesHere || "Drop files here";
     this.$body.insertBefore(this.$droppableArea, this.$input);
     this.$droppableArea.appendChild(this.$input);
     this.$pseudoSelectFileText = document.createElement("span");
@@ -34,12 +50,21 @@ export class FileInputDroppable {
     this.$pseudoSelectFileText.classList.add(
       "tna-file-input__droppable-status",
     );
-    let fileText = "file";
+    this.$pseudoSelectFileText.textContent =
+      this.$input.dataset.noFileSelected || "No file selected";
     if (this.acceptMutltipleFiles) {
-      fileText = "files";
+      this.$pseudoSelectFileText.textContent =
+        this.$input.dataset.noFilesSelected || "No files selected";
     }
-    this.$pseudoSelectFileText.textContent = `No ${fileText} selected`;
     this.$droppableArea.appendChild(this.$pseudoSelectFileText);
+    this.addDropButtons();
+    this.$droppableAreaAriaLabel = document.createElement("span");
+    this.$droppableAreaAriaLabel.classList.add("tna-visually-hidden");
+    this.$droppableAreaAriaLabel.setAttribute("aria-live", "assertive");
+    this.$droppableArea.appendChild(this.$droppableAreaAriaLabel);
+  }
+
+  addDropButtons() {
     const $droppableButtons = document.createElement("div");
     $droppableButtons.classList.add(
       "tna-button-group",
@@ -50,15 +75,19 @@ export class FileInputDroppable {
     this.$droppableArea.appendChild($droppableButtons);
     const $pseudoSelectFileButton = document.createElement("span");
     $pseudoSelectFileButton.classList.add("tna-button");
-    $pseudoSelectFileButton.textContent = `Choose ${fileText}`;
-    $droppableButtons.appendChild($pseudoSelectFileButton);
+    $pseudoSelectFileButton.textContent =
+      this.$input.dataset.chooseFile || "Choose file";
     const $pseudoDropFileButton = document.createElement("span");
-    $pseudoDropFileButton.textContent = `or drop ${fileText}`;
+    $pseudoDropFileButton.textContent =
+      this.$input.dataset.orDropFile || "or drop file";
+    if (this.acceptMutltipleFiles) {
+      $pseudoSelectFileButton.textContent =
+        this.$input.dataset.chooseFiles || "Choose files";
+      $pseudoDropFileButton.textContent =
+        this.$input.dataset.orDropFiles || "or drop files";
+    }
+    $droppableButtons.appendChild($pseudoSelectFileButton);
     $droppableButtons.appendChild($pseudoDropFileButton);
-    this.$droppableAreaAriaLabel = document.createElement("span");
-    this.$droppableAreaAriaLabel.classList.add("tna-visually-hidden");
-    this.$droppableAreaAriaLabel.setAttribute("aria-live", "assertive");
-    this.$droppableArea.appendChild(this.$droppableAreaAriaLabel);
   }
 
   /* eslint-disable-next-line class-methods-use-this */
@@ -77,7 +106,8 @@ export class FileInputDroppable {
       this.$droppableArea.classList.add(classToAdd);
 
       if (updateAriaLabel) {
-        this.$droppableAreaAriaLabel.textContent = "Entered drop zone";
+        this.$droppableAreaAriaLabel.textContent =
+          this.$input.dataset.enteredDropZone || "Entered drop zone";
       }
     }
   }
@@ -88,7 +118,8 @@ export class FileInputDroppable {
       "tna-file-input__droppable--over-multiple",
     );
     if (updateAriaLabel) {
-      this.$droppableAreaAriaLabel.textContent = "Left drop zone";
+      this.$droppableAreaAriaLabel.textContent =
+        this.$input.dataset.leftDropZone || "Left drop zone";
     }
   }
 
@@ -96,20 +127,35 @@ export class FileInputDroppable {
     const { files } = this.$input;
     if (this.acceptMutltipleFiles) {
       if (files.length) {
-        let fileText = "file";
+        let label =
+          this.$input.dataset.filesSelected || "{count} files selected";
         /* eslint-disable-next-line no-magic-numbers */
-        if (files.length > 1) {
-          fileText += "s";
+        if (files.length === 1) {
+          label = this.$input.dataset.fileSelected || "{count} file selected";
         }
-        const textContent = `${files.length} ${fileText} selected`;
-        this.$pseudoSelectFileText.textContent = textContent;
+        let count = files.length;
+        if (this.selectedMessages) {
+          const category = this.pluralRules.select(files.length);
+          label =
+            this.selectedMessages[category] ||
+            this.selectedMessages.other ||
+            label;
+          count = this.numberFormat.format(files.length);
+        }
+        this.$pseudoSelectFileText.textContent = label.replaceAll(
+          "{count}",
+          count,
+        );
       } else {
-        this.$pseudoSelectFileText.textContent = `No files selected`;
+        this.$pseudoSelectFileText.textContent =
+          this.$input.dataset.noFilesSelected || "No files selected";
       }
     } else {
       this.$pseudoSelectFileText.textContent =
         /* eslint-disable-next-line no-magic-numbers */
-        files[0]?.name || `No file selected`;
+        files[0]?.name ||
+        this.$input.dataset.noFileSelected ||
+        "No file selected";
     }
     if (files.length) {
       this.$droppableArea.classList.remove("tna-file-input__droppable--empty");

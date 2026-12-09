@@ -13,7 +13,7 @@
 {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %} hidden>
   <div class="tna-container">
     <div class="tna-column tna-column--full tna-cookie-banner__message tna-cookie-banner__message--prompt">
-      <h2 class="tna-heading-m">{{ params.title or "This website uses cookies" }}</h2>
+      <h2 class="tna-heading-m">{{ params.title | default("This website uses cookies") }}</h2>
       {% if params.body %}
       {{ params.body | safe }}
       {% else %}
@@ -22,21 +22,21 @@
       {% endif %}
       <div class="tna-button-group">
         {{ tnaButton({
-          text: params.acceptCookiesText or "Accept cookies",
+          text: params.acceptCookiesText | default("Accept cookies"),
           buttonElement: true,
           attributes: {
             value: "accept"
           }
         }) | indent(8) }}
         {{ tnaButton({
-          text: params.rejectCookiesText or "Reject cookies",
+          text: params.rejectCookiesText | default("Reject cookies"),
           buttonElement: true,
           attributes: {
             value: "reject"
           }
         }) | indent(8) }}
         {{ tnaButton({
-          text: params.setCookiePreferencesText or "Set cookie preferences",
+          text: params.setCookiePreferencesText | default("Set cookie preferences"),
           href: params.cookiesUrl,
           plain: true
         }) | indent(8) }}
@@ -50,7 +50,7 @@
       {% endif %}
       <div class="tna-button-group">
         {{ tnaButton({
-          text: params.hideCookieBannerText or "Hide cookies message",
+          text: params.hideCookieBannerText | default("Hide cookies message"),
           buttonElement: true,
           attributes: {
             value: "close"
@@ -66,7 +66,7 @@
       {% endif %}
       <div class="tna-button-group">
         {{ tnaButton({
-          text: params.hideCookieBannerText or "Hide cookies message",
+          text: params.hideCookieBannerText | default("Hide cookies message"),
           buttonElement: true,
           attributes: {
             value: "close"

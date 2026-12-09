@@ -5,11 +5,11 @@
   -#}
 
   {# 1. Define inputs and default values #}
-  {%- set pageTitle = pageTitle or '' -%}
-  {%- set siteTitle = siteTitle or 'The National Archives' -%}
-  {%- set separator = separator or ' - ' -%}
-  {%- set ellipsis = ellipsis or '…' -%}
-  {%- set maxLength = maxLength or 70 -%}
+  {%- set pageTitle = pageTitle | default('') -%}
+  {%- set siteTitle = siteTitle | default('The National Archives') -%}
+  {%- set separator = separator | default(' - ') -%}
+  {%- set ellipsis = ellipsis | default('…') -%}
+  {%- set maxLength = maxLength | default(70) -%}
 
   {# 2. Reusable macro for smart truncation #}
   {%- macro smartTruncate(str, budget, ellipsis) -%}

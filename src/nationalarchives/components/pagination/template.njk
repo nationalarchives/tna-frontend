@@ -24,14 +24,14 @@
       {% if item.ellipsis -%}
       <li class="tna-pagination__item tna-pagination__item--ellipses">
         <span aria-hidden="true">&ctdot;</span>
-        <span class="tna-visually-hidden">{{ params.ellipsisLabel or 'Ellipsis' }}</span>
+        <span class="tna-visually-hidden">{{ params.ellipsisLabel | default('Ellipsis') }}</span>
       </li>
       {% else -%}
       <li class="tna-pagination__item{{ ' tna-pagination__item--current' if item.current }}">
         {{ tnaButton({
           text: item.number,
           href: item.href,
-          title: (params.pageButtonPrefix or 'Page') ~ ' ' ~ item.number,
+          title: (params.pageButtonPrefix | default('Page')) ~ ' ' ~ item.number,
           plain: not item.current,
           classes: 'tna-pagination__link',
           attributes: { 'aria-current': 'page' } if item.current else {}

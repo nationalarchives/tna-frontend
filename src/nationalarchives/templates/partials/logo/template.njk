@@ -1,5 +1,5 @@
 <span class="tna-logo{% if params.solid %} tna-logo--solid{% endif %}{% if params.adornable %} tna-logo--adornable{% endif %}">
-  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 160 160" width="{{ params.size or '96' }}" height="{{ params.size or '96' }}" aria-hidden="true" focusable="false">
+  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 160 160" width="{{ params.size | default('96') }}" height="{{ params.size | default('96') }}" aria-hidden="true" focusable="false">
     <path class="tna-logo__background" fill="transparent" d="M0 0h160v160H0z" />
     <g class="tna-logo__foreground" fill="currentColor">
       <path d="M1.9 1.9V52.7H79.05V1.9H1.9Zm79.05 0V52.7H158.1V1.9H80.95ZM1.9 54.6v50.8H158.1V54.6H1.9Zm0 52.7v50.8H158.1V107.3H1.9M0 0H160V160H0V0Z" />

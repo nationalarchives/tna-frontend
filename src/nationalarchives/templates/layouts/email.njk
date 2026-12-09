@@ -1,5 +1,5 @@
-{%- set tna_logo_png_src = tna_logo_png_src or "https://design-system.nationalarchives.gov.uk/static/assets/images/icon-1024x1024-dark.png" -%}
-{%- set tna_footer_logo_png_src = tna_footer_logo_png_src or tna_logo_png_src -%}
+{%- set tna_logo_png_src = tna_logo_png_src | default("https://design-system.nationalarchives.gov.uk/static/assets/images/icon-1024x1024-dark.png") -%}
+{%- set tna_footer_logo_png_src = tna_footer_logo_png_src | default(tna_logo_png_src) -%}
 
 <!doctype html>
 <html lang="en" xmlns="https://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">

@@ -5,13 +5,13 @@
     {%- if params.label %}
     <div class="tna-form-item__header">
       {%- if params.headingLevel %}
-      <h{{ params.headingLevel }} class="tna-form-item__label tna-heading-{{ params.headingSize or 'm' }}">
+      <h{{ params.headingLevel }} class="tna-form-item__label tna-heading-{{ params.headingSize | default('m') }}">
         <label for="{{ params.id }}">
           {{ params.label }}
         </label>
       </h{{ params.headingLevel }}>
       {%- else %}
-      <label class="tna-form-item__label tna-heading-{{ params.headingSize or 'm' }}" for="{{ params.id }}">
+      <label class="tna-form-item__label tna-heading-{{ params.headingSize | default('m') }}" for="{{ params.id }}">
         {{ params.label }}
       </label>
       {%- endif %}
@@ -24,7 +24,7 @@
     {%- endif %}
     {%- if params.error %}
     <p id="{{ params.id }}-error" class="tna-form-item__error">
-      <span class="tna-visually-hidden">{{ params.error.label or 'Error:' }}</span> {{ params.error.text }}
+      <span class="tna-visually-hidden">{{ params.error.label | default('Error:') }}</span> {{ params.error.text }}
     </p>
     {%- endif %}
     <div class="tna-form-item__body">

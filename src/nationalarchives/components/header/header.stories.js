@@ -13,6 +13,10 @@ export default {
       logo: { control: "object" },
       topNavigation: { control: "object" },
       menuButtonText: { control: "text" },
+      openMenuLabel: { control: "text" },
+      closeMenuLabel: { control: "text" },
+      navigationAriaLabel: { control: "text" },
+      navigationId: { control: "text" },
       navigation: { control: "object" },
       accent: {
         control: "boolean",

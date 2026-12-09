@@ -33,6 +33,20 @@
     "default": "Menu"
   },
   {
+    "name": "openMenuLabel",
+    "type": "string",
+    "required": false,
+    "description": "The title of the menu button when the menu is closed.",
+    "default": "Open menu"
+  },
+  {
+    "name": "closeMenuLabel",
+    "type": "string",
+    "required": false,
+    "description": "The title of the menu button when the menu is open.",
+    "default": "Close menu"
+  },
+  {
     "name": "navigation",
     "type": "array",
     "required": false,

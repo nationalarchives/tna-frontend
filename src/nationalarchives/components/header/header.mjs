@@ -55,7 +55,10 @@ export class Header {
     this.$navigation.removeAttribute("hidden");
     this.$navigation.setAttribute("aria-hidden", "false");
     this.$toggleButton.setAttribute("aria-expanded", "true");
-    this.$toggleButton.setAttribute("title", "Close menu");
+    this.$toggleButton.setAttribute(
+      "title",
+      this.$toggleButton.dataset.closeMenuLabel || "Close menu",
+    );
     this.$toggleButton.classList.add("tna-header__navigation-button--opened");
 
     /* eslint-disable-next-line no-magic-numbers */
@@ -69,7 +72,10 @@ export class Header {
     this.$navigation.hidden = true;
     this.$navigation.setAttribute("aria-hidden", "true");
     this.$toggleButton.setAttribute("aria-expanded", "false");
-    this.$toggleButton.setAttribute("title", "Open menu");
+    this.$toggleButton.setAttribute(
+      "title",
+      this.$toggleButton.dataset.openMenuLabel || "Open menu",
+    );
     this.$toggleButton.classList.remove(
       "tna-header__navigation-button--opened",
     );

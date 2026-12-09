@@ -490,9 +490,7 @@ export const CharacterCountWithUnsupportedType = {
       "Unsupported count type: unsupported",
     );
 
-    const unsupportedCounter = Object.create(
-      TextAreaCharacterCount.prototype,
-    );
+    const unsupportedCounter = Object.create(TextAreaCharacterCount.prototype);
     unsupportedCounter.$formFieldInput = { value: "" };
     unsupportedCounter.countType = "unsupported";
     expect(unsupportedCounter.getCurrentLength()).toBe(0);
@@ -708,6 +706,9 @@ export const ItemiseRows = {
     await expect($list.children).toHaveLength(3);
     await expect($ariaLive).toHaveTextContent("");
 
+    await fireEvent.keyUp(canvasElement.querySelector(".tna-textarea"));
+    await expect($list.children).toHaveLength(3);
+
     await fireEvent.keyPress($input, { key: "Enter", code: "Enter" });
     await expect($ariaLive).toHaveTextContent("Enter an item to add");
     await expect($list.children).toHaveLength(3);
@@ -772,6 +773,26 @@ export const ItemiseRows = {
       hiddenInputRows = new TextAreaItemisedRows(hiddenInputModule);
     await expect(hiddenInputRows.$formFieldNewInput).toBeUndefined();
 
+    const defaultHintModule = invalidModule.cloneNode(true);
+    defaultHintModule.setAttribute("lang", "");
+    const defaultHintTextarea =
+      defaultHintModule.querySelector(".tna-textarea");
+    defaultHintTextarea.removeAttribute("hidden");
+    defaultHintTextarea.dataset.itemiseRowsLabels = JSON.stringify({
+      count: { other: "{count} items added" },
+    });
+    defaultHintModule
+      .querySelectorAll(
+        ".tna-text-input, .tna-button, .tna-form-item__hint, [aria-live], #feedback9-list-helper, .tna-compound-filters",
+      )
+      .forEach(($element) => $element.remove());
+    const defaultHintRows = new TextAreaItemisedRows(defaultHintModule);
+    await expect(
+      defaultHintModule.querySelector(".tna-form-item__hint"),
+    ).toHaveTextContent("Enter an item and press enter");
+    defaultHintRows.removeValue("Not in the list");
+    await expect(defaultHintRows.values).toEqual(["Test"]);
+
     invalidModule.querySelector(".tna-textarea").removeAttribute("hidden");
     const replacementInput = document.createElement("input");
     replacementInput.className = "tna-textarea";
@@ -787,9 +808,11 @@ export const ItemiseRowsWithCustomCount = {
     ...ItemiseRows.args,
     id: "feedback11",
     name: "feedback11",
+    hint: "This hint is replaced when the list is enhanced",
+    formItemAttributes: {},
     itemiseRowsLabels: {
+      enhancedHint: "Enter a series and press enter",
       count: {
-        one: "{count} series added",
         other: "{count} series added",
       },
     },
@@ -807,5 +830,29 @@ export const ItemiseRowsWithCustomCount = {
 
     await userEvent.click(list.querySelector("li:first-child button"));
     await expect(helper).toHaveTextContent("0 series added");
+  },
+};
+
+export const ItemiseRowsWithEmptyCountMessages = {
+  args: {
+    ...ItemiseRows.args,
+    id: "feedback13",
+    name: "feedback13",
+    formItemAttributes: {},
+    itemiseRowsLabels: {
+      count: {
+        one: "",
+        other: "",
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      list = canvas.getByRole("list"),
+      helper = canvasElement.querySelector("#feedback13-list-helper");
+
+    await expect(helper).toHaveTextContent("3 items added");
+    await userEvent.click(list.querySelector("li:first-child button"));
+    await expect(helper).toHaveTextContent("2 items added");
   },
 };

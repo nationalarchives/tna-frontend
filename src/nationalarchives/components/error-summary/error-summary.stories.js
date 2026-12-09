@@ -7,6 +7,7 @@ import {
 } from "../../../../.storybook/nunjucks.js";
 import TextInput from "../text-input/template.njk?raw";
 
+import { ErrorSummary } from "./error-summary.mjs";
 import macroOptions from "./macro-options.json";
 import Template from "./template.njk?raw";
 
@@ -100,4 +101,90 @@ ScrollExample.play = async ({ canvasElement }) => {
 
   await userEvent.click(link);
   await expect(input).toHaveFocus();
+};
+
+const FocusTargetsTemplate = () =>
+  wrapHtml(
+    `${renderInlineString(Template, {
+      params: {
+        items: [
+          { text: "Checkbox", href: "#checkbox" },
+          { text: "Radio", href: "#radio" },
+          { text: "Upper fieldset input", href: "#upper-input" },
+          { text: "Lower fieldset input", href: "#lower-input" },
+          { text: "Explicit label", href: "#explicit-input" },
+          { text: "Wrapped label", href: "#wrapped-input" },
+          { text: "Unlabelled input", href: "#unlabelled-input" },
+          { text: "Missing input", href: "#missing-input" },
+          { text: "Empty fragment", href: "#" },
+          { text: "Not a link" },
+        ],
+      },
+    })}
+    <fieldset>
+      <legend>Checkbox and radio group</legend>
+      <input id="checkbox" type="checkbox" aria-label="Checkbox" style="width: 24px; height: 24px">
+      <input id="radio" type="radio" aria-label="Radio" style="width: 24px; height: 24px">
+    </fieldset>
+    <fieldset>
+      <legend>Upper fieldset</legend>
+      <label for="upper-input">Upper fieldset label</label>
+      <input id="upper-input">
+    </fieldset>
+    <fieldset>
+      <legend>Lower fieldset</legend>
+      <div style="height: 500px"></div>
+      <label for="lower-input">Lower fieldset label</label>
+      <input id="lower-input">
+    </fieldset>
+    <label for="explicit-input">Explicitly associated label</label>
+    <input id="explicit-input">
+    <label>Parent label <input id="wrapped-input"></label>
+    <input id="unlabelled-input" aria-label="Unlabelled input">`,
+    { padded: true },
+  );
+
+export const FocusTargets = {
+  render: FocusTargetsTemplate,
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      summary = canvasElement.querySelector(".tna-error-summary");
+
+    const errorSummary = new ErrorSummary(null);
+    await expect(
+      errorSummary.getFragmentFromUrl("https://example.com"),
+    ).toBeNull();
+    await expect(summary).toHaveFocus();
+    await expect(summary).toHaveAttribute("tabindex", "-1");
+
+    await userEvent.click(canvas.getByText("Not a link"));
+    const clickLink = async (name) => {
+      const link = canvas.getByRole("link", { name });
+      link.addEventListener("click", (event) => event.preventDefault(), {
+        once: true,
+      });
+      await userEvent.click(link);
+    };
+
+    await clickLink("Empty fragment");
+
+    for (const [name, id] of [
+      ["Checkbox", "checkbox"],
+      ["Radio", "radio"],
+      ["Upper fieldset input", "upper-input"],
+      ["Lower fieldset input", "lower-input"],
+      ["Explicit label", "explicit-input"],
+      ["Wrapped label", "wrapped-input"],
+      ["Unlabelled input", null],
+      ["Missing input", null],
+    ]) {
+      await clickLink(name);
+      if (id) {
+        await expect(canvasElement.querySelector(`#${id}`)).toHaveFocus();
+      }
+    }
+  },
 };

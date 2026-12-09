@@ -16,7 +16,7 @@
   fieldsetClasses: params.fieldsetClasses,
   fieldsetAttributes: params.fieldsetAttributes
 }) %}
-  <div class="tna-date-input" id="{{ params.id }}"{% if params.progressive %} data-module="tna-date-input-progressive"{% endif %}>
+  <div class="tna-date-input" id="{{ params.id }}"{% if params.monthNames %} data-month-names="{{ params.monthNames | join(',') }}"{% endif %}{% if params.progressive %} data-module="tna-date-input-progressive"{% endif %}>
     {%- set fields = params.fields if params.fields else ['d', 'm', 'y'] -%}
     {%- if params.progressive %}
       {%- if params.fields %}

@@ -23,6 +23,9 @@ export class DateInputProgressive {
       return;
     }
 
+    this.monthNames = JSON.parse(this.$module.dataset.monthNames.split(",")).map(
+      (name) => name.toLowerCase(),
+    );
     this.update();
     window.addEventListener("pageshow", () => this.update());
 
@@ -93,7 +96,8 @@ export class DateInputProgressive {
         monthIntValue > 0 &&
         /* eslint-disable-next-line no-magic-numbers */
         monthIntValue <= 12) ||
-      validMonthStrings.includes(monthRawValue.toLowerCase())
+      validMonthStrings.includes(monthRawValue.toLowerCase()) ||
+      this.monthNames.includes(monthRawValue.toLowerCase())
     );
   }
 

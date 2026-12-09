@@ -127,6 +127,12 @@
     "default": false
   },
   {
+    "name": "monthNames",
+    "type": "string",
+    "required": false,
+    "description": "A comma-separated list of additional month names and abbreviations accepted by the progressive input. Numeric and English month values remain accepted."
+  },
+  {
     "name": "formItemClasses",
     "type": "string",
     "required": false,

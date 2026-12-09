@@ -7,6 +7,7 @@ import {
 import { customViewports } from "../../../../.storybook/viewports";
 
 import macroOptions from "./macro-options.json";
+import { Sidebar } from "./sidebar.mjs";
 import Template from "./template.njk?raw";
 
 export default {
@@ -446,4 +447,15 @@ HighlightSectionsInvalid.play = async ({ canvasElement }) => {
   );
 
   await window.scrollTo({ top: 0 });
+};
+
+export const MissingModule = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  render: () => "<div></div>",
+  play: async () => {
+    const sidebar = new Sidebar(null);
+    await expect(sidebar.$module).toBeNull();
+  },
 };

@@ -202,3 +202,19 @@ export const Password = {
     await expect($button.innerText).toEqual("Show password");
   },
 };
+
+export const NonPasswordModule = {
+  args: {
+    ...Standard.args,
+    formItemAttributes: {
+      "data-module": "tna-text-input-password",
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      input = canvas.getByRole("textbox");
+
+    await expect(input).toHaveAttribute("type", "text");
+    await expect(canvasElement.querySelector("button")).toBeNull();
+  },
+};

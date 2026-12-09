@@ -53,6 +53,21 @@ export const Standard = {
   args: {},
 };
 
+export const WithoutLinks = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  render: () =>
+    `<nav class="tna-skip-links" aria-label="Skip links" data-module="tna-skip-links">
+      <ul class="tna-skip-links__list"></ul>
+    </nav>`,
+  play: async ({ canvasElement }) => {
+    await expect(
+      canvasElement.querySelectorAll(".tna-skip-links__link"),
+    ).toHaveLength(0);
+  },
+};
+
 export const Multiple = {
   args: {
     text: "Skip to main content",

@@ -2,6 +2,8 @@ import { expect, fireEvent, userEvent, within } from "storybook/test";
 
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
+import TextAreaCharacterCount from "./TextAreaCharacterCount.mjs";
+import TextAreaItemisedRows from "./TextAreaItemisedRows.mjs";
 import macroOptions from "./macro-options.json";
 import Template from "./template.njk?raw";
 
@@ -381,6 +383,14 @@ export const CharacterCount = {
       await userEvent.type($input, initialValue);
     });
 
+    const legacyModule = $input.closest(".tna-form-item").cloneNode(true),
+      legacyCounter = new TextAreaCharacterCount(legacyModule),
+      legacyInput = legacyModule.querySelector(".tna-textarea");
+    legacyCounter.countType = "characters";
+    legacyCounter.segmenter = null;
+    legacyInput.value = "👩🏻‍🚀";
+    await expect(legacyCounter.getCurrentLength()).toBe(4);
+
     await $input.focus();
     $input.setRangeText(
       "Changed without an input event",
@@ -433,6 +443,59 @@ export const CharacterCountWithCustomMessages = {
 
     await userEvent.clear(input);
     await expect(liveCount).toHaveTextContent("2 characters remaining");
+  },
+};
+
+export const CharacterCountWithZeroMaximum = {
+  args: {
+    label: "Enter your feedback",
+    headingLevel: 4,
+    headingSize: "m",
+    id: "feedback12",
+    name: "feedback12",
+    characterCount: {
+      max: 0,
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      input = canvas.getByRole("textbox"),
+      liveCount = canvasElement.querySelector(".tna-textarea-count");
+
+    await expect(liveCount).toHaveTextContent(
+      "You can enter up to 0 characters",
+    );
+    await userEvent.type(input, "a");
+    await expect(liveCount).toHaveTextContent(
+      "You can enter up to 0 characters",
+    );
+  },
+};
+
+export const CharacterCountWithUnsupportedType = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  args: {
+    ...CharacterCount.args,
+  },
+  play: ({ canvasElement }) => {
+    const module = canvasElement
+      .querySelector("#feedback6")
+      .closest(".tna-form-item")
+      .cloneNode(true);
+
+    module.querySelector(".tna-textarea").dataset.countType = "unsupported";
+    expect(() => new TextAreaCharacterCount(module)).toThrow(
+      "Unsupported count type: unsupported",
+    );
+
+    const unsupportedCounter = Object.create(
+      TextAreaCharacterCount.prototype,
+    );
+    unsupportedCounter.$formFieldInput = { value: "" };
+    unsupportedCounter.countType = "unsupported";
+    expect(unsupportedCounter.getCurrentLength()).toBe(0);
   },
 };
 
@@ -606,6 +669,12 @@ export const CharacterCountWords = {
 
     await userEvent.clear($input);
     await expect($liveCount).toHaveTextContent("You have 10 words remaining");
+
+    const legacyModule = $input.closest(".tna-form-item").cloneNode(true),
+      legacyCounter = new TextAreaCharacterCount(legacyModule);
+    legacyCounter.segmenter = null;
+    legacyModule.querySelector(".tna-textarea").value = "one  two\nthree";
+    await expect(legacyCounter.getCurrentLength()).toBe(3);
   },
 };
 
@@ -697,6 +766,19 @@ export const ItemiseRows = {
     await expect($list.children).toHaveLength(1);
     await expect($input).toHaveValue("");
     await expect($input).toHaveFocus();
+
+    const invalidModule = $input.closest(".tna-form-item").cloneNode(true);
+    const hiddenInputModule = invalidModule.cloneNode(true),
+      hiddenInputRows = new TextAreaItemisedRows(hiddenInputModule);
+    await expect(hiddenInputRows.$formFieldNewInput).toBeUndefined();
+
+    invalidModule.querySelector(".tna-textarea").removeAttribute("hidden");
+    const replacementInput = document.createElement("input");
+    replacementInput.className = "tna-textarea";
+    invalidModule.querySelector(".tna-textarea").replaceWith(replacementInput);
+    expect(() => new TextAreaItemisedRows(invalidModule)).toThrow(
+      "Expected a textarea element",
+    );
   },
 };
 

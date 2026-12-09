@@ -9,7 +9,7 @@
   {%- set containerClasses = containerClasses.concat('tna-block-tint') -%}
 {%- endif -%}
 {%- set classes = containerClasses | join(' ') -%}
-<section class="tna-cookie-banner{% if classes %} {{ classes }}{% endif %}" data-module="tna-cookie-banner" aria-label="Cookies on {{ params.serviceName }}"
+<section class="tna-cookie-banner{% if classes %} {{ classes }}{% endif %}" aria-label="{% if params.ariaLabel %}{{ params.ariaLabel }}{% else %}Cookies on {{ params.serviceName }}{% endif %}" data-module="tna-cookie-banner"
 {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %} hidden>
   <div class="tna-container">
     <div class="tna-column tna-column--full tna-cookie-banner__message tna-cookie-banner__message--prompt">

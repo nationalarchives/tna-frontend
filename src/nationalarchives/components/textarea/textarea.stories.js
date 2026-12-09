@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from "storybook/test";
+import { expect, fireEvent, userEvent, within } from "storybook/test";
 
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
@@ -381,7 +381,58 @@ export const CharacterCount = {
       await userEvent.type($input, initialValue);
     });
 
+    await $input.focus();
+    $input.setRangeText(
+      "Changed without an input event",
+      0,
+      $input.value.length,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 1100));
+    await expect($liveCount).toHaveTextContent(
+      "You have 70 characters remaining",
+    );
     await $input.blur();
+  },
+};
+
+export const CharacterCountWithCustomMessages = {
+  args: {
+    label: "Enter a short message",
+    headingLevel: 4,
+    headingSize: "m",
+    id: "feedback10",
+    name: "feedback10",
+    value: "a",
+    characterCount: {
+      max: 2,
+      initialText: "Maximum: {max}",
+      messages: {
+        remaining: {
+          one: "{count} character remaining",
+          other: "{count} characters remaining",
+        },
+        tooMany: {
+          one: "{count} character too many",
+          other: "{count} characters too many",
+        },
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      input = canvas.getByRole("textbox"),
+      liveCount = canvasElement.querySelector(".tna-textarea-count");
+
+    await expect(
+      canvasElement.querySelector("#feedback10-count"),
+    ).toHaveTextContent("Maximum: 2");
+    await expect(liveCount).toHaveTextContent("1 character remaining");
+
+    await userEvent.type(input, "bc");
+    await expect(liveCount).toHaveTextContent("1 character too many");
+
+    await userEvent.clear(input);
+    await expect(liveCount).toHaveTextContent("2 characters remaining");
   },
 };
 
@@ -563,7 +614,6 @@ export const ItemiseRows = {
     label: "Search series",
     headingLevel: 4,
     headingSize: "m",
-    hint: "Enter each series on a separate line",
     id: "feedback9",
     name: "feedback9",
     value: "   Series 1\n   \nSeries 2   \n   Series 3   ",
@@ -589,6 +639,10 @@ export const ItemiseRows = {
     await expect($list.children).toHaveLength(3);
     await expect($ariaLive).toHaveTextContent("");
 
+    await fireEvent.keyPress($input, { key: "Enter", code: "Enter" });
+    await expect($ariaLive).toHaveTextContent("Enter an item to add");
+    await expect($list.children).toHaveLength(3);
+
     await userEvent.type($input, "Series 4");
     await userEvent.click($button);
     await expect($helper).toHaveTextContent("4 items added");
@@ -597,7 +651,8 @@ export const ItemiseRows = {
     await expect($input).toHaveValue("");
     await expect($input).toHaveFocus();
 
-    await userEvent.type($input, "Series 5{enter}");
+    await userEvent.type($input, "Series 5");
+    await fireEvent.keyPress($input, { key: "Enter", code: "Enter" });
     await expect($helper).toHaveTextContent("5 items added");
     await expect($ariaLive).toHaveTextContent("'Series 5' added");
     await expect($list.children).toHaveLength(5);
@@ -642,5 +697,33 @@ export const ItemiseRows = {
     await expect($list.children).toHaveLength(1);
     await expect($input).toHaveValue("");
     await expect($input).toHaveFocus();
+  },
+};
+
+export const ItemiseRowsWithCustomCount = {
+  args: {
+    ...ItemiseRows.args,
+    id: "feedback11",
+    name: "feedback11",
+    itemiseRowsLabels: {
+      count: {
+        one: "{count} series added",
+        other: "{count} series added",
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      list = canvas.getByRole("list"),
+      helper = canvasElement.querySelector("#feedback11-list-helper");
+
+    await expect(helper).toHaveTextContent("3 series added");
+
+    await userEvent.click(list.querySelector("li:first-child button"));
+    await userEvent.click(list.querySelector("li:first-child button"));
+    await expect(helper).toHaveTextContent("1 series added");
+
+    await userEvent.click(list.querySelector("li:first-child button"));
+    await expect(helper).toHaveTextContent("0 series added");
   },
 };

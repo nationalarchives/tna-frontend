@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from "storybook/test";
+import { expect, fireEvent, userEvent, within } from "storybook/test";
 
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
@@ -111,6 +111,34 @@ export const Standard = {
 
     await userEvent.keyboard("{ArrowLeft}");
     await expect(items[0]).toBeVisible();
+
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(items[items.length - 1]).toBeVisible();
+
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(items[0]).toBeVisible();
+
+    await userEvent.keyboard("{ArrowUp}");
+    await expect(items[items.length - 1]).toBeVisible();
+
+    await fireEvent.keyDown(module, { key: "Escape" });
+    await expect(items[items.length - 1]).toBeVisible();
+
+    const thumbnail = canvas.getByRole("button", {
+      name: "Show gallery image 2 of 24",
+    });
+    await userEvent.click(thumbnail);
+    await expect(items[1]).toBeVisible();
+    await expect(
+      canvasElement.querySelector(".tna-gallery__items"),
+    ).toHaveFocus();
+    await expect(
+      canvasElement.querySelector(".tna-gallery__items"),
+    ).toHaveAttribute("tabindex", "0");
+    await userEvent.tab();
+    await expect(
+      canvasElement.querySelector(".tna-gallery__items"),
+    ).not.toHaveAttribute("tabindex");
   },
 };
 

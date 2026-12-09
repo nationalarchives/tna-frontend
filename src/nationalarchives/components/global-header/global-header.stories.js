@@ -183,3 +183,45 @@ export const WithPhaseBanner = {
     classes: "tna-global-header--demo",
   },
 };
+
+export const TopNavigationOnly = {
+  globals: {
+    viewport: { value: "small" },
+  },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  args: {
+    logo: {
+      href: "#/",
+      title: "The National Archives",
+    },
+    navigation: [],
+    topNavigation: [
+      {
+        text: "Search",
+        href: "#search",
+      },
+    ],
+    openMenuLabel: "Open top navigation",
+    closeMenuLabel: "Close top navigation",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      navigation = canvasElement.querySelector(
+        ".tna-global-header__top-navigation-wrapper",
+      ),
+      toggle = canvas.getByRole("button");
+
+    await expect(navigation).not.toBeVisible();
+    await expect(toggle).toHaveAttribute("title", "Open top navigation");
+
+    await userEvent.click(toggle);
+    await expect(navigation).toBeVisible();
+    await expect(toggle).toHaveAttribute("title", "Close top navigation");
+
+    await userEvent.click(toggle);
+    await expect(navigation).not.toBeVisible();
+    await expect(toggle).toHaveAttribute("title", "Open top navigation");
+  },
+};

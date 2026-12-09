@@ -79,10 +79,18 @@ export const Standard = {
     await expect(toggle).toHaveTextContent("Close transcript");
     await expect(transcript).toBeVisible();
 
+    await fireEvent.keyDown(transcript, { key: "Tab" });
+    await expect(transcript).toBeVisible();
+
     await fireEvent.keyDown(transcript, { key: "Escape" });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(toggle).toHaveTextContent("Open transcript");
     await expect(transcript).not.toBeVisible();
     await expect(toggle).toHaveFocus();
+
+    await userEvent.click(toggle);
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(transcript).not.toBeVisible();
   },
 };

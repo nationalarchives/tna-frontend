@@ -413,3 +413,31 @@ export const Test = {
     });
   },
 };
+
+export const RightToLeft = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  args: {
+    ...Test.args,
+    activeTabOnLoad: 1,
+    allowClose: false,
+    attributes: {
+      dir: "rtl",
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement),
+      beta = canvas.getByRole("tab", { name: "Beta section" }),
+      gamma = canvas.getByRole("tab", { name: "Gamma section" });
+
+    await expect(beta).toHaveAttribute("aria-selected", "true");
+
+    await beta.focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(gamma).toHaveAttribute("aria-selected", "true");
+
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(beta).toHaveAttribute("aria-selected", "true");
+  },
+};

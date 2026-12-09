@@ -24,6 +24,7 @@ export default {
       error: { control: "object" },
       autofillDateOfBirth: { control: "boolean" },
       progressive: { control: "boolean" },
+      monthNames: { control: "text" },
       formItemClasses: { control: "text" },
       formItemAttributes: { control: "object" },
       fieldsetClasses: { control: "text" },

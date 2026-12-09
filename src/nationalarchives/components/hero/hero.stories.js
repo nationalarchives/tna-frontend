@@ -23,6 +23,7 @@ export default {
       imageType: { control: "text" },
       imageSources: { control: "object" },
       imageCaption: { control: "text" },
+      imageCaptionLabel: { control: "text" },
       actions: { control: "object" },
       style: {
         control: "inline-radio",

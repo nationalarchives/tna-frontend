@@ -62,6 +62,13 @@
     "description": "The height of the image in pixels."
   },
   {
+    "name": "imageType",
+    "type": "string",
+    "required": false,
+    "description": "The MIME type of the hero image.",
+    "default": "image/jpeg"
+  },
+  {
     "name": "imageSources",
     "type": "array",
     "required": true,

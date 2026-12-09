@@ -12,6 +12,7 @@ export default {
       next: { control: "object" },
       pageButtonPrefix: { control: "text" },
       landmarkLabel: { control: "text" },
+      ellipsisLabel: { control: "text" },
       classes: { control: "text" },
       attributes: { control: "object" },
     }).map(([key, value]) => [

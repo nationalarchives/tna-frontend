@@ -11,6 +11,7 @@ export default {
   argTypes: Object.fromEntries(
     Object.entries({
       filename: { control: "text" },
+      ariaLabel: { control: "text" },
       language: { control: "select", options: Object.keys(languages) },
       code: { control: "text" },
       copy: { control: "object" },

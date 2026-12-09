@@ -10,6 +10,7 @@ export default {
   argTypes: Object.fromEntries(
     Object.entries({
       itemHeadingLevel: { control: { type: "number", min: 1, max: 6 } },
+      tabsTitle: { control: "text" },
       items: { control: "object" },
       small: { control: "boolean" },
       activeTabOnLoad: { control: { type: "number", min: -1 } },

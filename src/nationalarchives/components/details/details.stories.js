@@ -10,6 +10,7 @@ export default {
       title: { control: "text" },
       body: { control: "text" },
       text: { control: "text" },
+      open: { control: "boolean" },
       classes: { control: "text" },
       attributes: { control: "object" },
     }).map(([key, value]) => [

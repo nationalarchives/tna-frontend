@@ -8,6 +8,7 @@ export default {
   argTypes: Object.fromEntries(
     Object.entries({
       src: { control: "text" },
+      alt: { control: "text" },
       width: { control: "number" },
       height: { control: "number" },
       sources: { control: "object" },

@@ -11,6 +11,7 @@ export default {
   argTypes: Object.fromEntries(
     Object.entries({
       serviceName: { control: "text" },
+      ariaLabel: { control: "text" },
       cookiesUrl: { control: "text" },
       title: { control: "text" },
       body: { control: "text" },

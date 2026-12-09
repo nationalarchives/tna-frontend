@@ -12,6 +12,7 @@ export default {
       text: { control: "text" },
       href: { control: "text" },
       items: { control: "object" },
+      ariaLabel: { control: "text" },
       classes: { control: "text" },
       attributes: { control: "object" },
     }).map(([key, value]) => [

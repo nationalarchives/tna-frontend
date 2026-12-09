@@ -21,6 +21,9 @@ export default {
       id: { control: "text" },
       hint: { control: "text" },
       smallerHint: { control: "boolean" },
+      error: { control: "object" },
+      fieldsetClasses: { control: "text" },
+      fieldsetAttributes: { control: "object" },
       classes: { control: "text" },
       attributes: { control: "object" },
     }).map(([key, value]) => [

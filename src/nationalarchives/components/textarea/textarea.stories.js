@@ -31,6 +31,7 @@ export default {
       rows: { control: "number" },
       autoVerticalResize: { control: "boolean" },
       itemiseRows: { control: "boolean" },
+      itemiseRowsLabels: { control: "object" },
       formItemClasses: { control: "text" },
       formItemAttributes: { control: "object" },
       classes: { control: "text" },

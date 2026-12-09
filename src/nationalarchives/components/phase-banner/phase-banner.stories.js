@@ -8,6 +8,7 @@ export default {
   argTypes: Object.fromEntries(
     Object.entries({
       phase: { control: "text" },
+      phasePrefix: { control: "text" },
       message: { control: "text" },
       classes: { control: "text" },
       attributes: { control: "object" },

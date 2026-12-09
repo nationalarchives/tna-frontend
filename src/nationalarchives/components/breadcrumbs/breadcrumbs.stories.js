@@ -13,6 +13,7 @@ export default {
       items: { control: "object" },
       noCollapse: { control: "boolean" },
       labelText: { control: "text" },
+      expandLabel: { control: "text" },
       classes: { control: "text" },
       attributes: { control: "object" },
     }).map(([key, value]) => [

@@ -10,6 +10,10 @@ export default {
   argTypes: Object.fromEntries(
     Object.entries({
       itemHeadingLevel: { control: { type: "number", min: 1, max: 6 } },
+      itemHeadingSize: {
+        control: "inline-radio",
+        options: ["xs", "s", "m", "l", "xl"],
+      },
       items: { control: "object" },
       id: { control: "text" },
       singleOpenItem: { control: "boolean" },

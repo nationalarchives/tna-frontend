@@ -9,6 +9,7 @@ export default {
     Object.entries({
       itemHeadingLevel: { control: { type: "number", min: 1, max: 6 } },
       items: { control: "object" },
+      labels: { control: "object" },
       fullAreaClick: { control: "boolean" },
       classes: { control: "text" },
       attributes: { control: "object" },

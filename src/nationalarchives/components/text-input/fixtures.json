@@ -215,6 +215,32 @@
         }
       },
       "html": "<div class=\"tna-form-item\" data-testattribute=\"foobar\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"name\">Enter your first name</label></div><div class=\"tna-form-item__body\"><input id=\"name\" class=\"tna-text-input\" name=\"name\" value=\"\" type=\"text\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\"></div></div>"
+    },
+    {
+      "name": "with translated error prefix",
+      "options": {
+        "label": "Enter your first name",
+        "headingSize": "m",
+        "id": "name",
+        "name": "name",
+        "error": {
+          "text": "Valeur incorrecte",
+          "label": "Erreur :"
+        }
+      },
+      "html": "<div class=\"tna-form-item tna-form-item--error\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"name\">Enter your first name</label></div><p id=\"name-error\" class=\"tna-form-item__error\"><span class=\"tna-visually-hidden\">Erreur :</span> Valeur incorrecte</p><div class=\"tna-form-item__body\"><input id=\"name\" class=\"tna-text-input\" name=\"name\" value=\"\" aria-describedby=\" name-error\" type=\"text\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\"></div></div>"
+    },
+    {
+      "name": "password with translated toggle labels",
+      "options": {
+        "id": "password",
+        "name": "password",
+        "label": "Mot de passe",
+        "password": true,
+        "showPasswordLabel": "Afficher le mot de passe",
+        "hidePasswordLabel": "Masquer le mot de passe"
+      },
+      "html": "<div class=\"tna-form-item\" data-module=\"tna-text-input-password\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"password\">Mot de passe</label></div><div class=\"tna-form-item__body\"><input id=\"password\" class=\"tna-text-input\" name=\"password\" value=\"\" type=\"password\" autocomplete=\"current-password\" data-show-password-label=\"Afficher le mot de passe\" data-hide-password-label=\"Masquer le mot de passe\"></div></div>"
     }
   ]
 }

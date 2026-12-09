@@ -53,6 +53,13 @@
         "type": "string",
         "required": true,
         "description": "The error text to display."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "The visually hidden prefix for the error.",
+        "default": "Error:"
       }
     ]
   },
@@ -78,6 +85,20 @@
     "default": false
   },
   {
+    "name": "showPasswordLabel",
+    "type": "string",
+    "required": false,
+    "description": "Label for the button that reveals a password.",
+    "default": "Show password"
+  },
+  {
+    "name": "hidePasswordLabel",
+    "type": "string",
+    "required": false,
+    "description": "Label for the button that hides a password.",
+    "default": "Hide password"
+  },
+  {
     "name": "inputmode",
     "type": "string",
     "required": false,
@@ -94,7 +115,7 @@
     "name": "autocapitalize",
     "type": "string",
     "required": false,
-    "description": "If `true`, enable [automatic capitalization](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize) for the text input. Ignored when `password` is `true`. This is not supported in all browsers.",
+    "description": "If `true`, enable [automatic capitalisation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize) for the text input. Ignored when `password` is `true`. This is not supported in all browsers.",
     "default": "off"
   },
   {

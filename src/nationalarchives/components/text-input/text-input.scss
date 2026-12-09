@@ -53,12 +53,9 @@
     gap: var(--input-border-width);
 
     .tna-button {
-      white-space: nowrap;
+      padding-inline: spacing.space(0.125);
 
-      svg {
-        inline-size: 28px;
-        margin: 0;
-      }
+      white-space: nowrap;
     }
   }
 }

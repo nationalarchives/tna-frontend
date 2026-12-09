@@ -22,6 +22,9 @@ export default {
       error: { control: "object" },
       type: { control: "string" },
       password: { control: "boolean" },
+      showPasswordLabel: { control: "text" },
+      hidePasswordLabel: { control: "text" },
+      newPassword: { control: "boolean" },
       inputmode: {
         control: "select",
         options: [
@@ -181,7 +184,7 @@ export const Password = {
       $button = canvas.getByRole("button");
 
     await expect($input.type).toEqual("password");
-    await expect($button.ariaLabel).toEqual("Show password");
+    await expect($button.innerText).toEqual("Show password");
 
     await $input.focus();
     await expect($input).toHaveFocus();
@@ -190,12 +193,12 @@ export const Password = {
 
     await expect($input).toHaveFocus();
     await expect($input.type).toEqual("text");
-    await expect($button.ariaLabel).toEqual("Hide password");
+    await expect($button.innerText).toEqual("Hide password");
 
     await $button.click();
 
     await expect($input).toHaveFocus();
     await expect($input.type).toEqual("password");
-    await expect($button.ariaLabel).toEqual("Show password");
+    await expect($button.innerText).toEqual("Show password");
   },
 };

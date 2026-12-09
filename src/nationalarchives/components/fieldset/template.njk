@@ -2,11 +2,11 @@
   <fieldset class="tna-fieldset__inner{% if params.fieldsetClasses %} {{ params.fieldsetClasses }}{% endif %}"{%- if params.hint or params.error %} aria-describedby="{%- if params.hint -%}{{ params.id }}-hint{%- endif %}{% if params.hint and params.error %} {% endif %}{% if params.error -%}{{ params.id }}-error{%- endif -%}"{%- endif %}{% for attribute, value in params.fieldsetAttributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
     <legend class="tna-fieldset__legend">
       {%- if params.headingLevel %}
-      <h{{ params.headingLevel }} class="tna-fieldset__heading tna-heading-{{ params.headingSize or 'm' }}">
+      <h{{ params.headingLevel }} class="tna-fieldset__heading tna-heading-{{ params.headingSize | default('m') }}">
         {{ params.legend }}
       </h{{ params.headingLevel }}>
       {%- else %}
-      <span class="tna-fieldset__heading tna-heading-{{ params.headingSize or 'm' }}">
+      <span class="tna-fieldset__heading tna-heading-{{ params.headingSize | default('m') }}">
         {{ params.legend }}
       </span>
       {%- endif %}
@@ -18,7 +18,7 @@
     {%- endif %}
     {%- if params.error %}
     <p id="{{ params.id }}-error" class="tna-fieldset__error">
-      <span class="tna-visually-hidden">{{ params.error.label or 'Error:' }}</span> {{ params.error.text }}
+      <span class="tna-visually-hidden">{{ params.error.label | default('Error:') }}</span> {{ params.error.text }}
     </p>
     {%- endif %}
     <div class="tna-fieldset__body">

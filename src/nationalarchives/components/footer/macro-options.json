@@ -40,6 +40,27 @@
         "default": "Change the site theme"
       },
       {
+        "name": "noticeText",
+        "type": "string",
+        "required": false,
+        "description": "Theme preference notice. Include `{button}` for the enable-cookies button and `{link}` for the cookie preferences link.",
+        "default": "To save your preference, {button}. Review your {link}."
+      },
+      {
+        "name": "enableCookiesText",
+        "type": "string",
+        "required": false,
+        "description": "Text for the button that enables settings cookies.",
+        "default": "enable settings cookies"
+      },
+      {
+        "name": "cookiePreferencesText",
+        "type": "string",
+        "required": false,
+        "description": "Text for the cookie preferences link.",
+        "default": "cookie preferences"
+      },
+      {
         "name": "system",
         "type": "object",
         "required": false,
@@ -106,6 +127,41 @@
         ]
       }
     ]
+  },
+  {
+    "name": "organisationName",
+    "type": "string",
+    "required": false,
+    "description": "Name displayed beside the logo.",
+    "default": "The National Archives"
+  },
+  {
+    "name": "addressHtml",
+    "type": "string",
+    "required": false,
+    "description": "HTML for the organisation's address.",
+    "default": "<address>The National Archives<br>Kew, Richmond, Surrey TW9 4DU</address>"
+  },
+  {
+    "name": "legalTitle",
+    "type": "string",
+    "required": false,
+    "description": "Visually hidden heading for the legal links.",
+    "default": "Legal information"
+  },
+  {
+    "name": "legalAriaLabel",
+    "type": "string",
+    "required": false,
+    "description": "Accessible label for the legal navigation.",
+    "default": "Legal"
+  },
+  {
+    "name": "licenceHtml",
+    "type": "string",
+    "required": false,
+    "description": "HTML for the licence statement, including its link.",
+    "default": "All content is available under the <a href=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\" class=\"tna-footer__link\" translate=\"no\" lang=\"en\">Open Government Licence v3.0</a>, except where otherwise stated"
   },
   {
     "name": "meta",

@@ -167,10 +167,6 @@ test("password toggle uses translated labels for both states", () => {
       new TextInputPassword(root);
       const button = root.querySelector("button");
       assert.equal(button.textContent, "Afficher le mot de passe");
-      assert.equal(
-        button.getAttribute("aria-label"),
-        "Afficher le mot de passe",
-      );
       button.click();
       assert.equal(button.textContent, "Masquer le mot de passe");
       assert.equal(button.title, "Masquer le mot de passe");

@@ -144,8 +144,10 @@ export const Standard = {
     await userEvent.click(thumbnail);
     await expect(items.every((item) => item.hidden)).toBe(true);
     await expect(
-      canvasElement.querySelector(".tna-gallery__items--hide-item-titles"),
-    ).toHaveTextContent("");
+      canvasElement.querySelector(
+        ".tna-gallery__items--hide-item-titles > .tna-gallery__item-header",
+      ),
+    ).toBeEmptyDOMElement();
   },
 };
 
@@ -153,5 +155,28 @@ export const Bounded = {
   args: {
     ...Standard.args,
     bounded: true,
+  },
+};
+
+export const SingleImage = {
+  args: {
+    id: "single-image",
+    items: [
+      {
+        src: "https://picsum.photos/id/50/600/400",
+        width: 600,
+        height: 400,
+        alt: "A single photo",
+      },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const item = canvasElement.querySelector(".tna-gallery__item"),
+      navigation = canvasElement.querySelector(".tna-gallery__navigation"),
+      module = canvasElement.querySelector('[data-module="tna-gallery"]');
+
+    await expect(item).toBeVisible();
+    await expect(navigation).toHaveAttribute("hidden");
+    await expect(module).not.toHaveClass("tna-gallery--interactive");
   },
 };

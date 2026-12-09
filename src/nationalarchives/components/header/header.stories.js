@@ -301,5 +301,8 @@ export const LegacyMediaQueryListener = {
         Reflect.deleteProperty(window, "matchMedia");
       }
     }
+
+    const headerWithoutModule = new Header(null);
+    await expect(headerWithoutModule.$module).toBeNull();
   },
 };

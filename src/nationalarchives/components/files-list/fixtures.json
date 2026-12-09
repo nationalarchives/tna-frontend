@@ -56,6 +56,48 @@
       "html": "<div class=\"tna-files-list tna-files-list--full-click\"><ul class=\"tna-files-list__items\"><li class=\"tna-files-list__item\"><h3 class=\"tna-files-list__item-title tna-heading-s\"><a href=\"#\" class=\"tna-files-list__link\" aria-describedby=\"file-1-extent\">Preservation policy part 1<span class=\"tna-visually-hidden\"> (PDF, 1.7MB)</span></a></h3><i class=\"tna-files-list__item-icon fa-solid fa-fw fa-file\" aria-hidden=\"true\"></i><div class=\"tna-files-list__item-body\" id=\"file-1\"><dl class=\"tna-dl-chips tna-dl-chips--plain tna-files-list__item-meta\"><dt>File type</dt><dd><span class=\"tna-dl-chips__item\">PDF</span></dd><dt>File size</dt><dd><span class=\"tna-dl-chips__item\">1.7MB</span></dd><dt>Extent</dt><dd><span id=\"file-1-extent\" class=\"tna-dl-chips__item\">120 pages</span></dd></dl><p class=\"tna-files-list__item-description\">The principles according to which The National Archives will preserve and care for our archival collections.</p></div></li></ul></div>"
     },
     {
+      "name": "with translated metadata labels",
+      "options": {
+        "itemHeadingLevel": 3,
+        "labels": {
+          "fileType": "Type de fichier",
+          "fileSize": "Taille du fichier",
+          "fileExtent": "Longueur"
+        },
+        "items": [
+          {
+            "id": "file",
+            "text": "Document",
+            "href": "#",
+            "fileType": "PDF",
+            "fileSize": "1MB",
+            "fileExtent": "2 pages"
+          }
+        ]
+      },
+      "html": "<div class=\"tna-files-list\"><ul class=\"tna-files-list__items\"><li class=\"tna-files-list__item\"><h3 class=\"tna-files-list__item-title tna-heading-s\"><a href=\"#\" class=\"tna-files-list__link\" aria-describedby=\"file-extent\">Document<span class=\"tna-visually-hidden\"> (PDF, 1MB)</span></a></h3><i class=\"tna-files-list__item-icon fa-solid fa-fw fa-file\" aria-hidden=\"true\"></i><div class=\"tna-files-list__item-body\" id=\"file\"><dl class=\"tna-dl-chips tna-dl-chips--plain tna-files-list__item-meta\"><dt>Type de fichier</dt><dd><span class=\"tna-dl-chips__item\">PDF</span></dd><dt>Taille du fichier</dt><dd><span class=\"tna-dl-chips__item\">1MB</span></dd><dt>Longueur</dt><dd><span id=\"file-extent\" class=\"tna-dl-chips__item\">2 pages</span></dd></dl></div></li></ul></div>"
+    },
+    {
+      "name": "with a partial set of metadata labels",
+      "options": {
+        "itemHeadingLevel": 3,
+        "labels": {
+          "fileType": "Type de fichier"
+        },
+        "items": [
+          {
+            "id": "file",
+            "text": "Document",
+            "href": "#",
+            "fileType": "PDF",
+            "fileSize": "1MB",
+            "fileExtent": "2 pages"
+          }
+        ]
+      },
+      "html": "<div class=\"tna-files-list\"><ul class=\"tna-files-list__items\"><li class=\"tna-files-list__item\"><h3 class=\"tna-files-list__item-title tna-heading-s\"><a href=\"#\" class=\"tna-files-list__link\" aria-describedby=\"file-extent\">Document<span class=\"tna-visually-hidden\"> (PDF, 1MB)</span></a></h3><i class=\"tna-files-list__item-icon fa-solid fa-fw fa-file\" aria-hidden=\"true\"></i><div class=\"tna-files-list__item-body\" id=\"file\"><dl class=\"tna-dl-chips tna-dl-chips--plain tna-files-list__item-meta\"><dt>Type de fichier</dt><dd><span class=\"tna-dl-chips__item\">PDF</span></dd><dt>File size</dt><dd><span class=\"tna-dl-chips__item\">1MB</span></dd><dt>Extent</dt><dd><span id=\"file-extent\" class=\"tna-dl-chips__item\">2 pages</span></dd></dl></div></li></ul></div>"
+    },
+    {
       "name": "with classes",
       "options": {
         "itemHeadingLevel": 3,

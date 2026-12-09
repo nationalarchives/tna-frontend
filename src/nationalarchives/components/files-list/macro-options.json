@@ -62,6 +62,35 @@
     ]
   },
   {
+    "name": "labels",
+    "type": "object",
+    "required": false,
+    "description": "Labels for file metadata.",
+    "params": [
+      {
+        "name": "fileType",
+        "type": "string",
+        "required": false,
+        "description": "Label for the file type.",
+        "default": "File type"
+      },
+      {
+        "name": "fileSize",
+        "type": "string",
+        "required": false,
+        "description": "Label for the file size.",
+        "default": "File size"
+      },
+      {
+        "name": "fileExtent",
+        "type": "string",
+        "required": false,
+        "description": "Label for the file extent.",
+        "default": "Extent"
+      }
+    ]
+  },
+  {
     "name": "fullAreaClick",
     "type": "boolean",
     "required": false,

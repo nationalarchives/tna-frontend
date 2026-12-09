@@ -18,16 +18,16 @@
       {%- endif %}
       <div class="tna-files-list__item-body" id="{{ item.id }}">
         <dl class="tna-dl-chips tna-dl-chips--plain tna-files-list__item-meta">
-          <dt>File type</dt>
+          <dt>{{ params.labels.fileType | default('File type') }}</dt>
           <dd>
             <span class="tna-dl-chips__item">{{ item.fileType }}</span>
           </dd>
-          <dt>File size</dt>
+          <dt>{{ params.labels.fileSize | default('File size') }}</dt>
           <dd>
             <span class="tna-dl-chips__item">{{ item.fileSize }}</span>
           </dd>
           {%- if item.fileExtent %}
-          <dt>Extent</dt>
+          <dt>{{ params.labels.fileExtent | default('Extent') }}</dt>
           <dd>
             <span id="{{ item.id }}-extent" class="tna-dl-chips__item">{{ item.fileExtent }}</span>
           </dd>

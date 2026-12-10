@@ -76,7 +76,7 @@
     "name": "toggleAllButton",
     "type": "object",
     "required": false,
-    "description": "Allows the user to open or close all sections.",
+    "description": "Allows the user to open or close all sections. Not compatible with `singleOpenItem`.",
     "params": [
       {
         "name": "enabled",

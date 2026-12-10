@@ -72,12 +72,21 @@ $button-border-width: 4px !default;
 
   &--plain {
     @include typography.main-font-weight;
-    text-decoration: underline;
 
     background-color: transparent;
 
     border-color: transparent;
     border-radius: var(--border-radius-none);
+
+    & #{$root}__text {
+      text-decoration: underline;
+    }
+
+    &#{$root}--no-visited-state {
+      &:visited {
+        color: var(--link);
+      }
+    }
 
     &,
     &:hover {
@@ -88,14 +97,8 @@ $button-border-width: 4px !default;
       color: var(--link-visited);
     }
 
-    &:hover {
+    &:hover #{$root}__text {
       @include typography.interacted-text-decoration;
-    }
-
-    &#{$root}--no-visited-state {
-      &:visited {
-        color: var(--link);
-      }
     }
   }
 

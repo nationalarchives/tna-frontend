@@ -1,5 +1,3 @@
-const tableWrappersWithTabindex = new WeakSet();
-
 export class TableScrollable {
   constructor($module) {
     this.$module = $module;
@@ -13,13 +11,7 @@ export class TableScrollable {
   }
 
   init() {
-    // if (!(this.$module.dataset.tableScrollInitialised === "true")) {
-    //   /* eslint-disable-next-line no-magic-numbers */
-    //   if (this.$module.hasAttribute("tabindex") && this.$module.tabIndex >= 0) {
-    //     tableWrappersWithTabindex.add(this.$module);
-    //   }
-    //   this.$module.dataset.tableScrollInitialised = "true";
-    // }
+    this.isScrollable = false;
 
     this.resizeObserver = new ResizeObserver((entries) =>
       entries
@@ -37,19 +29,17 @@ export class TableScrollable {
     const width = resizeElement.contentBoxSize[0]?.inlineSize || 0;
     const { scrollWidth } = resizeElement.target;
 
-    if (scrollWidth > width) {
-      if (!tableWrappersWithTabindex.has(this.$module)) {
-        this.$module.setAttribute("tabindex", "0");
-        this.$module.setAttribute("role", "region");
-        this.$module.setAttribute("aria-labelledby", this.$caption.id);
-      }
+    if (scrollWidth > width && this.isScrollable !== true) {
+      this.isScrollable = true;
+      this.$module.setAttribute("tabindex", "0");
+      this.$module.setAttribute("role", "region");
+      this.$module.setAttribute("aria-labelledby", this.$caption.id);
       this.$module.classList.add("tna-table-wrapper--scroll");
-    } else {
-      if (!tableWrappersWithTabindex.has(this.$module)) {
-        this.$module.removeAttribute("tabindex");
-        this.$module.removeAttribute("role");
-        this.$module.removeAttribute("aria-labelledby");
-      }
+    } else if (scrollWidth <= width && this.isScrollable === true) {
+      this.isScrollable = false;
+      this.$module.removeAttribute("tabindex");
+      this.$module.removeAttribute("role");
+      this.$module.removeAttribute("aria-labelledby");
       this.$module.classList.remove("tna-table-wrapper--scroll");
     }
   }

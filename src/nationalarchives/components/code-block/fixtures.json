@@ -6,7 +6,7 @@
       "options": {
         "code": "Plaintext code block"
       },
-      "html": "<div class=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\">Copy code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
+      "html": "<div class=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copy code</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
     },
     {
       "name": "with filename",
@@ -14,7 +14,7 @@
         "filename": "example.txt",
         "code": "Plaintext code block"
       },
-      "html": "<div class=\"tna-code-block\" title=\"example.txt\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy code for example.txt\" aria-label=\"Copy code for example.txt\" hidden aria-live=\"assertive\">Copy code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block: example.txt\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
+      "html": "<div class=\"tna-code-block\" title=\"example.txt\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy code for example.txt\" aria-label=\"Copy code for example.txt\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copy code</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block: example.txt\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
     },
     {
       "name": "with language",
@@ -22,7 +22,7 @@
         "language": "json",
         "code": "{\"foo\": \"bar\"}"
       },
-      "html": "<div class=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\">Copy code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-json\">{&quot;foo&quot;: &quot;bar&quot;}</code></pre></div>"
+      "html": "<div class=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copy code</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-json\">{&quot;foo&quot;: &quot;bar&quot;}</code></pre></div>"
     },
     {
       "name": "with copy button",
@@ -32,7 +32,7 @@
           "enabled": true
         }
       },
-      "html": "<div class=\"tna-code-block\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\">Copy code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
+      "html": "<div class=\"tna-code-block\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copy code</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
     },
     {
       "name": "with custom copy button",
@@ -44,7 +44,7 @@
           "titlePrefix": "Copy this code block for"
         }
       },
-      "html": "<div class=\"tna-code-block\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\">Copy this code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
+      "html": "<div class=\"tna-code-block\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copy this code</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\">Plaintext code block</code></pre></div>"
     },
     {
       "name": "with translated labels",
@@ -59,7 +59,7 @@
           "copiedLabel": "Code copie"
         }
       },
-      "html": "<div class=\"tna-code-block\" title=\"example.txt\" data-copied-label=\"Code copie\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy this code block for example.txt\" aria-label=\"Copy this code block for example.txt\" hidden aria-live=\"assertive\">Copier</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Bloc de code: example.txt\" dir=\"ltr\"><code class=\"language-plain\">example</code></pre></div>"
+      "html": "<div class=\"tna-code-block\" title=\"example.txt\" data-copied-label=\"Code copie\" data-module=\"tna-code-block\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" title=\"Copy this code block for example.txt\" aria-label=\"Copy this code block for example.txt\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copier</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Bloc de code: example.txt\" dir=\"ltr\"><code class=\"language-plain\">example</code></pre></div>"
     },
     {
       "name": "with classes",
@@ -84,7 +84,7 @@
         ],
         "classes": "code-block__test-class"
       },
-      "html": "<div class=\"tna-code-block code-block__test-class\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\">Copy code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\"></code></pre></div>"
+      "html": "<div class=\"tna-code-block code-block__test-class\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copy code</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\"></code></pre></div>"
     },
     {
       "name": "with attributes",
@@ -111,7 +111,7 @@
           "data-testattribute": "foobar"
         }
       },
-      "html": "<div class=\"tna-code-block\" data-testattribute=\"foobar\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\">Copy code</button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\"></code></pre></div>"
+      "html": "<div class=\"tna-code-block\" data-testattribute=\"foobar\"><button class=\"tna-button tna-code-block__copy tna-button--small tna-button--plain\" type=\"button\" hidden aria-live=\"assertive\"><span class=\"tna-button__text\">Copy code</span></button><pre class=\"tna-code-block__pre\" tabindex=\"0\" role=\"region\" aria-label=\"Code block\" dir=\"ltr\"><code class=\"language-plain\"></code></pre></div>"
     }
   ]
 }

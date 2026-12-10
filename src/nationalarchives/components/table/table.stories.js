@@ -7,7 +7,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Table",
-  excludeStories: ["ScrollableTest", "ExpandableTest"],
+  // excludeStories: ["ScrollableTest", "ExpandableTest"],
   argTypes: Object.fromEntries(
     Object.entries({
       id: { control: "text" },
@@ -181,126 +181,126 @@ export const Expandable = {
         { text: "1,608", numeric: true },
         { text: "0.03%", numeric: true },
       ],
-      // [
-      //   { text: "UC Browser" },
-      //   { text: "1,354", numeric: true },
-      //   { text: "0.02%", numeric: true },
-      // ],
-      // [
-      //   { text: "Internet Explorer" },
-      //   { text: "947", numeric: true },
-      //   { text: "0.02%", numeric: true },
-      // ],
-      // [
-      //   { text: "Phoenix Browser" },
-      //   { text: "212", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Whale Browser" },
-      //   { text: "173", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Aloha Browser" },
-      //   { text: "171", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Android Browser" },
-      //   { text: "107", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Android Runtime" },
-      //   { text: "85", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "DuckDuckGo Browser" },
-      //   { text: "58", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Seznam" },
-      //   { text: "57", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Meta Quest Browser" },
-      //   { text: "52", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Vivaldi" },
-      //   { text: "52", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Puffin" },
-      //   { text: "11", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Nintendo Browser" },
-      //   { text: "9", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "PaleMoon" },
-      //   { text: "9", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Iron" },
-      //   { text: "5", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Opera Mini" },
-      //   { text: "4", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "SeaMonkey" },
-      //   { text: "4", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Waterfox" },
-      //   { text: "4", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Maxthon" },
-      //   { text: "3", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "BrowserNG" },
-      //   { text: "2", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Mozilla" },
-      //   { text: "2", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Galeon" },
-      //   { text: "1", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Lynx" },
-      //   { text: "1", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
-      // [
-      //   { text: "Playstation 4" },
-      //   { text: "1", numeric: true },
-      //   { text: "Less than 0.01%", numeric: true },
-      // ],
+      [
+        { text: "UC Browser" },
+        { text: "1,354", numeric: true },
+        { text: "0.02%", numeric: true },
+      ],
+      [
+        { text: "Internet Explorer" },
+        { text: "947", numeric: true },
+        { text: "0.02%", numeric: true },
+      ],
+      [
+        { text: "Phoenix Browser" },
+        { text: "212", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Whale Browser" },
+        { text: "173", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Aloha Browser" },
+        { text: "171", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Android Browser" },
+        { text: "107", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Android Runtime" },
+        { text: "85", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "DuckDuckGo Browser" },
+        { text: "58", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Seznam" },
+        { text: "57", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Meta Quest Browser" },
+        { text: "52", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Vivaldi" },
+        { text: "52", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Puffin" },
+        { text: "11", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Nintendo Browser" },
+        { text: "9", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "PaleMoon" },
+        { text: "9", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Iron" },
+        { text: "5", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Opera Mini" },
+        { text: "4", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "SeaMonkey" },
+        { text: "4", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Waterfox" },
+        { text: "4", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Maxthon" },
+        { text: "3", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "BrowserNG" },
+        { text: "2", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Mozilla" },
+        { text: "2", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Galeon" },
+        { text: "1", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Lynx" },
+        { text: "1", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
+      [
+        { text: "Playstation 4" },
+        { text: "1", numeric: true },
+        { text: "Less than 0.01%", numeric: true },
+      ],
     ],
     foot: [
       [
@@ -432,7 +432,8 @@ export const ExpandableTest = {
     ...Expandable.args,
   },
   play: async ({ canvasElement, step, args }) => {
-    const $table = canvasElement.querySelector("table"),
+    const $wrapper = canvasElement.querySelector(".tna-table-wrapper"),
+      $table = $wrapper?.querySelector(".tna-table"),
       tableId = $table?.id,
       $expandText = $table.querySelector(".tna-table__toggle-text"),
       $expandButton = $table.querySelector(".tna-table__toggle-button"),
@@ -451,7 +452,7 @@ export const ExpandableTest = {
       );
       await expect($expandButton.textContent).toContain("Show all rows");
       await expect($expandButton.getAttribute("aria-label")).toContain(
-        `Show all ${allRows} rows in this table`,
+        "Show all rows in this table",
       );
       await expect($expandButton.getAttribute("aria-expanded")).toBe("false");
       await expect($expandButton.getAttribute("aria-controls")).toBe(tableId);
@@ -469,6 +470,7 @@ export const ExpandableTest = {
 
     await step("Expand table", async () => {
       await userEvent.click($expandButton);
+      await expect($wrapper).toHaveFocus();
       await expect(
         $table.querySelectorAll("tbody tr:not([hidden])").length,
       ).toEqual(allRows + 1);

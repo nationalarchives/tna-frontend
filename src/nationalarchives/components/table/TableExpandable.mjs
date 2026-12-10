@@ -5,7 +5,6 @@ export class TableExpandable {
     this.tableId = this.$table?.id;
     this.$header = this.$module?.querySelector("thead");
     this.$body = this.$module?.querySelector("tbody");
-    // this.$foot = this.$module?.querySelector("tfoot");
     /* eslint-disable-next-line no-magic-numbers */
     this.initialRows = parseInt(this.$module.dataset.initialRows, 10) || 0;
     this.totalBodyRows = this.$body?.querySelectorAll(
@@ -55,7 +54,6 @@ export class TableExpandable {
   }
 
   hide() {
-    this.$module.focus();
     const $rows = this.$body?.querySelectorAll("tr");
     $rows?.forEach(($row, index) => {
       if (
@@ -65,7 +63,6 @@ export class TableExpandable {
         $row.setAttribute("hidden", "");
       }
     });
-    // this.$foot?.setAttribute("hidden", "");
     this.$toggleRowText.innerText = `Showing ${this.initialRows} of ${this.totalBodyRows} rows`;
     this.$toggleButton.classList.remove("tna-table__toggle-button--expanded");
     this.$toggleButton.setAttribute("aria-expanded", "false");
@@ -74,17 +71,16 @@ export class TableExpandable {
       `Show all rows in this table`,
     );
     this.$toggleButtonText.textContent = "Show all rows";
+    this.focusOnTableWrapper();
   }
 
   show() {
-    this.$module.focus();
     const $rows = this.$body?.querySelectorAll("tr");
     $rows?.forEach(($row, index) => {
       if (index >= this.initialRows) {
         $row.removeAttribute("hidden");
       }
     });
-    // this.$foot?.removeAttribute("hidden");
     this.$toggleRowText.innerText = `Showing all ${this.totalBodyRows} rows`;
     this.$toggleButton.setAttribute("aria-expanded", "true");
     this.$toggleButton.setAttribute(
@@ -92,5 +88,22 @@ export class TableExpandable {
       `Show the first ${this.initialRows} rows in this table`,
     );
     this.$toggleButtonText.textContent = `Show first ${this.initialRows} rows`;
+    this.focusOnTableWrapper();
+  }
+
+  focusOnTableWrapper() {
+    // TODO
+    // if (!this.$module.hasAttribute("tabindex") || this.$module.getAttribute("tabindex") === "-1") {
+    //   const previousTabindex = this.$module.getAttribute("tabindex");
+    //   this.$module.setAttribute("tabindex", "0");
+    //   this.$module.addEventListener("blur", () => {
+    //     if (previousTabindex !== null) {
+    //       this.$module.setAttribute("tabindex", previousTabindex);
+    //     } else {
+    //       this.$module.removeAttribute("tabindex");
+    //     }
+    //   }, { once: true });
+    // }
+    this.$module.focus();
   }
 }

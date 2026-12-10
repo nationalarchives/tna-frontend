@@ -17,6 +17,7 @@ import Radios from "../../components/radios/template.njk?raw";
 import SearchField from "../../components/search-field/template.njk?raw";
 import Select from "../../components/select/template.njk?raw";
 import SkipLinks from "../../components/skip-links/template.njk?raw";
+import Table from "../../components/table/template.njk?raw";
 import Tabs from "../../components/tabs/template.njk?raw";
 import TextInput from "../../components/text-input/template.njk?raw";
 import Textarea from "../../components/textarea/template.njk?raw";
@@ -442,6 +443,209 @@ const Template = ({ theme, accent, direction }) => {
               body: "Please note this page references hunger strikes and force feeding, which some people may find upsetting.",
             },
           })}
+          ${renderInlineString(Table, {
+            params: {
+              id: "table-example-3",
+              caption:
+                "Browsers used to access nationalarchives.gov.uk from January to November 2026.",
+              firstColumnHeader: true,
+              expandableInitialRows: 5,
+              head: [
+                { text: "Browser" },
+                { text: "Users", numeric: true },
+                { text: "Users (percentage)", numeric: true },
+              ],
+              body: [
+                [
+                  { text: "Chrome" },
+                  { text: "3,491,340", numeric: true },
+                  { text: "58.99%", numeric: true },
+                ],
+                [
+                  { text: "Safari" },
+                  { text: "1,665,098", numeric: true },
+                  { text: "28.13%", numeric: true },
+                ],
+                [
+                  { text: "Edge" },
+                  { text: "381,575", numeric: true },
+                  { text: "6.45%", numeric: true },
+                ],
+                [
+                  { text: "Samsung Internet" },
+                  { text: "185,211", numeric: true },
+                  { text: "3.13%", numeric: true },
+                ],
+                [
+                  { text: "Firefox" },
+                  { text: "76,543", numeric: true },
+                  { text: "1.29%", numeric: true },
+                ],
+                [
+                  { text: "Android Webview" },
+                  { text: "49,475", numeric: true },
+                  { text: "0.84%", numeric: true },
+                ],
+                [
+                  { text: "Safari (in-app)" },
+                  { text: "26,313", numeric: true },
+                  { text: "0.44%", numeric: true },
+                ],
+                [
+                  { text: "Opera" },
+                  { text: "16,751", numeric: true },
+                  { text: "0.28%", numeric: true },
+                ],
+                [
+                  { text: "Amazon Silk" },
+                  { text: "10,587", numeric: true },
+                  { text: "0.18%", numeric: true },
+                ],
+                [
+                  { text: "(not set)" },
+                  { text: "9,119", numeric: true },
+                  { text: "0.15%", numeric: true },
+                ],
+                [
+                  { text: "Mozilla Compatible Agent" },
+                  { text: "3,414", numeric: true },
+                  { text: "0.06%", numeric: true },
+                ],
+                [
+                  { text: "YaBrowser" },
+                  { text: "1,608", numeric: true },
+                  { text: "0.03%", numeric: true },
+                ],
+                [
+                  { text: "UC Browser" },
+                  { text: "1,354", numeric: true },
+                  { text: "0.02%", numeric: true },
+                ],
+                [
+                  { text: "Internet Explorer" },
+                  { text: "947", numeric: true },
+                  { text: "0.02%", numeric: true },
+                ],
+                [
+                  { text: "Phoenix Browser" },
+                  { text: "212", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Whale Browser" },
+                  { text: "173", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Aloha Browser" },
+                  { text: "171", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Android Browser" },
+                  { text: "107", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Android Runtime" },
+                  { text: "85", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "DuckDuckGo Browser" },
+                  { text: "58", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Seznam" },
+                  { text: "57", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Meta Quest Browser" },
+                  { text: "52", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Vivaldi" },
+                  { text: "52", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Puffin" },
+                  { text: "11", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Nintendo Browser" },
+                  { text: "9", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "PaleMoon" },
+                  { text: "9", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Iron" },
+                  { text: "5", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Opera Mini" },
+                  { text: "4", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "SeaMonkey" },
+                  { text: "4", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Waterfox" },
+                  { text: "4", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Maxthon" },
+                  { text: "3", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "BrowserNG" },
+                  { text: "2", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Mozilla" },
+                  { text: "2", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Galeon" },
+                  { text: "1", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Lynx" },
+                  { text: "1", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+                [
+                  { text: "Playstation 4" },
+                  { text: "1", numeric: true },
+                  { text: "Less than 0.01%", numeric: true },
+                ],
+              ],
+              foot: [
+                [
+                  { text: "Total" },
+                  { text: "100", numeric: true },
+                  { text: "100%", numeric: true },
+                ],
+              ],
+            },
+          })}
           <h2 class="tna-heading-l">
             Accordion
           </h2>
@@ -467,49 +671,46 @@ const Template = ({ theme, accent, direction }) => {
                 },
                 {
                   title: "Delta",
-                  body: `<div class="tna-table-wrapper">
-                    <table class="tna-table">
-                      <caption class="tna-table__caption">
-                        Records added and removed between 2020 and 2022.
-                      </caption>
-                      <thead class="tna-table__head">
-                        <tr class="tna-table__row">
-                          <th class="tna-table__header" scope="col">Year</th>
-                          <th class="tna-table__header" scope="col">Chinese zodiac sign</th>
-                          <th class="tna-table__header tna-table__header--numeric" scope="col">Records added</th>
-                          <th class="tna-table__header tna-table__header--numeric" scope="col">Size (megabytes)</th>
-                        </tr>
-                      </thead>
-                      <tbody class="tna-table__body">
-                        <tr>
-                          <th class="tna-table__header" scope="row">2020</th>
-                          <td class="tna-table__cell">Rat</td>
-                          <td class="tna-table__cell tna-table__cell--numeric">123,456</td>
-                          <td class="tna-table__cell tna-table__cell--numeric">789</td>
-                        </tr>
-                        <tr>
-                          <th class="tna-table__header" scope="row">2021</th>
-                          <td class="tna-table__cell">Ox</td>
-                          <td class="tna-table__cell tna-table__cell--numeric">456,789</td>
-                          <td class="tna-table__cell tna-table__cell--numeric">123</td>
-                        </tr>
-                        <tr>
-                          <th class="tna-table__header" scope="row">2022</th>
-                          <td class="tna-table__cell">Tiger</td>
-                          <td class="tna-table__cell tna-table__cell--numeric">42,424</td>
-                          <td class="tna-table__cell tna-table__cell--numeric">1,337</td>
-                        </tr>
-                      </tbody>
-                      <tfoot class="tna-table__foot">
-                        <tr>
-                          <th class="tna-table__header" scope="row">Totals</th>
-                          <td class="tna-table__cell"></td>
-                          <td class="tna-table__cell tna-table__cell--numeric">622,669</td>
-                          <td class="tna-table__cell tna-table__cell--numeric">2,249</td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                  </div>`,
+                  body: renderInlineString(Table, {
+                    params: {
+                      id: "sample-table",
+                      caption: "Sample table",
+                      head: [
+                        {
+                          text: "Year",
+                        },
+                        {
+                          text: "Chinese zodiac sign",
+                        },
+                        {
+                          text: "Records added",
+                        },
+                        {
+                          text: "Size (megabytes)",
+                        },
+                      ],
+                      body: [
+                        [
+                          { text: "2024" },
+                          { text: "Dragon" },
+                          { text: "100" },
+                          { text: "50" },
+                        ],
+                        [
+                          { text: "2023" },
+                          { text: "Rabbit" },
+                          { text: "150" },
+                          { text: "75" },
+                        ],
+                        [
+                          { text: "2022" },
+                          { text: "Tiger" },
+                          { text: "200" },
+                          { text: "100" },
+                        ],
+                      ],
+                    },
+                  }),
                 },
               ],
               group: "group-1",

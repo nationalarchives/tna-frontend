@@ -28,9 +28,11 @@
     {{ params.iconSvg | safe }}
   </span>
   {% endif -%}
-  {% if params.html -%}
-  {{ params.html | safe }}
-  {% else -%}
-  {{ params.text }}
-  {% endif -%}
+  <span class="tna-button__text">
+    {% if params.html -%}
+    {{ params.html | safe }}
+    {% else -%}
+    {{ params.text }}
+    {% endif -%}
+  </span>
 </{{ 'button' if params.buttonElement else 'a' }}>

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added support for a sticky first column on scrollable tables using `tna-table-wrapper--sticky-first-column`
 - Support for spacing on a per-element basis using a CSS variable
 - `spacing.space()` now accepts a parameter to ensure the space value is consistent and doesn't change with `--spacing-base`
+- Expandable table component with show/hide functionality for rows beyond the initial set
 
 ### Changed
 

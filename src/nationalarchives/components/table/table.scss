@@ -95,6 +95,8 @@ $table-overflow-shadow-colour-hidden: rgb(0 0 0 / 0%);
   &__cell {
     padding: spacing.space(0.25) spacing.space(1);
 
+    text-align: start;
+
     @include colour.colour-border("keyline", 1px, solid, block-end);
 
     &:first-child {
@@ -146,6 +148,39 @@ $table-overflow-shadow-colour-hidden: rgb(0 0 0 / 0%);
   &__foot &__header,
   &__foot &__cell {
     @include colour.thick-keyline-dark(block-start);
+  }
+
+  &__empty-cell {
+    color: var(--font-light);
+    font-style: italic;
+    @include typography.main-font-weight;
+  }
+
+  &__toggle-row {
+    text-align: center;
+
+    background: var(--background-tint);
+  }
+
+  &__toggle-cell {
+    padding: spacing.space(0.5) spacing.space(1);
+  }
+
+  &__toggle-text,
+  &__toggle-button {
+    margin: spacing.space(0.25) spacing.space(0.5);
+  }
+
+  &__toggle-text {
+    display: inline-block;
+  }
+
+  &__toggle-button {
+    &--expanded {
+      .tna-button__icon {
+        transform: rotate(180deg);
+      }
+    }
   }
 
   p {
@@ -231,6 +266,21 @@ $table-overflow-shadow-colour-hidden: rgb(0 0 0 / 0%);
     animation-timeline: --overflow-shadows;
 
     scroll-timeline: --overflow-shadows x;
+
+    &:dir(rtl) {
+      background:
+        radial-gradient(
+          ellipse #{$table-overflow-shadow-width} 50% at left center,
+          var(--overflow-shadow-end),
+          #{$table-overflow-shadow-colour-hidden}
+        ),
+        radial-gradient(
+            ellipse #{$table-overflow-shadow-width} 50% at right center,
+            var(--overflow-shadow-start),
+            #{$table-overflow-shadow-colour-hidden}
+          )
+          transparent;
+    }
   }
 
   &:last-child {
@@ -253,54 +303,54 @@ $table-overflow-shadow-colour-hidden: rgb(0 0 0 / 0%);
     }
   }
 
-  &--sticky-first-column {
-    background: radial-gradient(
-        ellipse #{$table-overflow-shadow-width} 50% at right center,
-        var(--overflow-shadow-end),
-        #{$table-overflow-shadow-colour-hidden}
-      )
-      transparent;
+  // &--sticky-first-column {
+  //   background: radial-gradient(
+  //       ellipse #{$table-overflow-shadow-width} 50% at right center,
+  //       var(--overflow-shadow-end),
+  //       #{$table-overflow-shadow-colour-hidden}
+  //     )
+  //     transparent;
 
-    .tna-table {
-      &__header,
-      &__cell {
-        &:first-child {
-          max-inline-size: 50vw;
-          max-inline-size: 50cqw;
+  //   .tna-table {
+  //     &__header,
+  //     &__cell {
+  //       &:first-child {
+  //         max-inline-size: 50vw;
+  //         max-inline-size: 50cqw;
 
-          position: sticky;
-          inset-inline-start: 0;
-          z-index: 1;
+  //         position: sticky;
+  //         inset-inline-start: 0;
+  //         z-index: 1;
 
-          overflow-wrap: break-word;
+  //         overflow-wrap: break-word;
 
-          hyphens: auto;
+  //         hyphens: auto;
 
-          background-color: var(--background);
+  //         background-color: var(--background);
 
-          &::after {
-            content: "";
+  //         &::after {
+  //           content: "";
 
-            inline-size: 0.75rem;
+  //           inline-size: 0.75rem;
 
-            position: absolute;
+  //           position: absolute;
 
-            inset-block: 0 -1px;
-            inset-inline-start: 100%;
+  //           inset-block: 0 -1px;
+  //           inset-inline-start: 100%;
 
-            background: linear-gradient(
-              90deg,
-              var(--overflow-shadow-start) 0%,
-              #{$table-overflow-shadow-colour-hidden} 100%
-            );
+  //           background: linear-gradient(
+  //             90deg,
+  //             var(--overflow-shadow-start) 0%,
+  //             #{$table-overflow-shadow-colour-hidden} 100%
+  //           );
 
-            animation: overflow-shadows linear;
-            animation-timeline: --overflow-shadows;
-          }
-        }
-      }
-    }
-  }
+  //           animation: overflow-shadows linear;
+  //           animation-timeline: --overflow-shadows;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
 
   &--scroll {
     .tna-table {

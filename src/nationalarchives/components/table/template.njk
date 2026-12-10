@@ -1,0 +1,81 @@
+{%- from "nationalarchives/components/button/macro.njk" import tnaButton -%}
+
+{%- set containerClasses = [params.classes] if params.classes else [] -%}
+{%- set classes = containerClasses | join(' ') -%}
+<div class="tna-table-wrapper{% if classes %} {{ classes }}{% endif %}" role="region" aria-labelledby="{{ params.id }}-caption{{ (' ' ~ params.id ~ '-expandable') if params.expandableInitialRows else '' }}" tabindex="0"{% if params.expandableInitialRows %} data-module="tna-table-expandable" data-initial-rows="{{ params.expandableInitialRows }}"{% endif %}{% for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
+  <table class="tna-table" id="{{ params.id }}">
+    <caption id="{{ params.id }}-caption" class="tna-table__caption">
+      {{ params.caption }}
+    </caption>
+    <thead class="tna-table__head">
+      <tr class="tna-table__row">
+        {%- for cell in params.head %}
+        <th class="tna-table__header{{ ' tna-table__cell--numeric' if cell.numeric }}" scope="col">
+          {{ cell.text }}
+        </th>
+        {%- endfor %}
+      </tr>
+    </thead>
+    <tbody class="tna-table__body">
+      {%- for row in params.body %}
+      <tr class="tna-table__row">
+        {%- for cell in row %}
+        {%- set cell_is_header = params.firstColumnHeader and loop.index == 1 %}
+        {%- set cell_element = 'th' if cell_is_header else 'td' %}
+        {%- set cell_classes = 'tna-table__header' if cell_is_header else 'tna-table__cell' %}
+        {%- set cell_is_numeric = params.head[loop.index - 1].numeric %}
+        {%- if cell_is_numeric %}
+          {%- set cell_classes = cell_classes ~ ' tna-table__cell--numeric' %}
+        {%- endif %}
+        <{{ cell_element }} class="{{ cell_classes }}"{{ (' scope="row"' | safe) if cell_is_header else '' }}>
+          {%- if cell.text %}
+          {{ cell.text }}
+          {%- else %}
+          <span class="tna-table__empty-cell">[No data]</span>
+          {%- endif %}
+        </{{ cell_element }}>
+        {%- endfor %}
+      </tr>
+      {%- endfor %}
+      {%- if params.expandableInitialRows %}
+      <tr class="tna-table__toggle-row" hidden>
+        <td class="tna-table__toggle-cell" colspan="{{ params.head.length }}">
+          <p id="{{ params.id }}-expandable" class="tna-table__toggle-text" aria-live="polite"></p>
+          {{ tnaButton({
+            text: 'Toggle',
+            buttonElement: true,
+            iconSvg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M297.4 438.6C309.9 451.1 330.2 451.1 342.7 438.6L502.7 278.6C515.2 266.1 515.2 245.8 502.7 233.3C490.2 220.8 469.9 220.8 457.4 233.3L320 370.7L182.6 233.4C170.1 220.9 149.8 220.9 137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7L297.3 438.7z"/></svg>',
+            rightAlignIcon: true,
+            small: true,
+            classes: 'tna-table__toggle-button'
+          }) }}
+        </td>
+      </tr>
+      {%- endif %}
+    </tbody>
+    {%- if params.foot %}
+    <tfoot class="tna-table__foot">
+      {%- for row in params.foot %}
+      <tr class="tna-table__row">
+        {%- for cell in row %}
+        {%- set cell_is_header = params.firstColumnHeader and loop.index == 1 %}
+        {%- set cell_element = 'th' if cell_is_header else 'td' %}
+        {%- set cell_classes = 'tna-table__header' if cell_is_header else 'tna-table__cell' %}
+        {%- set cell_is_numeric = params.head[loop.index - 1].numeric %}
+        {%- if cell_is_numeric %}
+          {%- set cell_classes = cell_classes ~ ' tna-table__cell--numeric' %}
+        {%- endif %}
+        <{{ cell_element }} class="{{ cell_classes }}"{{ (' scope="row"' | safe) if cell_is_header else '' }}>
+          {%- if cell.text %}
+          {{ cell.text }}
+          {%- else %}
+          <span class="tna-table__empty-cell">[No data]</span>
+          {%- endif %}
+        </{{ cell_element }}>
+        {%- endfor %}
+      </tr>
+      {%- endfor %}
+    </tfoot>
+    {%- endif %}
+  </table>
+</div>

@@ -13,6 +13,7 @@ import { Header } from "./components/header/header.mjs";
 import { Picture } from "./components/picture/picture.mjs";
 import { Sidebar } from "./components/sidebar/sidebar.mjs";
 import { SkipLinks } from "./components/skip-links/skip-links.mjs";
+import { TableExpandable } from "./components/table/table.mjs";
 import { Tabs } from "./components/tabs/tabs.mjs";
 import { TextInputPassword } from "./components/text-input/text-input.mjs";
 import {
@@ -150,13 +151,20 @@ const initAll = (options = {}) => {
   }
 
   const $skipLinks = $scope.querySelectorAll('[data-module="tna-skip-links"]');
-  $skipLinks.forEach(($skipLinkModule) => {
-    new SkipLinks($skipLinkModule);
+  $skipLinks.forEach(($skipLink) => {
+    new SkipLinks($skipLink);
+  });
+
+  const $tableExpandables = $scope.querySelectorAll(
+    '[data-module="tna-table-expandable"]',
+  );
+  $tableExpandables.forEach(($table) => {
+    new TableExpandable($table);
   });
 
   const $tabs = $scope.querySelectorAll('[data-module="tna-tabs"]');
-  $tabs.forEach(($tabModule) => {
-    new Tabs($tabModule);
+  $tabs.forEach(($tab) => {
+    new Tabs($tab);
   });
 
   const $textAreaItemisedRows = $scope.querySelectorAll(

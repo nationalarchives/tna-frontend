@@ -8,6 +8,7 @@ import {
 
 export default {
   title: "Tests/Helpers",
+  tags: ["!dev"],
   render: () => "",
 };
 

@@ -9,6 +9,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Header",
+  excludeStories: ["LegacyMediaQueryListener"],
   argTypes: Object.fromEntries(
     Object.entries({
       logo: { control: "object" },

@@ -8,7 +8,7 @@
     "build:storybook:tests": "storybook build -o storybook --webpack-stats-json --test",
     "build:package": "./tasks/build-package.sh",
     "compile:sass": "sass --style=compressed --load-path=node_modules --embed-sources src/nationalarchives:package/nationalarchives",
-    "compile:scripts": "webpack",
+    "compile:scripts": "node tasks/compile-scripts.mjs",
     "lint:check": "prettier --check '{src,.storybook,tasks,test,.}/**/*.{js,mjs,scss,json,html,md,mdx}' && stylelint 'src/**/*.scss' && eslint 'src/**/*.{js,mjs}'",
     "lint:fix": "prettier --write --list-different '{src,.storybook,tasks,test,.}/**/*.{js,mjs,scss,json,html,md,mdx}' && stylelint --fix 'src/**/*.scss' && eslint --fix 'src/**/*.{js,mjs}'",
     "test": "npm run lint:check && npm run test:statichtml && npm run test:fixtures && npm run test:unit && npm run build:package && npm run test:package",
@@ -48,8 +48,6 @@
     "@nationalarchives/cookies": "^0.3.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.0.0",
-    "@babel/preset-env": "^8.0.0",
     "@mdx-js/react": "^3.0.1",
     "@nationalarchives/eslint-config": "^0.2.0",
     "@nationalarchives/stylelint-config": "^0.1.1",
@@ -63,7 +61,6 @@
     "@vitest/browser-playwright": "^5.0.0",
     "@vitest/coverage-v8": "^5.0.0",
     "axe-playwright": "^2.0.3",
-    "babel-loader": "^10.0.0",
     "chromatic": "^18.0.0",
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.2",
@@ -83,9 +80,9 @@
     "simple-nunjucks-loader": "^3.2.0",
     "storybook": "^11.0.2",
     "style-loader": "^4.0.0",
+    "vite": "^7.3.8",
     "vite-plugin-static-copy": "^4.0.0",
     "vitest": "^5.0.0",
-    "webpack": "^5.95.0",
-    "webpack-cli": "^7.0.0"
+    "webpack": "^5.95.0"
   }
 }

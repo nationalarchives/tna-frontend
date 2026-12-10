@@ -1,7 +1,9 @@
 import fs from "fs";
+import path from "path";
 import { createRequire } from "module";
 import jsdom from "jsdom";
 import "node-self";
+import { globSync } from "glob";
 import { pass, fail } from "./lib/passfail.js";
 
 const require = createRequire(import.meta.url);
@@ -134,6 +136,13 @@ const checkExists = [
   ...componentFiles("text-input", "TextInputPassword"),
   ...componentFiles("textarea", "TextAreaItemisedRows"),
   ...componentFiles("warning"),
+  ...globSync("src/nationalarchives/components/**/*.mjs").flatMap(
+    (sourceFile) => {
+      const name = path.basename(sourceFile, ".mjs");
+      const compiledFile = `nationalarchives/components/${name}/${name}`;
+      return [`${compiledFile}.js`, `${compiledFile}.js.map`];
+    },
+  ),
   // Libraries
   "nationalarchives/lib/analytics-helpers.mjs",
   "nationalarchives/lib/_functions.scss",
@@ -190,9 +199,6 @@ const checkExists = [
   "nationalarchives/templates/prototype-kit/list.njk",
   "nationalarchives/templates/prototype-kit/plain.njk",
   "nationalarchives/templates/prototype-kit/plain-with-sidebar.njk",
-  // Config
-  "config/.babelrc.json",
-  "config/.htmlvalidate.json",
 ];
 
 console.log("Testing package file structure...");

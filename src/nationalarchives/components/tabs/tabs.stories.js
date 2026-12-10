@@ -7,6 +7,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Tabs",
+  excludeStories: ["Test"],
   argTypes: Object.fromEntries(
     Object.entries({
       itemHeadingLevel: { control: { type: "number", min: 1, max: 6 } },

@@ -9,6 +9,8 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Textarea",
+  // eslint-disable-next-line no-secrets/no-secrets
+  excludeStories: ["CharacterCountWithUnsupportedType"],
   argTypes: Object.fromEntries(
     Object.entries({
       label: { control: "text" },

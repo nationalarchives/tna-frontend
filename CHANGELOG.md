@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Button icons now need a `tna-button__icon` class, chip list icons need a `tna-chip__icon` class and definition list icons need a `tna-dl--icon` class
 - Changed `tna-button-group--full` to `tna-button-group--fill`
 - Refactored skip link component to add support for multiple skip links and improved accessibility, renamed from `skip-link` to `skip-links` in templates, scripts and styles
+- Migrated from Webpack to Vite for the build process
 
 ### Deprecated
 
@@ -54,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Static error pages on release are no longer published
 - Removed explicit `:link` styles from links
 - Removed support for the `collapseOnMedium` option in the global header component
+- The package no longer includes Babel or HTMLValidate configuration files
 
 ### Fixed
 

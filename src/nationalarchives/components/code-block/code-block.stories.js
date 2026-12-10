@@ -8,6 +8,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Code block",
+  excludeStories: ["CopyFailure"],
   argTypes: Object.fromEntries(
     Object.entries({
       filename: { control: "text" },

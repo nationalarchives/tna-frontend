@@ -7,6 +7,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Text input",
+  excludeStories: ["NonPasswordModule"],
   argTypes: Object.fromEntries(
     Object.entries({
       label: { control: "text" },

@@ -9,6 +9,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Global header",
+  excludeStories: ["LegacyMediaQueryListener"],
   argTypes: Object.fromEntries(
     Object.entries({
       defaultContent: { control: "boolean" },

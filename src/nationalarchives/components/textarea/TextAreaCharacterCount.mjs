@@ -147,6 +147,8 @@ export default class TextAreaCharacterCount {
       }
       return rawValue.trim().split(/\s+/).length;
     }
+
+    /* eslint-disable-next-line no-magic-numbers */
     return 0;
   }
 

@@ -1,3 +1,5 @@
+import { expect, userEvent, waitFor } from "storybook/test";
+
 import { renderString } from "../../../../.storybook/nunjucks.js";
 
 import macroOptions from "./macro-options.json";
@@ -5,7 +7,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Table",
-  excludeStories: ["ExpandableTest"],
+  excludeStories: ["ScrollableTest", "ExpandableTest"],
   argTypes: Object.fromEntries(
     Object.entries({
       id: { control: "text" },
@@ -310,11 +312,191 @@ export const Expandable = {
   },
 };
 
+export const ScrollableTest = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  globals: {
+    viewport: { value: "medium" },
+  },
+  args: {
+    ...Standard.args,
+    id: "table-example-4",
+  },
+  play: async ({ canvasElement, step, args }) => {
+    const $wrapperWrapper = document.createElement("div"),
+      $wrapper = canvasElement.querySelector(".tna-table-wrapper");
+
+    await canvasElement
+      .querySelector(".tna-template__body")
+      .appendChild($wrapperWrapper);
+    await $wrapperWrapper.appendChild($wrapper);
+
+    await step("Sets up scrollable table wrapper", async () => {
+      await waitFor(
+        () => {
+          expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+            false,
+          );
+          expect($wrapper.scrollWidth).toBe($wrapper.clientWidth);
+        },
+        { timeout: 5000 },
+      );
+      expect($wrapper.getAttribute("tabindex")).toBe("0");
+      expect($wrapper.getAttribute("role")).toBe("region");
+      expect($wrapper.getAttribute("aria-labelledby")).toBe(
+        `${args.id}-caption`,
+      );
+      expect($wrapper.getAttribute("tabindex")).toBe("0");
+    });
+
+    await step("Handles scrollable table wrapper resizing", async () => {
+      $wrapperWrapper.style.setProperty("width", "200px");
+      await waitFor(
+        () => {
+          expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+            true,
+          );
+          expect($wrapper.scrollWidth).toBeGreaterThan($wrapper.clientWidth);
+        },
+        { timeout: 5000 },
+      );
+      expect($wrapper.scrollWidth).toBeGreaterThan($wrapper.clientWidth);
+      expect($wrapper.getAttribute("tabindex")).toBe("0");
+      expect($wrapper.getAttribute("role")).toBe("region");
+      expect($wrapper.getAttribute("aria-labelledby")).toBe(
+        `${args.id}-caption`,
+      );
+
+      $wrapperWrapper.style.setProperty("width", "");
+      await waitFor(
+        () => {
+          expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+            false,
+          );
+          expect($wrapper.hasAttribute("tabindex")).toBe(false);
+          expect($wrapper.hasAttribute("role")).toBe(false);
+          expect($wrapper.hasAttribute("aria-labelledby")).toBe(false);
+        },
+        { timeout: 5000 },
+      );
+      expect($wrapper.hasAttribute("tabindex")).toBe(false);
+      expect($wrapper.hasAttribute("role")).toBe(false);
+      expect($wrapper.hasAttribute("aria-labelledby")).toBe(false);
+
+      $wrapperWrapper.style.setProperty("width", "50px");
+      await waitFor(
+        () => {
+          expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+            true,
+          );
+          expect($wrapper.scrollWidth).toBeGreaterThan($wrapper.clientWidth);
+        },
+        { timeout: 5000 },
+      );
+      expect($wrapper.scrollWidth).toBeGreaterThan($wrapper.clientWidth);
+      expect($wrapper.getAttribute("tabindex")).toBe("0");
+      expect($wrapper.getAttribute("role")).toBe("region");
+      expect($wrapper.getAttribute("aria-labelledby")).toBe(
+        `${args.id}-caption`,
+      );
+      expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+        true,
+      );
+    });
+
+    await step("Handles negative tabindex scrolling tables", async () => {
+      $wrapper.setAttribute("tabindex", "-1");
+      $wrapperWrapper.style.setProperty("width", "200px");
+      await waitFor(() => expect($wrapper.getAttribute("tabindex")).toBe("0"), {
+        timeout: 5000,
+      });
+      expect($wrapper.scrollWidth).toBeGreaterThan($wrapper.clientWidth);
+      expect($wrapper.getAttribute("tabindex")).toBe("0");
+      expect($wrapper.getAttribute("role")).toBe("region");
+      expect($wrapper.getAttribute("aria-labelledby")).toBe(
+        `${args.id}-caption`,
+      );
+      expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+        true,
+      );
+    });
+  },
+};
+
 export const ExpandableTest = {
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
   args: {
     ...Expandable.args,
   },
-  play: async () => {
-    // TODO
+  play: async ({ canvasElement, step, args }) => {
+    const $table = canvasElement.querySelector("table"),
+      tableId = $table?.id,
+      $expandText = $table.querySelector(".tna-table__toggle-text"),
+      $expandButton = $table.querySelector(".tna-table__toggle-button"),
+      initialRows = args.expandableInitialRows,
+      allRows = args.body.length;
+
+    await step("Initial state", async () => {
+      await expect($table.querySelectorAll("tbody tr").length).toEqual(
+        allRows + 1,
+      );
+      await expect(
+        $table.querySelectorAll("tbody tr:not([hidden])").length,
+      ).toEqual(initialRows + 1);
+      await expect($expandText.textContent).toBe(
+        `Showing ${initialRows} of ${allRows} rows`,
+      );
+      await expect($expandButton.textContent).toContain("Show all rows");
+      await expect($expandButton.getAttribute("aria-label")).toContain(
+        `Show all ${allRows} rows in this table`,
+      );
+      await expect($expandButton.getAttribute("aria-expanded")).toBe("false");
+      await expect($expandButton.getAttribute("aria-controls")).toBe(tableId);
+      await expect($table.getAttribute("aria-labelledby")).toContain(
+        `${tableId}-caption`,
+      );
+      await expect($table.getAttribute("aria-labelledby")).toContain(
+        `${tableId}-expand-state`,
+      );
+      await expect($expandText.textContent).toBe(
+        `Showing ${initialRows} of ${allRows} rows`,
+      );
+      await expect($expandText.getAttribute("aria-live")).toBe("polite");
+    });
+
+    await step("Expand table", async () => {
+      await userEvent.click($expandButton);
+      await expect(
+        $table.querySelectorAll("tbody tr:not([hidden])").length,
+      ).toEqual(allRows + 1);
+      await expect($expandText.textContent).toBe(`Showing all ${allRows} rows`);
+      await expect($expandButton.textContent).toContain("Show fewer rows");
+      await expect($expandButton.getAttribute("aria-label")).toContain(
+        `Show the first ${initialRows} rows in this table`,
+      );
+      await expect($expandButton.getAttribute("aria-expanded")).toBe("true");
+      await expect($expandText.textContent).toBe(`Showing all ${allRows} rows`);
+    });
+
+    await step("Collapse table", async () => {
+      await userEvent.click($expandButton);
+      await expect(
+        $table.querySelectorAll("tbody tr:not([hidden])").length,
+      ).toEqual(initialRows + 1);
+      await expect($expandText.textContent).toBe(
+        `Showing ${initialRows} of ${allRows} rows`,
+      );
+      await expect($expandButton.textContent).toContain("Show all rows");
+      await expect($expandButton.getAttribute("aria-label")).toContain(
+        `Show all ${allRows} rows in this table`,
+      );
+      await expect($expandButton.getAttribute("aria-expanded")).toBe("false");
+      await expect($expandText.textContent).toBe(
+        `Showing ${initialRows} of ${allRows} rows`,
+      );
+    });
   },
 };

@@ -1,5 +1,3 @@
-import { checkTableForScroll } from "../../lib/helpers.mjs";
-
 export class Accordion {
   constructor($module) {
     this.$module = $module;
@@ -99,13 +97,6 @@ export class Accordion {
     );
     $content.removeAttribute("hidden");
     this.syncToggleAllButton();
-
-    const $tableWrapper = $content.querySelectorAll(".tna-table-wrapper");
-    if ($tableWrapper) {
-      $tableWrapper.forEach(($wrapper) => {
-        checkTableForScroll($wrapper);
-      });
-    }
   }
 
   closeItem($item) {

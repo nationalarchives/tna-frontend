@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { afterAll, beforeAll, test } from "vitest";
 import { JSDOM } from "jsdom";
 import {
-  checkTableForScroll,
   iso8601ToPrettyDatetime,
   updateTimeElement,
 } from "../src/nationalarchives/lib/helpers.mjs";
@@ -147,49 +146,3 @@ for (const [datetime, initial, expected, title] of [
     }
   });
 }
-
-test("table scroll state adds and removes managed attributes", () => {
-  const dom = new JSDOM("<div><table><caption>Table</caption></table></div>");
-  try {
-    const wrapper = dom.window.document.querySelector("div");
-    let scrollWidth = 200;
-    Object.defineProperties(wrapper, {
-      clientWidth: { get: () => 100 },
-      scrollWidth: { get: () => scrollWidth },
-    });
-    checkTableForScroll(wrapper);
-    assert.equal(wrapper.getAttribute("tabindex"), "0");
-    assert.equal(wrapper.getAttribute("role"), "region");
-    assert.equal(
-      wrapper.getAttribute("aria-labelledby"),
-      wrapper.querySelector("caption").id,
-    );
-    assert.equal(wrapper.classList.contains("tna-table-wrapper--scroll"), true);
-    scrollWidth = 100;
-    checkTableForScroll(wrapper);
-    assert.equal(wrapper.hasAttribute("tabindex"), false);
-    assert.equal(wrapper.hasAttribute("role"), false);
-    assert.equal(wrapper.hasAttribute("aria-labelledby"), false);
-    assert.equal(
-      wrapper.classList.contains("tna-table-wrapper--scroll"),
-      false,
-    );
-  } finally {
-    dom.window.close();
-  }
-});
-
-test("negatively indexed scrolling tables become focusable", () => {
-  const dom = new JSDOM('<div tabindex="-1"></div>');
-  try {
-    const wrapper = dom.window.document.querySelector("div");
-    Object.defineProperties(wrapper, {
-      clientWidth: { value: 100 },
-      scrollWidth: { value: 200 },
-    });
-    checkTableForScroll(wrapper);
-    assert.equal(wrapper.getAttribute("tabindex"), "0");
-  } finally {
-    dom.window.close();
-  }
-});

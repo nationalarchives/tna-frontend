@@ -530,6 +530,6 @@ describe("coverage edge paths", () => {
     expect(helpers.valueGetters.expanded(closed)).toBe("closed");
     expect(helpers.valueGetters.expanded(plain)).toBe(null);
     expect(helpers.valueGetters.closestHeading(action)).toBe("Section heading");
-    expect(helpers.valueGetters.xpath({ target: action })).toBe('id("action")');
+    expect(helpers.valueGetters.xpath(action)).toBe('id("action")');
   });
 });

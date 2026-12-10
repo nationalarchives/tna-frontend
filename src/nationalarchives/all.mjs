@@ -13,14 +13,14 @@ import { Header } from "./components/header/header.mjs";
 import { Picture } from "./components/picture/picture.mjs";
 import { Sidebar } from "./components/sidebar/sidebar.mjs";
 import { SkipLinks } from "./components/skip-links/skip-links.mjs";
-import { TableExpandable } from "./components/table/table.mjs";
+import { Table } from "./components/table/table.mjs";
 import { Tabs } from "./components/tabs/tabs.mjs";
 import { TextInputPassword } from "./components/text-input/text-input.mjs";
 import {
   TextAreaCharacterCount,
   TextAreaItemisedRows,
 } from "./components/textarea/textarea.mjs";
-import { checkTableForScroll, updateTimeElement } from "./lib/helpers.mjs";
+import { updateTimeElement } from "./lib/helpers.mjs";
 
 const initAll = (options = {}) => {
   const { scope } = options;
@@ -54,22 +54,6 @@ const initAll = (options = {}) => {
     $html.classList.remove("tna-template--tabbed");
   };
   window.addEventListener("mousedown", onMouseDown);
-
-  /*
-   * ==========================================
-   * Checks if widths of all tables on the page
-   * are wider than their parent container, and
-   * allowing horizontal scrolling if they are.
-   * This is done both on load and on resize.
-   * ==========================================
-   */
-  const $tableWrappers = $scope.querySelectorAll(".tna-table-wrapper");
-  $tableWrappers.forEach(($tableWrapper) => checkTableForScroll($tableWrapper));
-  window.addEventListener("resize", () => {
-    $tableWrappers.forEach(($tableWrapper) =>
-      checkTableForScroll($tableWrapper),
-    );
-  });
 
   // Remove this opt-in class in a later release
   if ($html.classList.contains("tna-template--enhance-time-elements")) {
@@ -156,10 +140,10 @@ const initAll = (options = {}) => {
   });
 
   const $tableExpandables = $scope.querySelectorAll(
-    '[data-module="tna-table-expandable"]',
+    '[data-module="tna-table"]',
   );
   $tableExpandables.forEach(($table) => {
-    new TableExpandable($table);
+    new Table($table);
   });
 
   const $tabs = $scope.querySelectorAll('[data-module="tna-tabs"]');
@@ -243,6 +227,5 @@ export {
   Tabs,
   TextInputPassword,
   TextAreaItemisedRows,
-  checkTableForScroll,
   updateTimeElement,
 };

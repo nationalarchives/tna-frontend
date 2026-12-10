@@ -66,7 +66,7 @@ const valueGetters = {
     return expanded.toString() === "true" ? "opened" : "closed";
   },
   closestHeading: ($el) => getClosestHeading($el),
-  xpath: ($el) => getXPathTo($el.target),
+  xpath: ($el) => getXPathTo($el),
 };
 
 export { getXPathTo, getClosestElement, getClosestHeading, valueGetters };

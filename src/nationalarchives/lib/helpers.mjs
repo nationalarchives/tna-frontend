@@ -1,5 +1,3 @@
-import uuidv4 from "./uuid.mjs";
-
 export const iso8601ToPrettyDatetime = (datetime) => {
   if (!datetime) {
     throw new Error("No datetime provided");
@@ -86,38 +84,5 @@ export const updateTimeElement = ($el) => {
     // eslint-disable-next-line no-unused-vars
   } catch (error) {
     // Do nothing if the datetime is invalid or not provided
-  }
-};
-
-const tableWrappersWithTabindex = new WeakSet();
-
-export const checkTableForScroll = ($tableWrapper) => {
-  const $caption = $tableWrapper.querySelector("caption");
-  if (!($tableWrapper.dataset.tableScrollInitialised === "true")) {
-    /* eslint-disable-next-line no-magic-numbers */
-    if ($tableWrapper.hasAttribute("tabindex") && $tableWrapper.tabIndex >= 0) {
-      tableWrappersWithTabindex.add($tableWrapper);
-    }
-    if ($caption && !$caption.id) {
-      $caption.id = `table-caption-${uuidv4()}`;
-    }
-    $tableWrapper.dataset.tableScrollInitialised = "true";
-  }
-  if ($tableWrapper.scrollWidth > $tableWrapper.clientWidth) {
-    if (!tableWrappersWithTabindex.has($tableWrapper)) {
-      $tableWrapper.setAttribute("tabindex", "0");
-      $tableWrapper.setAttribute("role", "region");
-      if ($caption) {
-        $tableWrapper.setAttribute("aria-labelledby", $caption.id);
-      }
-    }
-    $tableWrapper.classList.add("tna-table-wrapper--scroll");
-  } else {
-    if (!tableWrappersWithTabindex.has($tableWrapper)) {
-      $tableWrapper.removeAttribute("tabindex");
-      $tableWrapper.removeAttribute("role");
-      $tableWrapper.removeAttribute("aria-labelledby");
-    }
-    $tableWrapper.classList.remove("tna-table-wrapper--scroll");
   }
 };

@@ -51,7 +51,7 @@ export class ErrorSummary {
   }
 
   handleClick(event) {
-    const $target = event.target;
+    const $target = event.target.closest?.("a");
     if ($target && this.focusTarget($target)) {
       event.preventDefault();
     }

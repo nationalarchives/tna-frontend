@@ -42,7 +42,7 @@ export class Footer {
 
     Array.from(this.$themeSelectorButtons).forEach(($themeSelectorButton) => {
       $themeSelectorButton.addEventListener("click", (event) => {
-        const $button = event.target;
+        const $button = event.currentTarget;
         this.setTheme($button.value);
         this.selectThemeSelectorButton($button);
       });

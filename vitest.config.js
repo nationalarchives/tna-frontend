@@ -41,6 +41,7 @@ export default defineConfig({
       enabled: true,
       provider: "v8",
       reportOnFailure: true,
+      reporter: ["text", "html", "clover", "json", "json-summary"],
       include: ["src/**/*.js", "src/**/*.mjs"],
       exclude: ["**/analytics.js", "**/*.json"],
     },

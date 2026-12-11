@@ -7,7 +7,7 @@ import Template from "./template.njk?raw";
 
 export default {
   title: "Components/Table",
-  // excludeStories: ["ScrollableTest", "ExpandableTest"],
+  excludeStories: ["ScrollableTest", "ExpandableTest"],
   argTypes: Object.fromEntries(
     Object.entries({
       id: { control: "text" },

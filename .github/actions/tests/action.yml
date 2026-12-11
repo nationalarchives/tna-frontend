@@ -30,6 +30,10 @@ runs:
     - name: Wait for Storybook to be ready
       run: npx wait-on http://127.0.0.1:6006
       shell: bash
-    - name: Run Storybook tests
-      run: npm run test:unit
+    - name: Run unit and Storybook tests
+      run: npm run test:unit -- --reporter=default --reporter=json --outputFile.json=unit-test-results.json
+      shell: bash
+    - name: Add test results and coverage to workflow summary
+      if: always()
+      run: node .github/actions/tests/write-summary.mjs >> "$GITHUB_STEP_SUMMARY"
       shell: bash

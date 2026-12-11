@@ -5,7 +5,7 @@ export class TableExpandable {
     this.$header = this.$module?.querySelector("thead");
     this.$body = this.$module?.querySelector("tbody");
     /* eslint-disable-next-line no-magic-numbers */
-    this.initialRows = parseInt(this.$module.dataset.initialRows, 10) || 0;
+    this.initialRows = parseInt(this.$module?.dataset.initialRows, 10) || 0;
     this.totalBodyRows = this.$body?.querySelectorAll(
       "tr:not(.tna-table__toggle-row)",
     ).length;

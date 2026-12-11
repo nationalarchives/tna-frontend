@@ -156,6 +156,17 @@
       "html": "<div class=\"tna-form-item\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"email\">Enter an email address</label></div><div class=\"tna-form-item__body\"><input id=\"email\" class=\"tna-text-input tna-text-input--m\" name=\"email\" value=\"\" type=\"email\" spellcheck=\"false\" autocorrect=\"off\" autocomplete=\"email\"></div></div>"
     },
     {
+      "name": "with numeric input mode",
+      "options": {
+        "label": "Enter your first name",
+        "headingSize": "m",
+        "id": "name",
+        "name": "name",
+        "inputmode": "numeric"
+      },
+      "html": "<div class=\"tna-form-item\"><div class=\"tna-form-item__header\"><label class=\"tna-form-item__label tna-heading-m\" for=\"name\">Enter your first name</label></div><div class=\"tna-form-item__body\"><input id=\"name\" class=\"tna-text-input\" name=\"name\" value=\"\" type=\"text\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" inputmode=\"numeric\"></div></div>"
+    },
+    {
       "name": "heading level",
       "options": {
         "label": "Enter an email address",

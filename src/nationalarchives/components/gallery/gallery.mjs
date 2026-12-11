@@ -33,13 +33,13 @@ export class Gallery {
       ".tna-gallery__navigation-next",
     );
 
-    this.setup();
+    this.init();
     /* eslint-disable-next-line no-magic-numbers */
     this.currentId = this.$items[0].id;
     this.showItem(this.currentId);
   }
 
-  setup() {
+  init() {
     this.$items.forEach(($item) => {
       $item.setAttribute("hidden", "");
       $item.setAttribute("aria-hidden", "true");

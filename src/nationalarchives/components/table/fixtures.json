@@ -2,28 +2,6 @@
   "component": "table",
   "fixtures": [
     {
-      "name": "default",
-      "options": {},
-      "html": "<div class=\"tna-table-wrapper\" role=\"region\" aria-labelledby=\"-caption\" tabindex=\"0\" data-module=\"tna-table\"><table class=\"tna-table\" id=\"\" aria-labelledby=\"-caption\"><caption id=\"-caption\" class=\"tna-table__caption\"></caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"></tr></thead><tbody class=\"tna-table__body\"></tbody></table></div>"
-    },
-    {
-      "name": "with classes",
-      "options": {
-        "classes": "tna-tabs--test"
-      },
-      "html": "<div class=\"tna-table-wrapper tna-tabs--test\" role=\"region\" aria-labelledby=\"-caption\" tabindex=\"0\" data-module=\"tna-table\"><table class=\"tna-table\" id=\"\" aria-labelledby=\"-caption\"><caption id=\"-caption\" class=\"tna-table__caption\"></caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"></tr></thead><tbody class=\"tna-table__body\"></tbody></table></div>"
-    },
-    {
-      "name": "with attributes",
-      "options": {
-        "attributes": {
-          "data-fixturetest": "pass",
-          "data-fixturetest2": ""
-        }
-      },
-      "html": "<div class=\"tna-table-wrapper\" role=\"region\" aria-labelledby=\"-caption\" tabindex=\"0\" data-module=\"tna-table\" data-fixturetest=\"pass\" data-fixturetest2><table class=\"tna-table\" id=\"\" aria-labelledby=\"-caption\"><caption id=\"-caption\" class=\"tna-table__caption\"></caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"></tr></thead><tbody class=\"tna-table__body\"></tbody></table></div>"
-    },
-    {
       "name": "standard table",
       "options": {
         "id": "records",
@@ -236,32 +214,6 @@
       "html": "<div class=\"tna-table-wrapper\" role=\"region\" aria-labelledby=\"expandable-caption\" tabindex=\"0\" data-module=\"tna-table\" data-initial-rows=\"1\"><table class=\"tna-table\" id=\"expandable\" aria-labelledby=\"expandable-caption expandable-expand-state\"><caption id=\"expandable-caption\" class=\"tna-table__caption\">Records by category</caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"col\">Category</th><th class=\"tna-table__header tna-table__cell--numeric\" scope=\"col\">Count</th></tr></thead><tbody class=\"tna-table__body\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"row\">Maps</th><td class=\"tna-table__cell tna-table__cell--numeric\">3</td></tr><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"row\">Letters</th><td class=\"tna-table__cell tna-table__cell--numeric\">5</td></tr><tr class=\"tna-table__toggle-row\" hidden><td class=\"tna-table__toggle-cell\" colspan=\"2\"><p id=\"expandable-expand-state\" class=\"tna-table__toggle-text\" aria-live=\"polite\"></p><button class=\"tna-button tna-table__toggle-button tna-button--small tna-button--icon-right\" type=\"button\" aria-controls=\"expandable\"><span class=\"tna-button__icon\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d=\"M297.4 438.6C309.9 451.1 330.2 451.1 342.7 438.6L502.7 278.6C515.2 266.1 515.2 245.8 502.7 233.3C490.2 220.8 469.9 220.8 457.4 233.3L320 370.7L182.6 233.4C170.1 220.9 149.8 220.9 137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7L297.3 438.7z\"/></svg></span><span class=\"tna-button__text\">Toggle</span></button></td></tr></tbody><tfoot class=\"tna-table__foot\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"row\">Total</th><td class=\"tna-table__cell tna-table__cell--numeric\">8</td></tr></tfoot></table></div>"
     },
     {
-      "name": "expandable table with all rows initially visible",
-      "options": {
-        "id": "expandable-all",
-        "caption": "All records",
-        "expandableInitialRows": 2,
-        "head": [
-          {
-            "text": "Category"
-          }
-        ],
-        "body": [
-          [
-            {
-              "text": "Maps"
-            }
-          ],
-          [
-            {
-              "text": "Letters"
-            }
-          ]
-        ]
-      },
-      "html": "<div class=\"tna-table-wrapper\" role=\"region\" aria-labelledby=\"expandable-all-caption\" tabindex=\"0\" data-module=\"tna-table\" data-initial-rows=\"2\"><table class=\"tna-table\" id=\"expandable-all\" aria-labelledby=\"expandable-all-caption expandable-all-expand-state\"><caption id=\"expandable-all-caption\" class=\"tna-table__caption\">All records</caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"col\">Category</th></tr></thead><tbody class=\"tna-table__body\"><tr class=\"tna-table__row\"><td class=\"tna-table__cell\">Maps</td></tr><tr class=\"tna-table__row\"><td class=\"tna-table__cell\">Letters</td></tr><tr class=\"tna-table__toggle-row\" hidden><td class=\"tna-table__toggle-cell\" colspan=\"1\"><p id=\"expandable-all-expand-state\" class=\"tna-table__toggle-text\" aria-live=\"polite\"></p><button class=\"tna-button tna-table__toggle-button tna-button--small tna-button--icon-right\" type=\"button\" aria-controls=\"expandable-all\"><span class=\"tna-button__icon\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d=\"M297.4 438.6C309.9 451.1 330.2 451.1 342.7 438.6L502.7 278.6C515.2 266.1 515.2 245.8 502.7 233.3C490.2 220.8 469.9 220.8 457.4 233.3L320 370.7L182.6 233.4C170.1 220.9 149.8 220.9 137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7L297.3 438.7z\"/></svg></span><span class=\"tna-button__text\">Toggle</span></button></td></tr></tbody></table></div>"
-    },
-    {
       "name": "escaped text and attributes",
       "options": {
         "id": "escaped",
@@ -290,6 +242,130 @@
         ]
       },
       "html": "<div class=\"tna-table-wrapper\" role=\"region\" aria-labelledby=\"escaped-caption\" tabindex=\"0\" data-module=\"tna-table\" data-label=\"Maps &amp; &quot;plans&quot;\"><table class=\"tna-table\" id=\"escaped\" aria-labelledby=\"escaped-caption\"><caption id=\"escaped-caption\" class=\"tna-table__caption\">Maps &amp; plans</caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"col\">Title &amp; description</th></tr></thead><tbody class=\"tna-table__body\"><tr class=\"tna-table__row\"><td class=\"tna-table__cell\">&lt;script&gt; &amp; &quot;quoted&quot;</td></tr></tbody><tfoot class=\"tna-table__foot\"><tr class=\"tna-table__row\"><td class=\"tna-table__cell\">End &amp; total</td></tr></tfoot></table></div>"
+    },
+    {
+      "name": "html in headers body and footer",
+      "options": {
+        "id": "html-cells",
+        "caption": "Records with formatted content",
+        "firstColumnHeader": true,
+        "head": [
+          {
+            "text": "Ignored header",
+            "html": "<strong>Category</strong>"
+          },
+          {
+            "text": "Count",
+            "html": "",
+            "numeric": true
+          },
+          {
+            "text": "Description"
+          }
+        ],
+        "body": [
+          [
+            {
+              "text": "Ignored row header",
+              "html": "<strong>Maps</strong>"
+            },
+            {
+              "text": "Ignored count",
+              "html": "<em>3</em>"
+            },
+            {
+              "text": "Plain body text",
+              "html": ""
+            }
+          ],
+          [
+            {
+              "text": "Letters"
+            },
+            {
+              "text": "",
+              "html": ""
+            },
+            {
+              "html": "<a href=\"/records\">View records</a>"
+            }
+          ]
+        ],
+        "foot": [
+          [
+            {
+              "text": "Ignored footer header",
+              "html": "<strong>Total</strong>"
+            },
+            {
+              "text": "Ignored footer count",
+              "html": "<em>3</em>"
+            },
+            {
+              "text": "Plain footer text",
+              "html": ""
+            }
+          ],
+          [
+            {
+              "text": "Notes"
+            },
+            {
+              "text": "",
+              "html": ""
+            },
+            {
+              "html": "<a href=\"/summary\">View summary</a>"
+            }
+          ]
+        ]
+      },
+      "html": "<div class=\"tna-table-wrapper\" role=\"region\" aria-labelledby=\"html-cells-caption\" tabindex=\"0\" data-module=\"tna-table\"><table class=\"tna-table\" id=\"html-cells\" aria-labelledby=\"html-cells-caption\"><caption id=\"html-cells-caption\" class=\"tna-table__caption\">Records with formatted content</caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"col\"><strong>Category</strong></th><th class=\"tna-table__header tna-table__cell--numeric\" scope=\"col\">Count</th><th class=\"tna-table__header\" scope=\"col\">Description</th></tr></thead><tbody class=\"tna-table__body\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"row\"><strong>Maps</strong></th><td class=\"tna-table__cell tna-table__cell--numeric\"><em>3</em></td><td class=\"tna-table__cell\">Plain body text</td></tr><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"row\">Letters</th><td class=\"tna-table__cell tna-table__cell--numeric\"><span class=\"tna-table__empty-cell\">[No data]</span></td><td class=\"tna-table__cell\"><a href=\"/records\">View records</a></td></tr></tbody><tfoot class=\"tna-table__foot\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"row\"><strong>Total</strong></th><td class=\"tna-table__cell tna-table__cell--numeric\"><em>3</em></td><td class=\"tna-table__cell\">Plain footer text</td></tr><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"row\">Notes</th><td class=\"tna-table__cell tna-table__cell--numeric\"><span class=\"tna-table__empty-cell\">[No data]</span></td><td class=\"tna-table__cell\"><a href=\"/summary\">View summary</a></td></tr></tfoot></table></div>"
+    },
+    {
+      "name": "with classes",
+      "options": {
+        "id": "table-classes",
+        "caption": "Records with custom classes",
+        "head": [
+          {
+            "text": "Record"
+          }
+        ],
+        "body": [
+          [
+            {
+              "text": "Maps"
+            }
+          ]
+        ],
+        "classes": "tna-table-wrapper--test another-class"
+      },
+      "html": "<div class=\"tna-table-wrapper tna-table-wrapper--test another-class\" role=\"region\" aria-labelledby=\"table-classes-caption\" tabindex=\"0\" data-module=\"tna-table\"><table class=\"tna-table\" id=\"table-classes\" aria-labelledby=\"table-classes-caption\"><caption id=\"table-classes-caption\" class=\"tna-table__caption\">Records with custom classes</caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"col\">Record</th></tr></thead><tbody class=\"tna-table__body\"><tr class=\"tna-table__row\"><td class=\"tna-table__cell\">Maps</td></tr></tbody></table></div>"
+    },
+    {
+      "name": "with attributes",
+      "options": {
+        "id": "table-attributes",
+        "caption": "Records with custom attributes",
+        "head": [
+          {
+            "text": "Record"
+          }
+        ],
+        "body": [
+          [
+            {
+              "text": "Maps"
+            }
+          ]
+        ],
+        "attributes": {
+          "data-fixturetest": "pass",
+          "data-fixturetest2": ""
+        }
+      },
+      "html": "<div class=\"tna-table-wrapper\" role=\"region\" aria-labelledby=\"table-attributes-caption\" tabindex=\"0\" data-module=\"tna-table\" data-fixturetest=\"pass\" data-fixturetest2><table class=\"tna-table\" id=\"table-attributes\" aria-labelledby=\"table-attributes-caption\"><caption id=\"table-attributes-caption\" class=\"tna-table__caption\">Records with custom attributes</caption><thead class=\"tna-table__head\"><tr class=\"tna-table__row\"><th class=\"tna-table__header\" scope=\"col\">Record</th></tr></thead><tbody class=\"tna-table__body\"><tr class=\"tna-table__row\"><td class=\"tna-table__cell\">Maps</td></tr></tbody></table></div>"
     }
   ]
 }

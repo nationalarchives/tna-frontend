@@ -154,6 +154,25 @@
       "html": "<button class=\"tna-button\" type=\"submit\"><span class=\"tna-button__text\">Log in</span></button>"
     },
     {
+      "name": "with SVG icon",
+      "options": {
+        "text": "Log in",
+        "href": "#",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 1h14v14H1z\"/></svg>"
+      },
+      "html": "<a href=\"#\" class=\"tna-button\"><span class=\"tna-button__icon\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 1h14v14H1z\"/></svg></span><span class=\"tna-button__text\">Log in</span></a>"
+    },
+    {
+      "name": "SVG icon takes precedence over icon",
+      "options": {
+        "text": "Log in",
+        "href": "#",
+        "icon": "star",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 1h14v14H1z\"/></svg>"
+      },
+      "html": "<a href=\"#\" class=\"tna-button\"><span class=\"tna-button__icon\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 1h14v14H1z\"/></svg></span><span class=\"tna-button__text\">Log in</span></a>"
+    },
+    {
       "name": "with classes",
       "options": {
         "text": "Log in",

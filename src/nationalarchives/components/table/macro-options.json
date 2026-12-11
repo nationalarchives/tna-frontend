@@ -1,14 +1,106 @@
 [
   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "description": "A unique ID for the table, used to associate the table and its wrapper with the caption."
+  },
+  {
+    "name": "caption",
+    "type": "string",
+    "required": true,
+    "description": "The text describing the table."
+  },
+  {
+    "name": "head",
+    "type": "array",
+    "required": true,
+    "description": "An array of column header objects. The order determines the columns in the body and footer.",
+    "params": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true,
+        "description": "The text of the column header."
+      },
+      {
+        "name": "html",
+        "type": "string",
+        "required": false,
+        "description": "The HTML content of the cell. Takes precedence over `text` when non-empty."
+      },
+      {
+        "name": "numeric",
+        "type": "boolean",
+        "required": false,
+        "description": "If `true`, apply numeric alignment to the column header and its body and footer cells.",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "body",
+    "type": "array",
+    "required": true,
+    "description": "An array of rows, each an array of cell objects in the same order as `head`. Cells without text or HTML display `[No data]`.",
+    "params": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "description": "The text of the cell. Ignored if `html` is non-empty."
+      },
+      {
+        "name": "html",
+        "type": "string",
+        "required": false,
+        "description": "The HTML content of the cell. Takes precedence over `text` when non-empty."
+      }
+    ]
+  },
+  {
+    "name": "foot",
+    "type": "array",
+    "required": false,
+    "description": "An array of footer rows, each an array of cell objects in the same order as `head`. Cells without text or HTML display `[No data]`.",
+    "params": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "description": "The text of the cell. Ignored if `html` is non-empty."
+      },
+      {
+        "name": "html",
+        "type": "string",
+        "required": false,
+        "description": "The HTML content of the cell. Takes precedence over `text` when non-empty."
+      }
+    ]
+  },
+  {
+    "name": "firstColumnHeader",
+    "type": "boolean",
+    "required": false,
+    "description": "If `true`, render the first cell of each body and footer row as a row header.",
+    "default": false
+  },
+  {
+    "name": "expandableInitialRows",
+    "type": "number",
+    "required": false,
+    "description": "The number of body rows initially shown when JavaScript is enabled. Use a positive integer smaller than the number of body rows to enable the expand and collapse button. All rows remain visible without JavaScript."
+  },
+  {
     "name": "classes",
     "type": "string",
     "required": false,
-    "description": "Classes to add to the table."
+    "description": "Classes to add to the table wrapper."
   },
   {
     "name": "attributes",
     "type": "object",
     "required": false,
-    "description": "HTML attributes (for example data attributes) to add to the table."
+    "description": "HTML attributes (for example data attributes) to add to the table wrapper."
   }
 ]

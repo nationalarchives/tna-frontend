@@ -46,8 +46,6 @@ export default class TextAreaItemisedRows {
       .map((value) => value.trim())
       .filter((value) => value);
 
-    this.id = this.$formItemInput.id;
-
     this.init();
   }
 
@@ -95,7 +93,7 @@ export default class TextAreaItemisedRows {
     this.$module.appendChild(this.$formFieldLiveAria);
 
     this.$formFieldCounter = document.createElement("p");
-    this.$formFieldCounter.id = `${this.id}-list-helper`;
+    this.$formFieldCounter.id = `${this.$formItemInput.id}-list-helper`;
     this.$formFieldCounter.classList.add("tna-!--margin-block-start-xs");
     this.$module.appendChild(this.$formFieldCounter);
 

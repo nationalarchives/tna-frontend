@@ -37,6 +37,21 @@
       "html": "<div class=\"tna-fieldset\"><fieldset class=\"tna-fieldset__inner\" aria-describedby=\"fieldset-hint\"><legend class=\"tna-fieldset__legend\"><span class=\"tna-fieldset__heading tna-heading-m\">Fieldset</span></legend><p id=\"fieldset-hint\" class=\"tna-fieldset__hint\">This is a <strong>hint</strong></p><div class=\"tna-fieldset__body\"><div>CONTENT</div></div></fieldset></div>"
     },
     {
+      "name": "with hint and error",
+      "options": {
+        "legend": "Fieldset",
+        "headingSize": "m",
+        "id": "fieldset",
+        "name": "fieldset",
+        "html": "<div>CONTENT</div>",
+        "hint": "Enter the details.",
+        "error": {
+          "text": "Enter a value"
+        }
+      },
+      "html": "<div class=\"tna-fieldset tna-fieldset--error\"><fieldset class=\"tna-fieldset__inner\" aria-describedby=\"fieldset-hint fieldset-error\"><legend class=\"tna-fieldset__legend\"><span class=\"tna-fieldset__heading tna-heading-m\">Fieldset</span></legend><p id=\"fieldset-hint\" class=\"tna-fieldset__hint\">Enter the details.</p><p id=\"fieldset-error\" class=\"tna-fieldset__error\"><span class=\"tna-visually-hidden\">Error:</span> Enter a value</p><div class=\"tna-fieldset__body\"><div>CONTENT</div></div></fieldset></div>"
+    },
+    {
       "name": "with smaller hint",
       "options": {
         "legend": "Fieldset",

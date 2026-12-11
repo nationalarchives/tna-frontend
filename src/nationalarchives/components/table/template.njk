@@ -11,7 +11,11 @@
       <tr class="tna-table__row">
         {%- for cell in params.head %}
         <th class="tna-table__header{{ ' tna-table__cell--numeric' if cell.numeric }}" scope="col">
+          {%- if cell.html %}
+          {{ cell.html | safe }}
+          {%- else %}
           {{ cell.text }}
+          {%- endif %}
         </th>
         {%- endfor %}
       </tr>
@@ -28,7 +32,9 @@
           {%- set cell_classes = cell_classes ~ ' tna-table__cell--numeric' %}
         {%- endif %}
         <{{ cell_element }} class="{{ cell_classes }}"{{ (' scope="row"' | safe) if cell_is_header else '' }}>
-          {%- if cell.text %}
+          {%- if cell.html %}
+          {{ cell.html | safe }}
+          {%- elif cell.text %}
           {{ cell.text }}
           {%- else %}
           <span class="tna-table__empty-cell">[No data]</span>
@@ -69,7 +75,9 @@
           {%- set cell_classes = cell_classes ~ ' tna-table__cell--numeric' %}
         {%- endif %}
         <{{ cell_element }} class="{{ cell_classes }}"{{ (' scope="row"' | safe) if cell_is_header else '' }}>
-          {%- if cell.text %}
+          {%- if cell.html %}
+          {{ cell.html | safe }}
+          {%- elif cell.text %}
           {{ cell.text }}
           {%- else %}
           <span class="tna-table__empty-cell">[No data]</span>

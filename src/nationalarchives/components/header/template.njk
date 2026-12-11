@@ -53,12 +53,12 @@
         {%- for item in params.topNavigation %}
         <li class="tna-header__top-navigation-item">
           <a href="{{ item.href }}" class="tna-header__top-navigation-item-link" tabindex="0" {%- if item.title %} aria-label="{{ item.title }}" title="{{ item.title }}"{% endif %}>
-            {%- if item.icon %}
-            <i class="tna-header__top-navigation-item-link-icon fa-solid fa-{{ item.icon }}" aria-hidden="true"></i>
-            {%- elif item.iconSvg %}
+            {%- if item.iconSvg %}
             <span class="tna-header__top-navigation-item-link-icon">
-              {{ params.iconSvg | safe }}
+              {{ item.iconSvg | safe }}
             </span>
+            {%- elif item.icon %}
+            <i class="tna-header__top-navigation-item-link-icon fa-solid fa-{{ item.icon }}" aria-hidden="true"></i>
             {%- endif %}
             {{ item.text }}
           </a>

@@ -1,5 +1,6 @@
 @use "sass:math";
 
+@use "../../tools/a11y";
 @use "../../tools/borders";
 @use "../../tools/colour";
 @use "../../tools/media";
@@ -68,6 +69,9 @@ $button-border-width: 4px !default;
 
     fill: currentColor;
     @include typography.font-size($button-font-size);
+  }
+
+  &__text {
   }
 
   &--plain {
@@ -147,9 +151,6 @@ $button-border-width: 4px !default;
 
     gap: 0 !important;
 
-    font-size: 0 !important;
-    line-height: 0 !important;
-
     #{$root}__icon {
       inline-size: 2rem;
       max-inline-size: none;
@@ -157,6 +158,10 @@ $button-border-width: 4px !default;
       margin: 0.25rem;
 
       line-height: 1.5rem;
+    }
+
+    #{$root}__text {
+      @include a11y.visually-hidden;
     }
   }
 

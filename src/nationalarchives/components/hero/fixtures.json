@@ -360,6 +360,29 @@
       "html": "<div class=\"tna-hero \"><figure class=\"tna-hero__figure\"><picture class=\"tna-hero__image\"><img src=\"/image.jpg\" alt=\"Image\" width=\"600\" height=\"400\"></picture><figcaption class=\"tna-hero__caption\"><details class=\"tna-hero__details\"><summary class=\"tna-hero__details-summary tna-button tna-button--small tna-button--icon-only-mobile\"><span class=\"tna-hero__details-summary-icon tna-button__icon\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d=\"M320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM288 224C288 206.3 302.3 192 320 192C337.7 192 352 206.3 352 224C352 241.7 337.7 256 320 256C302.3 256 288 241.7 288 224zM280 288L328 288C341.3 288 352 298.7 352 312L352 400L360 400C373.3 400 384 410.7 384 424C384 437.3 373.3 448 360 448L280 448C266.7 448 256 437.3 256 424C256 410.7 266.7 400 280 400L304 400L304 336L280 336C266.7 336 256 325.3 256 312C256 298.7 266.7 288 280 288z\"/></svg></span>A propos de cette image</summary><div class=\"tna-hero__information\">Legende</div></details></figcaption></figure></div>"
     },
     {
+      "name": "plain supertitle with custom action",
+      "options": {
+        "supertitle": "Title",
+        "title": "Title",
+        "imageSrc": "https://www.nationalarchives.gov.uk/wp-content/uploads/sites/24/2023/07/tna-building-compress.jpg",
+        "imageAlt": "The National Archives office",
+        "imageWidth": 499,
+        "imageHeight": 333,
+        "plainSupertitle": true,
+        "actions": [
+          {
+            "text": "Explore",
+            "href": "/explore",
+            "classes": "hero-action",
+            "attributes": {
+              "data-action": "explore"
+            }
+          }
+        ]
+      },
+      "html": "<header class=\"tna-hero \"><figure class=\"tna-hero__figure\"><div class=\"tna-container tna-hero__inner\"><div class=\"tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny tna-hero__content\"><div class=\"tna-hero__content-inner \"><hgroup class=\"tna-hgroup-xl tna-hero__heading\"><p class=\"tna-hgroup__supertitle tna-hgroup__supertitle--plain\">Title</p><h1 class=\"tna-hgroup__title\">Title</h1></hgroup><div class=\"tna-button-group tna-hero__actions\"><a href=\"/explore\" class=\"tna-button hero-action\" data-action=\"explore\"><span class=\"tna-button__text\">Explore</span></a></div></div></div></div><picture class=\"tna-hero__image\"><img src=\"https://www.nationalarchives.gov.uk/wp-content/uploads/sites/24/2023/07/tna-building-compress.jpg\" alt=\"The National Archives office\" width=\"499\" height=\"333\"></picture></figure></header>"
+    },
+    {
       "name": "with classes",
       "options": {
         "imageSrc": "https://www.nationalarchives.gov.uk/wp-content/uploads/sites/24/2023/07/tna-building-compress.jpg",

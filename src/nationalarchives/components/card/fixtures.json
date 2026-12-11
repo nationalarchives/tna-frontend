@@ -450,6 +450,49 @@
       "html": "<article class=\"tna-card\"><h3 class=\"tna-heading-m tna-card__heading\"><a href=\"#\" class=\"tna-card__heading-link\" data-testattribute=\"foobar\">Card title</a></h3><div class=\"tna-card__body\"><p>Card body</p></div></article>"
     },
     {
+      "name": "linked supertitle with custom image sources",
+      "options": {
+        "title": "Card title",
+        "headingLevel": 3,
+        "imageSrc": "https://loremflickr.com/640/360",
+        "imageAlt": "A placeholder image",
+        "imageWidth": 640,
+        "imageHeight": 360,
+        "imageSources": [
+          {
+            "src": "https://www.gstatic.com/webp/gallery/2.webp",
+            "type": "image/webp",
+            "width": 320,
+            "height": 180
+          }
+        ],
+        "body": "<p>Card body</p>",
+        "supertitle": "Collection",
+        "href": "/records",
+        "hrefClasses": "test-link",
+        "hrefAttributes": {
+          "data-link": "card"
+        },
+        "imageType": "image/png"
+      },
+      "html": "<article class=\"tna-card\"><hgroup class=\"tna-hgroup-m tna-card__heading\"><p class=\"tna-hgroup__supertitle\">Collection</p><h3 class=\"tna-hgroup__title\"><a href=\"/records\" class=\"tna-card__heading-link test-link\" data-link=\"card\">Card title</a></h3></hgroup><a href=\"/records\" class=\"tna-card__image-container test-link\" tabindex=\"-1\" aria-hidden=\"true\" data-link=\"card\"><picture class=\"tna-card__image\"><source srcset=\"https://www.gstatic.com/webp/gallery/2.webp\" type=\"image/webp\" width=\"320\" height=\"180\"><source srcset=\"https://loremflickr.com/640/360\" type=\"image/png\" width=\"640\" height=\"360\"><img src=\"https://loremflickr.com/640/360\" alt=\"A placeholder image\" width=\"640\" height=\"360\"></picture></a><div class=\"tna-card__body\"><p>Card body</p></div></article>"
+    },
+    {
+      "name": "metadata without an icon",
+      "options": {
+        "title": "Card title",
+        "headingLevel": 3,
+        "meta": [
+          {
+            "title": "Date",
+            "text": "2020"
+          }
+        ],
+        "body": "<p>Card body</p>"
+      },
+      "html": "<article class=\"tna-card\"><h3 class=\"tna-heading-m tna-card__heading\">Card title</h3><div class=\"tna-card__body\"><dl class=\"tna-card__meta tna-dl-chips tna-dl-chips--plain\"><dt>Date</dt><dd><span class=\"tna-dl-chips__item\">2020</span></dd></dl><p>Card body</p></div></article>"
+    },
+    {
       "name": "with classes",
       "options": {
         "title": "Card title",

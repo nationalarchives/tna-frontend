@@ -21,12 +21,12 @@
 {%- if params.buttonElement %} type="{{ params.buttonType | default('button') }}"{% endif -%}
 {%- if params.title and params.title != params.text %} title="{{ params.title }}" aria-label="{{ params.title }}"{% elif (params.iconOnly or params.iconOnlyOnMobile) and params.text %} title="{{ params.text }}"{% endif %}
 {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor %}>
-  {% if params.icon -%}
-  <i class="tna-button__icon fa-solid fa-{{ params.icon }}" aria-hidden="true"></i>
-  {% elif params.iconSvg -%}
+  {% if params.iconSvg -%}
   <span class="tna-button__icon" aria-hidden="true">
     {{ params.iconSvg | safe }}
   </span>
+  {% elif params.icon -%}
+  <i class="tna-button__icon fa-solid fa-{{ params.icon }}" aria-hidden="true"></i>
   {% endif -%}
   <span class="tna-button__text">
     {% if params.html -%}

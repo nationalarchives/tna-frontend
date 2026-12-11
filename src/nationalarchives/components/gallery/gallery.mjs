@@ -48,6 +48,20 @@ export class Gallery {
         ?.setAttribute("aria-hidden", "true");
     });
     this.$navigation.removeAttribute("hidden");
+
+    this.$navigationButtons?.removeAttribute("hidden");
+
+    this.$liveRegion = document.createElement("div");
+    this.$liveRegion.setAttribute("aria-live", "polite");
+    this.$liveRegion.setAttribute("aria-atomic", "true");
+    this.$liveRegion.setAttribute("class", "tna-gallery__item-header");
+    this.$itemsContainer.prepend(this.$liveRegion);
+    this.$itemsContainer.classList.add("tna-gallery__items--hide-item-titles");
+
+    this.addEventListeners();
+  }
+
+  addEventListeners() {
     this.$navigationItems.forEach(($item) => {
       $item.addEventListener("click", () => {
         this.showItem($item.getAttribute("aria-controls"));
@@ -55,6 +69,7 @@ export class Gallery {
         this.$itemsContainer.focus();
       });
     });
+
     this.$module.addEventListener("keydown", (event) => {
       let preventDefaultKeyAction = false;
       switch (event.key) {
@@ -85,7 +100,6 @@ export class Gallery {
       }
     });
 
-    this.$navigationButtons?.removeAttribute("hidden");
     this.$navigationButtonPrev?.addEventListener("click", () => {
       this.showPreviousItem();
     });
@@ -93,12 +107,6 @@ export class Gallery {
       this.showNextItem();
     });
 
-    this.$liveRegion = document.createElement("div");
-    this.$liveRegion.setAttribute("aria-live", "polite");
-    this.$liveRegion.setAttribute("aria-atomic", "true");
-    this.$liveRegion.setAttribute("class", "tna-gallery__item-header");
-    this.$itemsContainer.prepend(this.$liveRegion);
-    this.$itemsContainer.classList.add("tna-gallery__items--hide-item-titles");
     this.$itemsContainer.addEventListener("blur", () =>
       this.$itemsContainer.removeAttribute("tabindex"),
     );

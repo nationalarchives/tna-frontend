@@ -40,68 +40,32 @@ export default class TextAreaItemisedRows {
       this.pluralRules = new Intl.PluralRules(language);
       this.numberFormat = new Intl.NumberFormat(language);
     }
-
     this.values = this.$formItemInput.value
       .split("\n")
       .map((value) => value.trim())
       .filter((value) => value);
-
     this.id = this.$formItemInput.id;
 
     this.init();
   }
 
   init() {
-    this.$formFieldNewInput = document.createElement("input");
-    this.$formFieldNewInput.classList.add("tna-text-input");
-    ["id", "aria-describedby"].forEach((attribute) => {
-      this.$formFieldNewInput.setAttribute(
-        attribute,
-        this.$formItemInput.getAttribute(attribute),
-      );
-      this.$formItemInput.removeAttribute(attribute);
-    });
+    this.$formFieldNewInput = this.createNewInput();
     this.$formItemBody.appendChild(this.$formFieldNewInput);
-    this.$formItemInput.setAttribute("hidden", "");
-    this.$formItemInput.addEventListener("keyup", () => this.updateList());
-    this.$formFieldNewInput.addEventListener("keypress", (event) => {
-      if (event.key === "Enter") {
-        this.appendValue(event.target.value);
-      }
-    });
 
-    this.$formFieldNewInputAddButton = document.createElement("button");
-    this.$formFieldNewInputAddButton.setAttribute("type", "button");
-    this.$formFieldNewInputAddButton.classList.add(
-      "tna-button",
-      "tna-button--small",
-    );
-    this.$formFieldNewInputAddButton.innerText = this.labels.add || "Add";
-    this.$formFieldNewInputAddButton.setAttribute(
-      "aria-label",
-      (this.labels.addAriaLabel || "Add to list for '{label}'").replaceAll(
-        "{label}",
-        this.$formItemHeader.innerText,
-      ),
-    );
+    this.$formFieldNewInputAddButton = this.createNewInputAddButton();
     this.$formItemBody.appendChild(this.$formFieldNewInputAddButton);
-    this.$formFieldNewInputAddButton.addEventListener("click", () => {
-      this.appendValue(this.$formFieldNewInput.value);
-    });
 
     this.$formFieldLiveAria = document.createElement("div");
     this.$formFieldLiveAria.setAttribute("aria-live", "assertive");
     this.$formFieldLiveAria.classList.add("tna-visually-hidden");
     this.$module.appendChild(this.$formFieldLiveAria);
 
-    this.$formFieldCounter = document.createElement("p");
-    this.$formFieldCounter.id = `${this.id}-list-helper`;
-    this.$formFieldCounter.classList.add("tna-!--margin-block-start-xs");
+    this.$formFieldCounter = this.createFormFieldCounter();
     this.$module.appendChild(this.$formFieldCounter);
-
     this.$formFieldNewInput.setAttribute(
       "aria-describedby",
-      `${this.$formFieldNewInput.getAttribute("aria-describedby")} ${this.id}-list-helper`,
+      `${this.$formFieldNewInput.getAttribute("aria-describedby")} ${this.$formFieldCounter.id}`,
     );
 
     this.$valuesList = document.createElement("ul");
@@ -109,15 +73,10 @@ export default class TextAreaItemisedRows {
       "tna-compound-filters",
       "tna-!--margin-block-start-xs",
     );
-    this.$valuesList.addEventListener("blur", () => {
-      this.$valuesList.removeAttribute("tabindex");
-      this.updateAriaText("");
-    });
     this.$module.appendChild(this.$valuesList);
 
     if (!this.$formItemInputHint) {
-      this.$formItemInputHint = document.createElement("p");
-      this.$formItemInputHint.classList.add("tna-form-item__hint");
+      this.$formItemInputHint = this.createFormFieldHint();
       this.$formItemBody.parentNode.insertBefore(
         this.$formItemInputHint,
         this.$formItemBody,
@@ -125,7 +84,80 @@ export default class TextAreaItemisedRows {
     }
     this.$formItemInputHint.innerText = this.enhancedHint;
 
+    this.addEventListeners();
     this.updateList();
+  }
+
+  createNewInput() {
+    const $formFieldNewInput = document.createElement("input");
+    $formFieldNewInput.classList.add("tna-text-input");
+    ["id", "aria-describedby"].forEach((attribute) => {
+      $formFieldNewInput.setAttribute(
+        attribute,
+        this.$formItemInput.getAttribute(attribute) || "",
+      );
+      this.$formItemInput.removeAttribute(attribute);
+    });
+    this.$formItemInput.setAttribute("hidden", "");
+
+    return $formFieldNewInput;
+  }
+
+  createNewInputAddButton() {
+    const $formFieldNewInputAddButton = document.createElement("button");
+    $formFieldNewInputAddButton.setAttribute("type", "button");
+    $formFieldNewInputAddButton.classList.add(
+      "tna-button",
+      "tna-button--small",
+    );
+    $formFieldNewInputAddButton.innerText = this.labels.add || "Add";
+    $formFieldNewInputAddButton.setAttribute(
+      "aria-label",
+      (this.labels.addAriaLabel || "Add to list for '{label}'").replaceAll(
+        "{label}",
+        this.$formItemHeader.innerText,
+      ),
+    );
+
+    return $formFieldNewInputAddButton;
+  }
+
+  createFormFieldCounter() {
+    const $formFieldCounter = document.createElement("p");
+    $formFieldCounter.id = `${this.id}-list-helper`;
+    $formFieldCounter.classList.add("tna-!--margin-block-start-xs");
+
+    return $formFieldCounter;
+  }
+
+  createFormFieldHint() {
+    const $formItemInputHint = document.createElement("p");
+    $formItemInputHint.classList.add("tna-form-item__hint");
+    $formItemInputHint.id = `${this.id}-hint`;
+    this.$formFieldNewInput.setAttribute(
+      "aria-describedby",
+      `${this.$formFieldNewInput.getAttribute("aria-describedby")} ${this.id}-hint`,
+    );
+
+    return $formItemInputHint;
+  }
+
+  addEventListeners() {
+    this.$formItemInput.addEventListener("keyup", () => this.updateList());
+    this.$formFieldNewInput.addEventListener("keypress", (event) => {
+      if (event.key === "Enter") {
+        this.appendValue(event.target.value);
+      }
+    });
+
+    this.$formFieldNewInputAddButton.addEventListener("click", () => {
+      this.appendValue(this.$formFieldNewInput.value);
+    });
+
+    this.$valuesList.addEventListener("blur", () => {
+      this.$valuesList.removeAttribute("tabindex");
+      this.updateAriaText("");
+    });
   }
 
   updateAriaText(content) {

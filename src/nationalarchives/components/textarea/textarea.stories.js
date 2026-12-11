@@ -692,7 +692,7 @@ export const ItemiseRows = {
       "data-enhanced-hint": "Enter a series and press enter",
     },
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, step, args }) => {
     const canvas = within(canvasElement),
       $input = canvas.getByRole("textbox"),
       $button = canvas.getByRole("button", {
@@ -702,106 +702,138 @@ export const ItemiseRows = {
       $ariaLive = canvasElement.querySelector("[aria-live]"),
       $list = canvas.getByRole("list");
 
-    await expect($ariaLive).toHaveAttribute("aria-live", "assertive");
+    await step("Check initial state", async () => {
+      await expect($ariaLive).toHaveAttribute("aria-live", "assertive");
 
-    await expect($helper).toHaveTextContent("3 items added");
-    await expect($list.children).toHaveLength(3);
-    await expect($ariaLive).toHaveTextContent("");
+      await expect($input.getAttribute("aria-describedby")).toContain(
+        `${args.id}-hint`,
+      );
+      await expect($input.getAttribute("aria-describedby")).toContain(
+        `${args.id}-list-helper`,
+      );
 
-    await fireEvent.keyUp(canvasElement.querySelector(".tna-textarea"));
-    await expect($list.children).toHaveLength(3);
+      await expect($helper).toHaveTextContent("3 items added");
+      await expect($list.children).toHaveLength(3);
+      await expect($ariaLive).toHaveTextContent("");
 
-    await fireEvent.keyPress($input, { key: "Enter", code: "Enter" });
-    await expect($ariaLive).toHaveTextContent("Enter an item to add");
-    await expect($list.children).toHaveLength(3);
-
-    await userEvent.type($input, "Series 4");
-    await userEvent.click($button);
-    await expect($helper).toHaveTextContent("4 items added");
-    await expect($ariaLive).toHaveTextContent("'Series 4' added");
-    await expect($list.children).toHaveLength(4);
-    await expect($input).toHaveValue("");
-    await expect($input).toHaveFocus();
-
-    await userEvent.type($input, "Series 5");
-    await fireEvent.keyPress($input, { key: "Enter", code: "Enter" });
-    await expect($helper).toHaveTextContent("5 items added");
-    await expect($ariaLive).toHaveTextContent("'Series 5' added");
-    await expect($list.children).toHaveLength(5);
-    await expect($input).toHaveValue("");
-    await expect($input).toHaveFocus();
-
-    await userEvent.click($list.querySelector("li:nth-child(2) button"));
-    await expect($helper).toHaveTextContent("4 items added");
-    await expect($ariaLive).toHaveTextContent("'Series 2' removed");
-    await expect($list.children).toHaveLength(4);
-    await expect($input).toHaveValue("");
-    await expect($list).toHaveFocus();
-
-    while ($list.children.length > 0) {
-      await userEvent.click($list.querySelector("li:first-child button"));
-    }
-    await expect($helper).toHaveTextContent("0 items added");
-    await expect($list.children).toHaveLength(0);
-    await expect($input).toHaveValue("");
-    await expect($input).toHaveFocus();
-
-    await userEvent.type($input, "Test");
-    await userEvent.click($button);
-    await expect($helper).toHaveTextContent("1 item added");
-    await expect($ariaLive).toHaveTextContent("'Test' added");
-    await expect($list.children).toHaveLength(1);
-    await expect($input).toHaveValue("");
-    await expect($input).toHaveFocus();
-
-    await userEvent.type($input, "Test");
-    await userEvent.click($button);
-    await expect($helper).toHaveTextContent("1 item added");
-    await expect($ariaLive).toHaveTextContent("'Test' already added");
-    await expect($list.children).toHaveLength(1);
-    await expect($input).toHaveValue("");
-    await expect($input).toHaveFocus();
-
-    await userEvent.type($input, "  tEST   ");
-    await userEvent.click($button);
-    await expect($helper).toHaveTextContent("1 item added");
-    await expect($ariaLive).toHaveTextContent("'tEST' already added");
-    await expect($list.children).toHaveLength(1);
-    await expect($input).toHaveValue("");
-    await expect($input).toHaveFocus();
-
-    const invalidModule = $input.closest(".tna-form-item").cloneNode(true);
-    const hiddenInputModule = invalidModule.cloneNode(true),
-      hiddenInputRows = new TextAreaItemisedRows(hiddenInputModule);
-    await expect(hiddenInputRows.$formFieldNewInput).toBeUndefined();
-
-    const defaultHintModule = invalidModule.cloneNode(true);
-    defaultHintModule.setAttribute("lang", "");
-    const defaultHintTextarea =
-      defaultHintModule.querySelector(".tna-textarea");
-    defaultHintTextarea.removeAttribute("hidden");
-    defaultHintTextarea.dataset.itemiseRowsLabels = JSON.stringify({
-      count: { other: "{count} items added" },
+      await fireEvent.keyUp(canvasElement.querySelector(".tna-textarea"));
+      await expect($list.children).toHaveLength(3);
     });
-    defaultHintModule
-      .querySelectorAll(
-        ".tna-text-input, .tna-button, .tna-form-item__hint, [aria-live], #feedback9-list-helper, .tna-compound-filters",
-      )
-      .forEach(($element) => $element.remove());
-    const defaultHintRows = new TextAreaItemisedRows(defaultHintModule);
-    await expect(
-      defaultHintModule.querySelector(".tna-form-item__hint"),
-    ).toHaveTextContent("Enter an item and press enter");
-    defaultHintRows.removeValue("Not in the list");
-    await expect(defaultHintRows.values).toEqual(["Test"]);
 
-    invalidModule.querySelector(".tna-textarea").removeAttribute("hidden");
-    const replacementInput = document.createElement("input");
-    replacementInput.className = "tna-textarea";
-    invalidModule.querySelector(".tna-textarea").replaceWith(replacementInput);
-    expect(() => new TextAreaItemisedRows(invalidModule)).toThrow(
-      "Expected a textarea element",
+    await step("Enter a blank item", async () => {
+      await fireEvent.keyPress($input, { key: "Enter", code: "Enter" });
+      await expect($ariaLive).toHaveTextContent("Enter an item to add");
+      await expect($list.children).toHaveLength(3);
+    });
+
+    await step("Enter an item", async () => {
+      await userEvent.type($input, "Series 4");
+      await userEvent.click($button);
+      await expect($helper).toHaveTextContent("4 items added");
+      await expect($ariaLive).toHaveTextContent("'Series 4' added");
+      await expect($list.children).toHaveLength(4);
+      await expect($input).toHaveValue("");
+      await expect($input).toHaveFocus();
+    });
+
+    await step("Enter another item", async () => {
+      await userEvent.type($input, "Series 5");
+      await fireEvent.keyPress($input, { key: "Enter", code: "Enter" });
+      await expect($helper).toHaveTextContent("5 items added");
+      await expect($ariaLive).toHaveTextContent("'Series 5' added");
+      await expect($list.children).toHaveLength(5);
+      await expect($input).toHaveValue("");
+      await expect($input).toHaveFocus();
+    });
+
+    await step("Remove an item", async () => {
+      await userEvent.click($list.querySelector("li:nth-child(2) button"));
+      await expect($helper).toHaveTextContent("4 items added");
+      await expect($ariaLive).toHaveTextContent("'Series 2' removed");
+      await expect($list.children).toHaveLength(4);
+      await expect($input).toHaveValue("");
+      await expect($list).toHaveFocus();
+    });
+
+    await step("Remove all items", async () => {
+      while ($list.children.length > 0) {
+        await userEvent.click($list.querySelector("li:first-child button"));
+      }
+      await expect($helper).toHaveTextContent("0 items added");
+      await expect($list.children).toHaveLength(0);
+      await expect($input).toHaveValue("");
+      await expect($input).toHaveFocus();
+    });
+
+    await step("Add a new item", async () => {
+      await userEvent.type($input, "Test");
+      await userEvent.click($button);
+      await expect($helper).toHaveTextContent("1 item added");
+      await expect($ariaLive).toHaveTextContent("'Test' added");
+      await expect($list.children).toHaveLength(1);
+      await expect($input).toHaveValue("");
+      await expect($input).toHaveFocus();
+    });
+
+    await step("Add a duplicate item", async () => {
+      await userEvent.type($input, "Test");
+      await userEvent.click($button);
+      await expect($helper).toHaveTextContent("1 item added");
+      await expect($ariaLive).toHaveTextContent("'Test' already added");
+      await expect($list.children).toHaveLength(1);
+      await expect($input).toHaveValue("");
+      await expect($input).toHaveFocus();
+    });
+
+    await step(
+      "Add a duplicate item with different casing and whitespace",
+      async () => {
+        await userEvent.type($input, "  tEST   ");
+        await userEvent.click($button);
+        await expect($helper).toHaveTextContent("1 item added");
+        await expect($ariaLive).toHaveTextContent("'tEST' already added");
+        await expect($list.children).toHaveLength(1);
+        await expect($input).toHaveValue("");
+        await expect($input).toHaveFocus();
+      },
     );
+
+    await step("Test invalid module", async () => {
+      const invalidModule = $input.closest(".tna-form-item").cloneNode(true);
+      const hiddenInputModule = invalidModule.cloneNode(true),
+        hiddenInputRows = new TextAreaItemisedRows(hiddenInputModule);
+      await expect(hiddenInputRows.$formFieldNewInput).toBeUndefined();
+
+      const defaultHintModule = invalidModule.cloneNode(true);
+      defaultHintModule.setAttribute("lang", "");
+      const defaultHintTextarea =
+        defaultHintModule.querySelector(".tna-textarea");
+      defaultHintTextarea.removeAttribute("hidden");
+      defaultHintTextarea.dataset.itemiseRowsLabels = JSON.stringify({
+        count: { other: "{count} items added" },
+      });
+      defaultHintModule
+        .querySelectorAll(
+          ".tna-text-input, .tna-button, .tna-form-item__hint, [aria-live], #feedback9-list-helper, .tna-compound-filters",
+        )
+        .forEach(($element) => $element.remove());
+      const defaultHintRows = new TextAreaItemisedRows(defaultHintModule);
+      await expect(
+        defaultHintModule.querySelector(".tna-form-item__hint"),
+      ).toHaveTextContent("Enter an item and press enter");
+      defaultHintRows.removeValue("Not in the list");
+      await expect(defaultHintRows.values).toEqual(["Test"]);
+
+      invalidModule.querySelector(".tna-textarea").removeAttribute("hidden");
+      const replacementInput = document.createElement("input");
+      replacementInput.className = "tna-textarea";
+      invalidModule
+        .querySelector(".tna-textarea")
+        .replaceWith(replacementInput);
+      expect(() => new TextAreaItemisedRows(invalidModule)).toThrow(
+        "Expected a textarea element",
+      );
+    });
   },
 };
 

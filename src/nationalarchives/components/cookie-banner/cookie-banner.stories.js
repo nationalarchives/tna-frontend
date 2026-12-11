@@ -73,8 +73,8 @@ export const Accept = {
     await expect(cookies.exists("cookie_preferences_set")).toEqual(false);
 
     const canvas = within(canvasElement),
-      acceptButton = canvas.getByText("Accept cookies"),
-      rejectButton = canvas.getByText("Reject cookies");
+      acceptButton = canvas.getByText("Accept cookies").closest("button"),
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await expect(acceptButton).toBeVisible();
     await expect(rejectButton).toBeVisible();
     await userEvent.click(acceptButton);
@@ -106,8 +106,8 @@ export const Reject = {
     await expect(cookies.exists("cookie_preferences_set")).toEqual(false);
 
     const canvas = within(canvasElement),
-      acceptButton = canvas.getByText("Accept cookies"),
-      rejectButton = canvas.getByText("Reject cookies");
+      acceptButton = canvas.getByText("Accept cookies").closest("button"),
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await expect(acceptButton).toBeVisible();
     await expect(rejectButton).toBeVisible();
     await userEvent.click(rejectButton);
@@ -138,7 +138,7 @@ export const RejectAndClose = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement),
-      rejectButton = canvas.getByText("Reject cookies");
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await userEvent.click(rejectButton);
 
     const [, closeButton] = canvas.getAllByText("Hide cookies message");
@@ -172,8 +172,8 @@ export const ExistingNotComplete = {
     await expect(cookies.exists("cookie_preferences_set")).toEqual(false);
 
     const canvas = within(canvasElement),
-      acceptButton = canvas.getByText("Accept cookies"),
-      rejectButton = canvas.getByText("Reject cookies");
+      acceptButton = canvas.getByText("Accept cookies").closest("button"),
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await expect(acceptButton).toBeVisible();
     await expect(rejectButton).toBeVisible();
   },
@@ -205,8 +205,8 @@ export const ExistingAndComplete = {
     await expect(cookies.get("cookie_preferences_set")).toEqual("true");
 
     const canvas = within(canvasElement),
-      acceptButton = canvas.getByText("Accept cookies"),
-      rejectButton = canvas.getByText("Reject cookies");
+      acceptButton = canvas.getByText("Accept cookies").closest("button"),
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await expect(acceptButton).not.toBeVisible();
     await expect(rejectButton).not.toBeVisible();
   },
@@ -236,8 +236,8 @@ export const Partial = {
     await expect(cookies.exists("cookie_preferences_set")).toEqual(false);
 
     const canvas = within(canvasElement),
-      acceptButton = canvas.getByText("Accept cookies"),
-      rejectButton = canvas.getByText("Reject cookies");
+      acceptButton = canvas.getByText("Accept cookies").closest("button"),
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await expect(acceptButton).toBeVisible();
     await expect(rejectButton).toBeVisible();
   },
@@ -265,8 +265,8 @@ export const Malformed = {
     await expect(cookies.exists("cookie_preferences_set")).toEqual(false);
 
     const canvas = within(canvasElement),
-      acceptButton = canvas.getByText("Accept cookies"),
-      rejectButton = canvas.getByText("Reject cookies");
+      acceptButton = canvas.getByText("Accept cookies").closest("button"),
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await expect(acceptButton).toBeVisible();
     await expect(rejectButton).toBeVisible();
   },
@@ -299,8 +299,8 @@ export const FalseCompletion = {
     await expect(cookies.exists("cookie_preferences_set")).toEqual(false);
 
     const canvas = within(canvasElement),
-      acceptButton = canvas.getByText("Accept cookies"),
-      rejectButton = canvas.getByText("Reject cookies");
+      acceptButton = canvas.getByText("Accept cookies").closest("button"),
+      rejectButton = canvas.getByText("Reject cookies").closest("button");
     await expect(acceptButton).toBeVisible();
     await expect(rejectButton).toBeVisible();
   },

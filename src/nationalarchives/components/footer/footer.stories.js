@@ -79,11 +79,11 @@ export const ThemeSelector = {
       return Story();
     },
   ],
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement),
-      $systemThemeButton = canvas.getByText("System theme"),
-      $lightThemeButton = canvas.getByText("Light theme"),
-      $darkThemeButton = canvas.getByText("Dark theme"),
+      $systemThemeButton = canvas.getByText("System theme").closest("button"),
+      $lightThemeButton = canvas.getByText("Light theme").closest("button"),
+      $darkThemeButton = canvas.getByText("Dark theme").closest("button"),
       $themeSelectorNotice = canvasElement.querySelector(
         `.tna-footer__theme-selector-notice`,
       ),
@@ -93,38 +93,47 @@ export const ThemeSelector = {
         secure: false,
       });
 
-    await expect($systemThemeButton).toBeVisible();
-    await expect($lightThemeButton).toBeVisible();
-    await expect($darkThemeButton).toBeVisible();
-    await expect($themeSelectorNotice).not.toBeVisible();
+    await step(
+      "Check initial visibility of theme buttons and notice",
+      async () => {
+        await expect($systemThemeButton).toBeVisible();
+        await expect($lightThemeButton).toBeVisible();
+        await expect($darkThemeButton).toBeVisible();
+        await expect($themeSelectorNotice).not.toBeVisible();
 
-    await expect($tnaTemplate).toHaveClass("tna-template--light-theme");
-    await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
-    await expect(cookies.preference("settings")).toBe(true);
-    await expect(cookies.exists("theme")).toBe(true);
-    await expect(cookies.get("theme")).toBe("light");
+        await expect($tnaTemplate).toHaveClass("tna-template--light-theme");
+        await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
+        await expect(cookies.preference("settings")).toBe(true);
+        await expect(cookies.exists("theme")).toBe(true);
+        await expect(cookies.get("theme")).toBe("light");
+      },
+    );
 
-    await userEvent.click($darkThemeButton);
-    await expect($tnaTemplate).toHaveClass("tna-template--dark-theme");
-    await expect($tnaTemplate).not.toHaveClass("tna-template--light-theme");
-    await expect(cookies.get("theme")).toBe("dark");
+    await step("Select and change themes", async () => {
+      await userEvent.click($darkThemeButton);
+      await expect($tnaTemplate).toHaveClass("tna-template--dark-theme");
+      await expect($tnaTemplate).not.toHaveClass("tna-template--light-theme");
+      await expect(cookies.get("theme")).toBe("dark");
 
-    await userEvent.click($systemThemeButton);
-    await expect($tnaTemplate).not.toHaveClass("tna-template--light-theme");
-    await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
-    await expect(cookies.get("theme")).toBe("system");
+      await userEvent.click($systemThemeButton);
+      await expect($tnaTemplate).not.toHaveClass("tna-template--light-theme");
+      await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
+      await expect(cookies.get("theme")).toBe("system");
 
-    await userEvent.click($lightThemeButton);
-    await expect($tnaTemplate).toHaveClass("tna-template--light-theme");
-    await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
-    await expect(cookies.get("theme")).toBe("light");
+      await userEvent.click($lightThemeButton);
+      await expect($tnaTemplate).toHaveClass("tna-template--light-theme");
+      await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
+      await expect(cookies.get("theme")).toBe("light");
+    });
 
-    $lightThemeButton.value = "invalid";
-    await userEvent.click($lightThemeButton);
-    await expect($tnaTemplate).not.toHaveClass("tna-template--light-theme");
-    await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
-    await expect(cookies.get("theme")).toBe("light");
-    $lightThemeButton.value = "light";
+    await step("Handle invalid theme selection", async () => {
+      await $lightThemeButton.setAttribute("value", "invalid");
+      await userEvent.click($lightThemeButton);
+      await expect($tnaTemplate).not.toHaveClass("tna-template--light-theme");
+      await expect($tnaTemplate).not.toHaveClass("tna-template--dark-theme");
+      await expect(cookies.get("theme")).toBe("light");
+      await $lightThemeButton.setAttribute("value", "light");
+    });
   },
 };
 
@@ -143,9 +152,9 @@ export const ThemeSelectorWithoutCookies = {
     cookies.set("cookie_preferences_set", true);
 
     const canvas = within(canvasElement),
-      $systemThemeButton = canvas.getByText("System theme"),
-      $lightThemeButton = canvas.getByText("Light theme"),
-      $darkThemeButton = canvas.getByText("Dark theme"),
+      $systemThemeButton = canvas.getByText("System theme").closest("button"),
+      $lightThemeButton = canvas.getByText("Light theme").closest("button"),
+      $darkThemeButton = canvas.getByText("Dark theme").closest("button"),
       $themeSelectorNotice = canvasElement.querySelector(
         `.tna-footer__theme-selector-notice`,
       ),

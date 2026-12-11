@@ -79,25 +79,25 @@ export const Multiple = {
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement),
-      $SkipLinks = canvas.getByText(args.text),
+      $skipLinks = canvas.getByText(args.text),
       $linkedElement = document.getElementById(args.href),
       $secondSkipLinks = canvas.getByText(args.items[0].text),
       $secondLinkedElement = document.getElementById(args.items[0].href),
       $thirdSkipLinks = canvas.getByText(args.items[1].text),
       $thirdLinkedElement = document.getElementById(args.items[1].href);
 
-    await expect($SkipLinks).not.toHaveFocus();
+    await expect($skipLinks).not.toHaveFocus();
     await expect($linkedElement).not.toHaveFocus();
     await expect($linkedElement).not.toHaveAttribute("tabindex");
 
     await userEvent.keyboard("[Tab]");
-    await expect($SkipLinks).toHaveFocus();
+    await expect($skipLinks).toHaveFocus();
 
     const url = window.location.href;
-    $SkipLinks.addEventListener("click", (event) => event.preventDefault(), {
+    $skipLinks.addEventListener("click", (event) => event.preventDefault(), {
       once: true,
     });
-    await userEvent.click($SkipLinks);
+    await userEvent.click($skipLinks);
     await expect(window.location.href).toBe(url);
     await expect($linkedElement).toHaveFocus();
     await expect($linkedElement).toHaveAttribute("tabindex");

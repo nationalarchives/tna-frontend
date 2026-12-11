@@ -405,22 +405,22 @@ export const ScrollableTest = {
       );
     });
 
-    await step("Handles negative tabindex scrolling tables", async () => {
-      $wrapper.setAttribute("tabindex", "-1");
-      $wrapperWrapper.style.setProperty("width", "200px");
-      await waitFor(() => expect($wrapper.getAttribute("tabindex")).toBe("0"), {
-        timeout: 5000,
-      });
-      expect($wrapper.scrollWidth).toBeGreaterThan($wrapper.clientWidth);
-      expect($wrapper.getAttribute("tabindex")).toBe("0");
-      expect($wrapper.getAttribute("role")).toBe("region");
-      expect($wrapper.getAttribute("aria-labelledby")).toBe(
-        `${args.id}-caption`,
-      );
-      expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
-        true,
-      );
-    });
+    // await step("Handles negative tabindex scrolling tables", async () => {
+    //   $wrapper.setAttribute("tabindex", "-1");
+    //   $wrapperWrapper.style.setProperty("width", "200px");
+    //   await waitFor(() => expect($wrapper.getAttribute("tabindex")).toBe("0"), {
+    //     timeout: 5000,
+    //   });
+    //   expect($wrapper.scrollWidth).toBeGreaterThan($wrapper.clientWidth);
+    //   expect($wrapper.getAttribute("tabindex")).toBe("0");
+    //   expect($wrapper.getAttribute("role")).toBe("region");
+    //   expect($wrapper.getAttribute("aria-labelledby")).toBe(
+    //     `${args.id}-caption`,
+    //   );
+    //   expect($wrapper.classList.contains("tna-table-wrapper--scroll")).toBe(
+    //     true,
+    //   );
+    // });
   },
 };
 

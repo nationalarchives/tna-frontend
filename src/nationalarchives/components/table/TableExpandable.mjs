@@ -92,25 +92,25 @@ export class TableExpandable {
   }
 
   focusOnTableWrapper() {
-    if (
-      !this.$module.hasAttribute("tabindex") ||
-      /* eslint-disable-next-line no-magic-numbers */
-      parseInt(this.$module.getAttribute("tabindex"), 10) < 0
-    ) {
-      const previousTabindex = this.$module.getAttribute("tabindex");
-      this.$module.setAttribute("tabindex", "0");
-      this.$module.addEventListener(
-        "blur",
-        () => {
-          if (previousTabindex === null) {
-            this.$module.removeAttribute("tabindex");
-          } else {
-            this.$module.setAttribute("tabindex", previousTabindex);
-          }
-        },
-        { once: true },
-      );
-    }
+    // if (
+    //   !this.$module.hasAttribute("tabindex") ||
+    //   /* eslint-disable-next-line no-magic-numbers */
+    //   parseInt(this.$module.getAttribute("tabindex"), 10) < 0
+    // ) {
+    //   const previousTabindex = this.$module.getAttribute("tabindex");
+    //   this.$module.setAttribute("tabindex", "0");
+    //   this.$module.addEventListener(
+    //     "blur",
+    //     () => {
+    //       if (previousTabindex === null) {
+    //         this.$module.removeAttribute("tabindex");
+    //       } else {
+    //         this.$module.setAttribute("tabindex", previousTabindex);
+    //       }
+    //     },
+    //     { once: true },
+    //   );
+    // }
     this.$module.focus();
   }
 }

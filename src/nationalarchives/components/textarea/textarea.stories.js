@@ -692,13 +692,13 @@ export const ItemiseRows = {
       "data-enhanced-hint": "Enter a series and press enter",
     },
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement),
       $input = canvas.getByRole("textbox"),
       $button = canvas.getByRole("button", {
-        name: "Add to list for 'Search series'",
+        name: `Add to list for '${args.label}'`,
       }),
-      $helper = canvasElement.querySelector("#feedback9-list-helper"),
+      $helper = canvasElement.querySelector(`#${args.id}-list-helper`),
       $ariaLive = canvasElement.querySelector("[aria-live]"),
       $list = canvas.getByRole("list");
 

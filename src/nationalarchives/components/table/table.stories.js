@@ -475,7 +475,9 @@ export const ExpandableTest = {
         $table.querySelectorAll("tbody tr:not([hidden])").length,
       ).toEqual(allRows + 1);
       await expect($expandText.textContent).toBe(`Showing all ${allRows} rows`);
-      await expect($expandButton.textContent).toContain("Show fewer rows");
+      await expect($expandButton.textContent).toContain(
+        `Show first ${initialRows} rows`,
+      );
       await expect($expandButton.getAttribute("aria-label")).toContain(
         `Show the first ${initialRows} rows in this table`,
       );
@@ -493,7 +495,7 @@ export const ExpandableTest = {
       );
       await expect($expandButton.textContent).toContain("Show all rows");
       await expect($expandButton.getAttribute("aria-label")).toContain(
-        `Show all ${allRows} rows in this table`,
+        "Show all rows in this table",
       );
       await expect($expandButton.getAttribute("aria-expanded")).toBe("false");
       await expect($expandText.textContent).toBe(

@@ -15,7 +15,7 @@
   &__hint {
     margin-block-start: spacing.space(0.125);
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
     color: var(--font-light);
   }
 

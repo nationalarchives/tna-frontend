@@ -1,5 +1,7 @@
 @use "sass:math";
+
 @use "../variables/typography";
+@use "../lib/functions";
 @use "colour";
 @use "media";
 
@@ -9,6 +11,13 @@
 
 @mixin font-size($font-size-px) {
   font-size: font-size-value($font-size-px);
+}
+
+@mixin font-size-responsive($min-font-size-rem, $max-font-size-rem) {
+  font-size: functions.responsive-font-size(
+    $min-font-size-rem,
+    $max-font-size-rem
+  );
 }
 
 @mixin main-font-weight {
@@ -33,6 +42,28 @@
   } @else {
     @include main-font-weight;
   }
+}
+
+%main-font-size {
+  @include font-size-responsive(
+    typography.$body-font-size-smallest,
+    typography.$body-font-size-largest
+  );
+}
+
+@mixin main-font-size() {
+  @extend %main-font-size;
+}
+
+%small-font-size {
+  @include font-size-responsive(
+    typography.$body-small-font-size-smallest,
+    typography.$body-small-font-size-largest
+  );
+}
+
+@mixin small-font-size() {
+  @extend %small-font-size;
 }
 
 @mixin heading-font {
@@ -67,46 +98,4 @@
   text-decoration: underline;
   text-decoration-thickness: typography.$interacted-text-decoration-thickness;
   text-underline-offset: typography.$interactable-text-decoration-offset;
-}
-
-@mixin heading-generator(
-  $font-size-default,
-  $font-size-medium,
-  $font-size-small,
-  $font-size-tiny,
-  $line-height
-) {
-  $small-and-tiny-identical: $font-size-small == $font-size-tiny;
-  $medium-small-and-tiny-identical: $font-size-medium == $font-size-small and
-    $small-and-tiny-identical;
-  $all-identical: $font-size-default == $font-size-medium and
-    $medium-small-and-tiny-identical and $small-and-tiny-identical;
-  line-height: $line-height;
-  @include font-size($font-size-default);
-
-  @if $all-identical != true {
-    @if $medium-small-and-tiny-identical != true {
-      @include media.on-medium {
-        @include font-size($font-size-medium);
-      }
-
-      @if $small-and-tiny-identical != true {
-        @include media.on-small {
-          @include font-size($font-size-small);
-        }
-
-        @include media.on-tiny {
-          @include font-size($font-size-tiny);
-        }
-      } @else {
-        @include media.on-mobile {
-          @include font-size($font-size-small);
-        }
-      }
-    } @else {
-      @include media.on-smaller-than-large {
-        @include font-size($font-size-medium);
-      }
-    }
-  }
 }

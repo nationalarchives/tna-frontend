@@ -35,7 +35,7 @@
     border-radius: var(--border-radius-none);
 
     cursor: pointer;
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     &:hover {
       @include typography.interacted-text-decoration;
@@ -80,7 +80,7 @@
     border-radius: var(--border-radius-none);
 
     cursor: pointer;
-    @include typography.font-size(18);
+    @include typography.main-font-size;
     @include typography.main-font(true);
 
     * {

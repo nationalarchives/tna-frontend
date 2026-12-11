@@ -33,7 +33,7 @@
 
     @include borders.rounded-border;
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     @include colour.colour-border("keyline", 1px);
 

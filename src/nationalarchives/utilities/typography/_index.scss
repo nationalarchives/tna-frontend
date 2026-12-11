@@ -1,6 +1,6 @@
 @use "sass:math";
 @use "sass:selector";
-@use "../../lib/functions";
+
 @use "../../variables/typography" as typographyVars;
 @use "../../tools/borders";
 @use "../../tools/colour";
@@ -32,10 +32,7 @@
 
 .tna-template__body {
   color: inherit;
-  font-size: functions.responsive-font-size(
-    typographyVars.$body-font-size-smallest,
-    typographyVars.$body-font-size-largest
-  );
+  @include typography.main-font-size;
   line-height: typographyVars.$body-line-height;
 }
 
@@ -76,7 +73,7 @@ a {
 }
 
 small {
-  font-size: 0.85em;
+  @include typography.small-font-size;
 }
 
 %chip {
@@ -256,7 +253,7 @@ small {
   @extend %heading;
 
   @include typography.heading-font;
-  font-size: functions.responsive-font-size(
+  @include typography.font-size-responsive(
     typographyVars.$heading-xl-font-size-smallest,
     typographyVars.$heading-xl-font-size-largest
   );
@@ -267,7 +264,7 @@ small {
   @extend %heading;
 
   @include typography.heading-font;
-  font-size: functions.responsive-font-size(
+  @include typography.font-size-responsive(
     typographyVars.$heading-l-font-size-smallest,
     typographyVars.$heading-l-font-size-largest
   );
@@ -290,7 +287,7 @@ small {
   @extend %heading;
 
   @include typography.main-font-weight-bold;
-  font-size: functions.responsive-font-size(
+  @include typography.font-size-responsive(
     typographyVars.$heading-m-font-size-smallest,
     typographyVars.$heading-m-font-size-largest
   );
@@ -301,7 +298,7 @@ small {
   @extend %heading;
 
   @include typography.main-font-weight-bold;
-  font-size: functions.responsive-font-size(
+  @include typography.font-size-responsive(
     typographyVars.$heading-s-font-size-smallest,
     typographyVars.$heading-s-font-size-largest
   );
@@ -454,7 +451,7 @@ small {
   &__attribution {
     margin-block-start: spacing.space(1);
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     &::before {
       content: "\2014" " ";

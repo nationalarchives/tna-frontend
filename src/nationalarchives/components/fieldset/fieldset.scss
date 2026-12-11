@@ -51,7 +51,7 @@
   &--small-hint &__hint {
     margin-block: spacing.space(0.125) 0;
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
     color: var(--font-light);
   }
 }

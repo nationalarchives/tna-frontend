@@ -32,7 +32,7 @@
 
       line-height: 1.5;
 
-      @include typography.font-size(16);
+      @include typography.small-font-size;
 
       @include colour.blue-accent;
       @include colour.accent-light;
@@ -76,7 +76,7 @@
   &__meta {
     margin-block-start: spacing.space(1);
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
   }
 
   &__social {
@@ -95,7 +95,7 @@
         align-items: center;
         gap: spacing.space(0.5);
 
-        @include typography.font-size(16);
+        @include typography.small-font-size;
         line-height: 1.25;
         text-decoration: none;
 
@@ -121,7 +121,7 @@
     margin-block-start: spacing.space(2);
     padding: spacing.space(1);
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     background-color: rgb(255 255 255 / 14%);
 
@@ -141,7 +141,7 @@
       &-item {
         padding-block: spacing.space(0.375) spacing.space(0.375);
 
-        @include typography.font-size(16);
+        @include typography.small-font-size;
 
         @include colour.colour-border("keyline", 1px, solid, block-end);
 
@@ -161,7 +161,7 @@
   &__legal {
     padding-block-start: spacing.space(3);
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     &-items {
       margin-block-end: 0;
@@ -192,7 +192,7 @@
   }
 
   &__licence {
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     &.tna-container {
       align-items: center;

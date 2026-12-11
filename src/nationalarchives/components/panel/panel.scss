@@ -17,18 +17,6 @@
   &__content {
     margin-block-start: spacing.space(1);
 
-    @include typography.font-size(22);
-
-    p + p {
-      margin-block-start: spacing.space(0.5);
-    }
-  }
-
-  @include media.on-mobile {
-    padding: spacing.space(1);
-
-    &__content {
-      @include typography.font-size(18);
-    }
+    @include typography.font-size-responsive(1.125rem, 1.375rem);
   }
 }

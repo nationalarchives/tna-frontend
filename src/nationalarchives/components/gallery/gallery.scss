@@ -60,7 +60,7 @@
     text-align: center;
 
     @include typography.main-font-weight-bold;
-    @include typography.font-size(16);
+    @include typography.small-font-size;
   }
 
   &__item-figure {

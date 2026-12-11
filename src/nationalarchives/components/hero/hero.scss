@@ -139,7 +139,7 @@ $over-overflow: $shift-overflow !default;
 
     @include colour.contrast;
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     p + p {
       margin-block-start: spacing.space(0.5);

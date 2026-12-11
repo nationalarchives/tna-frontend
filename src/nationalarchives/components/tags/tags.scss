@@ -16,7 +16,7 @@
   &--small {
     gap: spacing.space(0.5);
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
   }
 
   &--stacked {

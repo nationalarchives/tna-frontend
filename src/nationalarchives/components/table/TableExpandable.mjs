@@ -2,7 +2,6 @@ export class TableExpandable {
   constructor($module) {
     this.$module = $module;
     this.$table = this.$module?.querySelector("table");
-    this.tableId = this.$table?.id;
     this.$header = this.$module?.querySelector("thead");
     this.$body = this.$module?.querySelector("tbody");
     /* eslint-disable-next-line no-magic-numbers */
@@ -24,10 +23,11 @@ export class TableExpandable {
 
     if (
       !this.$module ||
-      !this.tableId ||
       !this.$toggleButtonText ||
       !this.columns ||
       !this.initialRows ||
+      /* eslint-disable-next-line no-magic-numbers */
+      this.totalBodyRows < 2 ||
       this.initialRows >= this.totalBodyRows
     ) {
       return;
@@ -92,18 +92,25 @@ export class TableExpandable {
   }
 
   focusOnTableWrapper() {
-    // TODO
-    // if (!this.$module.hasAttribute("tabindex") || this.$module.getAttribute("tabindex") === "-1") {
-    //   const previousTabindex = this.$module.getAttribute("tabindex");
-    //   this.$module.setAttribute("tabindex", "0");
-    //   this.$module.addEventListener("blur", () => {
-    //     if (previousTabindex !== null) {
-    //       this.$module.setAttribute("tabindex", previousTabindex);
-    //     } else {
-    //       this.$module.removeAttribute("tabindex");
-    //     }
-    //   }, { once: true });
-    // }
+    if (
+      !this.$module.hasAttribute("tabindex") ||
+      /* eslint-disable-next-line no-magic-numbers */
+      parseInt(this.$module.getAttribute("tabindex"), 10) < 0
+    ) {
+      const previousTabindex = this.$module.getAttribute("tabindex");
+      this.$module.setAttribute("tabindex", "0");
+      this.$module.addEventListener(
+        "blur",
+        () => {
+          if (previousTabindex === null) {
+            this.$module.removeAttribute("tabindex");
+          } else {
+            this.$module.setAttribute("tabindex", previousTabindex);
+          }
+        },
+        { once: true },
+      );
+    }
     this.$module.focus();
   }
 }

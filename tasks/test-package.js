@@ -131,6 +131,7 @@ const checkExists = [
   ...componentFiles("select"),
   ...componentFiles("sidebar", "Sidebar"),
   ...componentFiles("skip-links", "SkipLinks"),
+  ...componentFiles("table", "Table"),
   ...componentFiles("tabs", "Tabs"),
   ...componentFiles("tags"),
   ...componentFiles("text-input", "TextInputPassword"),
@@ -175,7 +176,6 @@ const checkExists = [
   "nationalarchives/utilities/logo/_index.scss",
   "nationalarchives/utilities/overrides/_index.scss",
   "nationalarchives/utilities/reset/_index.scss",
-  "nationalarchives/utilities/tables/_index.scss",
   "nationalarchives/utilities/typography/_index.scss",
   // Variables
   "nationalarchives/variables/_a11y.scss",

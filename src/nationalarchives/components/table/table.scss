@@ -66,7 +66,7 @@ $table-overflow-shadow-colour-hidden: rgb(0 0 0 / 0%);
 
     caption-side: top;
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
   }
 
   &__head {
@@ -174,7 +174,7 @@ $table-overflow-shadow-colour-hidden: rgb(0 0 0 / 0%);
   &__toggle-text {
     display: inline-block;
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
   }
 
   &__toggle-button {

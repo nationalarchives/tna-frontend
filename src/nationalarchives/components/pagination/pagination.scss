@@ -53,7 +53,7 @@
         display: block;
 
         line-height: 1.25;
-        @include typography.font-size(16);
+        @include typography.small-font-size;
       }
 
       &:has(&-description) {

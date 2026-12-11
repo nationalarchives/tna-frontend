@@ -16,7 +16,7 @@
 
       line-height: 1;
 
-      @include typography.font-size(16);
+      @include typography.small-font-size;
     }
 
     &-input {

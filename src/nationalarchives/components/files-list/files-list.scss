@@ -50,6 +50,7 @@
     grid-row: 1;
   }
 
+  // TODO: Allow support for SVG icons
   &__item-icon {
     margin: spacing.space(0.5) 0;
 
@@ -68,9 +69,7 @@
   }
 
   &__item-description {
-    margin-block-start: 0;
-
-    @include typography.font-size(16);
+    @include typography.small-font-size;
   }
 
   &--full-click {

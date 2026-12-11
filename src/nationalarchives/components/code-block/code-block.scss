@@ -12,7 +12,7 @@ $code-block-top-bar-height: spacing.space(2);
 
   position: relative;
 
-  @include typography.font-size(16);
+  @include typography.small-font-size;
   line-height: 1.5;
 
   @include colour.colour-border("keyline", 1px);

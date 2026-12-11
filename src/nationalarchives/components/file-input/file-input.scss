@@ -54,7 +54,7 @@
   }
 
   &__droppable-buttons {
-    @include typography.font-size(14);
+    @include typography.small-font-size;
     line-height: 1.5rem;
 
     @include media.on-tiny {

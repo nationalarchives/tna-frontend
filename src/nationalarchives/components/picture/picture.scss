@@ -58,7 +58,7 @@
     margin: 0 spacing.space(1);
     padding: spacing.space(1);
 
-    @include typography.font-size(16);
+    @include typography.small-font-size;
 
     @include colour.colour-border("keyline", 1px, solid, block-end);
   }
@@ -96,8 +96,6 @@
 
     &__caption {
       margin-inline: 0;
-
-      @include typography.font-size(14);
     }
   }
 

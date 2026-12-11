@@ -106,7 +106,7 @@
     &-hint {
       display: block;
 
-      @include typography.font-size(16);
+      @include typography.small-font-size;
       color: var(--font-light);
       line-height: 1.25;
     }

@@ -84,6 +84,6 @@
 
   &__item-subtitle {
     color: var(--font-light);
-    @include typography.font-size(16);
+    @include typography.small-font-size;
   }
 }

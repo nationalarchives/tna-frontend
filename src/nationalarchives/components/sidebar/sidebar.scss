@@ -8,7 +8,7 @@
 .tna-sidebar {
   inline-size: 100%;
 
-  @include typography.font-size(16);
+  @include typography.small-font-size;
 
   &__heading {
   }

@@ -8,7 +8,7 @@
 
   padding-block: spacing.space(0.5) spacing.space(0.5);
 
-  @include typography.font-size(16);
+  @include typography.small-font-size;
 
   .tna-container {
     align-items: center;

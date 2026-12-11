@@ -31,7 +31,7 @@ runs:
       run: npx wait-on http://127.0.0.1:6006
       shell: bash
     - name: Run unit and Storybook tests
-      run: npm run test:unit -- --reporter=default --reporter=json --outputFile.json=unit-test-results.json
+      run: npm run test:vitest -- --reporter=default --reporter=json --outputFile.json=unit-test-results.json
       shell: bash
     - name: Add test results and coverage to workflow summary
       if: always()

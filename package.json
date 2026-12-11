@@ -11,10 +11,10 @@
     "compile:scripts": "node tasks/compile-scripts.mjs",
     "lint:check": "prettier --check '{src,.storybook,tasks,test,.}/**/*.{js,mjs,scss,json,html,md,mdx}' && stylelint 'src/**/*.scss' && eslint 'src/**/*.{js,mjs}'",
     "lint:fix": "prettier --write --list-different '{src,.storybook,tasks,test,.}/**/*.{js,mjs,scss,json,html,md,mdx}' && stylelint --fix 'src/**/*.scss' && eslint --fix 'src/**/*.{js,mjs}'",
-    "test": "npm run lint:check && npm run test:statichtml && npm run test:fixtures && npm run test:unit && npm run build:package && npm run test:package",
+    "test": "npm run lint:check && npm run test:statichtml && npm run test:fixtures && npm run test:vitest && npm run build:package && npm run test:package",
     "test:fixtures": "node tasks/test-fixtures.js",
     "test:statichtml": "node tasks/generate-fixture-html.js && html-validate fixtures-html",
-    "test:unit": "vitest run",
+    "test:vitest": "vitest run",
     "test:package": "node tasks/test-package.js",
     "update:fixtures": "node tasks/update-fixtures.js"
   },

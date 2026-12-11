@@ -144,6 +144,7 @@ describe("component fallback and edge paths", () => {
     expect(
       summary.getAssociatedLegendOrLabel(document.querySelector("#text-field")),
     ).toBe(document.querySelector('label[for="text-field"]'));
+    expect(summary.focusTarget(document.createElement("button"))).toBe(false);
     expect(summary.focusTarget(document.querySelector('a[href="/page"]'))).toBe(
       false,
     );

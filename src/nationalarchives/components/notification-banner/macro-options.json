@@ -1,0 +1,41 @@
+[
+  {
+    "name": "heading",
+    "type": "string",
+    "required": false,
+    "description": "The notification heading.",
+    "default": "Notification"
+  },
+  {
+    "name": "headingLevel",
+    "type": "number",
+    "required": false,
+    "description": "The heading level, from 1 to 6.",
+    "default": 2
+  },
+  {
+    "name": "text",
+    "type": "string",
+    "required": true,
+    "description": "The notification text."
+  },
+  {
+    "name": "colour",
+    "type": "string",
+    "required": false,
+    "description": "The banner border colour: green, red or yellow.",
+    "default": "green"
+  },
+  {
+    "name": "classes",
+    "type": "string",
+    "required": false,
+    "description": "Classes to add to the notification banner."
+  },
+  {
+    "name": "attributes",
+    "type": "object",
+    "required": false,
+    "description": "HTML attributes to add to the notification banner."
+  }
+]

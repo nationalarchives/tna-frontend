@@ -1,0 +1,28 @@
+@use "../../tools/colour";
+@use "../../tools/spacing";
+@use "../../tools/typography";
+
+.tna-notification-banner {
+  padding: spacing.space(1);
+
+  @include colour.thick-keyline-brand("", "forest");
+  border-radius: 5px;
+
+  &--red {
+    @include colour.thick-keyline-error;
+  }
+
+  &--yellow {
+    @include colour.thick-keyline-brand("", "yellow");
+  }
+
+  &__heading {
+    @include typography.font-size(18);
+    @include typography.main-font-weight-bold;
+    text-decoration: underline;
+  }
+
+  &__text {
+    margin-top: spacing.space(0.5);
+  }
+}

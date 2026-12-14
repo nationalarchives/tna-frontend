@@ -10,6 +10,7 @@ import { Footer } from "./components/footer/footer.mjs";
 import { Gallery } from "./components/gallery/gallery.mjs";
 import { GlobalHeader } from "./components/global-header/global-header.mjs";
 import { Header } from "./components/header/header.mjs";
+import { NotificationBanner } from "./components/notification-banner/notification-banner.mjs";
 import { Picture } from "./components/picture/picture.mjs";
 import { Sidebar } from "./components/sidebar/sidebar.mjs";
 import { SkipLink } from "./components/skip-link/skip-link.mjs";
@@ -137,6 +138,13 @@ const initAll = (options = {}) => {
   if ($header) {
     new Header($header);
   }
+
+  const $notificationBanners = $scope.querySelectorAll(
+    '[data-module="tna-notification-banner"]',
+  );
+  $notificationBanners.forEach(($notificationBanner) => {
+    new NotificationBanner($notificationBanner);
+  });
 
   const $pictures = $scope.querySelectorAll('[data-module="tna-picture"]');
   $pictures.forEach(($picture) => {

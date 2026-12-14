@@ -1,5 +1,11 @@
 [
   {
+    "name": "id",
+    "type": "string",
+    "required": false,
+    "description": "The ID of the notification banner."
+  },
+  {
     "name": "heading",
     "type": "string",
     "required": false,
@@ -20,11 +26,38 @@
     "description": "The notification text."
   },
   {
-    "name": "colour",
+    "name": "level",
     "type": "string",
     "required": false,
-    "description": "The banner border colour: green, red or yellow.",
-    "default": "green"
+    "description": "The banner level: low, medium, high. If not specified, no level is set, a plain border is used."
+  },
+  {
+    "name": "dismiss",
+    "type": "object",
+    "required": false,
+    "description": "Options for dismissing the notification.",
+    "params": [
+      {
+        "name": "notificationId",
+        "type": "string",
+        "required": true,
+        "description": "A unique identifier for the notification, stored in a cookie to track dismissal."
+      },
+      {
+        "name": "cookieName",
+        "type": "string",
+        "required": false,
+        "description": "The name of the cookie used to store the dismissal state.",
+        "default": "dismissed_notifications"
+      },
+      {
+        "name": "buttonText",
+        "type": "string",
+        "required": false,
+        "description": "The text for the dismissal button.",
+        "default": "Dismiss notification"
+      }
+    ]
   },
   {
     "name": "classes",

@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased](https://github.com/nationalarchives/tna-frontend/compare/v1.7.0...HEAD)
 
 ### Added
+
+- Added notification banner component
+
 ### Changed
 ### Deprecated
 ### Removed

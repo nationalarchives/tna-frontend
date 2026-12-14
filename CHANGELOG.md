@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Deprecated
 ### Removed
 ### Fixed
+
+- Fixed lazy loaded picture elements not rendering at their correct sizes before loading
+
 ### Security
 
 ## [1.7.0](https://github.com/nationalarchives/tna-frontend/compare/v1.6.3...v1.7.0) - 2026-11-20

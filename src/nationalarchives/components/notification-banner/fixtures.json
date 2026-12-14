@@ -1,0 +1,37 @@
+{
+  "component": "notification-banner",
+  "fixtures": [
+    {
+      "name": "default",
+      "options": {
+        "text": "Your changes have been saved."
+      },
+      "html": "<div class=\"tna-notification-banner tna-notification-banner--green\"><h2 class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></div>"
+    },
+    {
+      "name": "green border",
+      "options": {
+        "text": "Your changes have been saved.",
+        "colour": "green"
+      },
+      "html": "<div class=\"tna-notification-banner tna-notification-banner--green\"><h2 class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></div>"
+    },
+    {
+      "name": "red border",
+      "options": {
+        "text": "There was a problem saving your changes.",
+        "colour": "red"
+      },
+      "html": "<div class=\"tna-notification-banner tna-notification-banner--red\"><h2 class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">There was a problem saving your changes.</p></div>"
+    },
+    {
+      "name": "custom heading and level",
+      "options": {
+        "heading": "Update",
+        "headingLevel": 3,
+        "text": "Your changes have been saved."
+      },
+      "html": "<div class=\"tna-notification-banner tna-notification-banner--green\"><h3 class=\"tna-notification-banner__heading\">Update</h3><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></div>"
+    }
+  ]
+}

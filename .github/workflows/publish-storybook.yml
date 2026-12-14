@@ -16,6 +16,7 @@ on:
       - 'webpack.config.js'
     tags-ignore:
       - '**'
+  workflow_dispatch:
 
 permissions:
   contents: read

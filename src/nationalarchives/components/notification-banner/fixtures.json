@@ -47,7 +47,7 @@
           "buttonText": "Dismiss this notification"
         }
       },
-      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-5-heading\" data-module=\"tna-notification-banner\" data-cookie-name=\"no_show_notifications\"><h2 id=\"notification-5-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">There was a problem saving your changes.</p><div class=\"tna-button-group tna-!--no-margin-top\"><button class=\"tna-button tna-notification-banner__dismiss tna-!--margin-top-xs tna-!--no-margin-top-large tna-!--no-margin-top-medium tna-button--small tna-button--plain\" type=\"button\" hidden value=\"5\">Dismiss this notification</button></div></section>"
+      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-5-heading\" data-module=\"tna-notification-banner\" data-cookie-name=\"no_show_notifications\"><h2 id=\"notification-5-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">There was a problem saving your changes.</p><div class=\"tna-button-group tna-!--no-margin-top\"><button class=\"tna-button tna-notification-banner__dismiss tna-!--margin-top-xs tna-!--no-margin-top-large tna-!--no-margin-top-medium tna-button--small tna-button--plain\" type=\"button\" hidden value=\"5\"><span class=\"tna-button__text\">Dismiss this notification</span></button></div></section>"
     },
     {
       "name": "with classes",

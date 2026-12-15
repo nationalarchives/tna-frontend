@@ -9,7 +9,13 @@
   {%- for attribute, value in params.attributes %} {{ attribute }}{% if value !== '' %}="{{ value }}"{% endif %}{% endfor -%}
 >
   <h{{ params.headingLevel or 2 }} id="{{ params.id }}-heading" class="tna-notification-banner__heading">{{ params.heading or 'Notification' }}</h{{ params.headingLevel or 2 }}>
+  {%- if caller %}
+  <div class="tna-notification-banner__text">{{ caller() }}</div>
+  {%- elif params.html %}
+  <div class="tna-notification-banner__text">{{ params.html | safe }}</div>
+  {%- else %}
   <p class="tna-notification-banner__text">{{ params.text }}</p>
+  {%- endif %}
   {%- if params.dismiss.notificationId %}
   <div class="tna-button-group tna-!--no-margin-top">
     {{ tnaButton({

@@ -14,6 +14,7 @@ export default {
       heading: { control: "text" },
       headingLevel: { control: { type: "number", min: 1, max: 6 } },
       text: { control: "text" },
+      html: { control: "text" },
       level: {
         control: "inline-radio",
         options: ["[none]", "low", "medium", "high"],

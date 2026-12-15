@@ -38,7 +38,7 @@
     {
       "name": "dismissible",
       "options": {
-        "id": "notification-5",
+        "id": "notification-6",
         "text": "There was a problem saving your changes.",
         "dismiss": {
           "notificationId": "5",
@@ -51,23 +51,23 @@
     {
       "name": "with classes",
       "options": {
-        "id": "notification-6",
+        "id": "notification-7",
         "text": "Your changes have been saved.",
         "classes": "custom-class"
       },
-      "html": "<section class=\"tna-notification-banner custom-class\" aria-labelledby=\"notification-6-heading\"><h2 id=\"notification-6-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+      "html": "<section class=\"tna-notification-banner custom-class\" aria-labelledby=\"notification-7-heading\"><h2 id=\"notification-7-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
     },
     {
       "name": "with attributes",
       "options": {
-        "id": "notification-7",
+        "id": "notification-8",
         "text": "Your changes have been saved.",
         "attributes": {
           "data-fixturetest-a": "pass",
           "data-fixturetest2": ""
         }
       },
-      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-7-heading\" data-fixturetest-a=\"pass\" data-fixturetest2><h2 id=\"notification-7-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-8-heading\" data-fixturetest-a=\"pass\" data-fixturetest2><h2 id=\"notification-8-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
     }
   ]
 }

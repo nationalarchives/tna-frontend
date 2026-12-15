@@ -22,8 +22,14 @@
   {
     "name": "text",
     "type": "string",
-    "required": true,
-    "description": "The notification text."
+    "required": false,
+    "description": "The notification text. Required if `html` is not provided."
+  },
+  {
+    "name": "html",
+    "type": "string",
+    "required": false,
+    "description": "The HTML for the notification. Takes precedence over `text` when non-empty. An alternative is to use the `caller` function to include content from a block. Required if `text` is not provided."
   },
   {
     "name": "html",

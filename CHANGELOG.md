@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/nationalarchives/tna-frontend/compare/v1.8.0...HEAD)
+## [Unreleased](https://github.com/nationalarchives/tna-frontend/compare/v1.8.1...HEAD)
 
 ### Added
 ### Changed
@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 ### Fixed
 ### Security
+
+## [1.8.1](https://github.com/nationalarchives/tna-frontend/compare/v1.8.0...v1.8.1) - 2026-12-15
+
+### Fixed
+
+- Fixed lazy loaded picture elements not rendering at their correct sizes before loading
 
 ## [1.8.0](https://github.com/nationalarchives/tna-frontend/compare/v1.7.0...v1.8.0) - 2026-12-14
 

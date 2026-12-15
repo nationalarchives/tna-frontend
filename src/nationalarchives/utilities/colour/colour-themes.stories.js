@@ -154,7 +154,7 @@ const Template = ({ theme, accent, direction }) => {
         <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny">
           ${renderInlineString(NotificationBanner, {
             params: {
-              text: "This is a notification banner"
+              text: "This is a notification banner",
             },
           })}
         </div>

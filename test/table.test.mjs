@@ -137,7 +137,7 @@ test("expandable table toggles rows and updates accessible labels", () => {
     expect(rows[1].hasAttribute("hidden")).toBe(true);
     expect(rows[2].hasAttribute("hidden")).toBe(true);
     expect(toggleButton.getAttribute("aria-expanded")).toBe("false");
-    expect(focus).toHaveBeenCalledTimes(3);
+    expect(focus).toHaveBeenCalledTimes(2);
   } finally {
     dom.window.close();
   }

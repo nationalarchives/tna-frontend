@@ -104,7 +104,7 @@ test("expandable table toggles rows and updates accessible labels", () => {
     const toggleText = module.querySelector(".tna-table__toggle-text");
     const rows = module.querySelectorAll("tbody tr");
 
-    new TableExpandable(module);
+    const expandable = new TableExpandable(module);
 
     expect(rows[0].hasAttribute("hidden")).toBe(false);
     expect(rows[1].hasAttribute("hidden")).toBe(true);
@@ -137,6 +137,11 @@ test("expandable table toggles rows and updates accessible labels", () => {
     expect(rows[1].hasAttribute("hidden")).toBe(true);
     expect(rows[2].hasAttribute("hidden")).toBe(true);
     expect(toggleButton.getAttribute("aria-expanded")).toBe("false");
+    expect(focus).toHaveBeenCalledTimes(2);
+
+    expandable.show(false);
+    expect(rows[1].hasAttribute("hidden")).toBe(false);
+    expect(rows[2].hasAttribute("hidden")).toBe(false);
     expect(focus).toHaveBeenCalledTimes(2);
   } finally {
     dom.window.close();

@@ -50,10 +50,10 @@ export class TableExpandable {
 
     this.$toggleRow.removeAttribute("hidden");
 
-    this.hide();
+    this.hide(false);
   }
 
-  hide() {
+  hide(focus = true) {
     const $rows = this.$body?.querySelectorAll("tr");
     $rows?.forEach(($row, index) => {
       if (
@@ -71,10 +71,12 @@ export class TableExpandable {
       `Show all rows in this table`,
     );
     this.$toggleButtonText.textContent = "Show all rows";
-    this.focusOnTableWrapper();
+    if (focus) {
+      this.focusOnTableWrapper();
+    }
   }
 
-  show() {
+  show(focus = true) {
     const $rows = this.$body?.querySelectorAll("tr");
     $rows?.forEach(($row, index) => {
       if (index >= this.initialRows) {
@@ -88,7 +90,9 @@ export class TableExpandable {
       `Show the first ${this.initialRows} rows in this table`,
     );
     this.$toggleButtonText.textContent = `Show first ${this.initialRows} rows`;
-    this.focusOnTableWrapper();
+    if (focus) {
+      this.focusOnTableWrapper();
+    }
   }
 
   focusOnTableWrapper() {

@@ -10,6 +10,7 @@ import Gallery from "../../components/gallery/template.njk?raw";
 import GlobalHeader from "../../components/global-header/template.njk?raw";
 import Hero from "../../components/hero/template.njk?raw";
 import IndexGrid from "../../components/index-grid/template.njk?raw";
+import NotificationBanner from "../../components/notification-banner/template.njk?raw";
 import Pagination from "../../components/pagination/template.njk?raw";
 import PhaseBanner from "../../components/phase-banner/template.njk?raw";
 import Picture from "../../components/picture/template.njk?raw";
@@ -149,6 +150,15 @@ const Template = ({ theme, accent, direction }) => {
       })}
     </div>
     <main class="tna-main" id="main-content">
+      <div class="tna-container tna-!--padding-block-start-s tna-!--padding-block-end-m">
+        <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny">
+          ${renderInlineString(NotificationBanner, {
+            params: {
+              text: "This is a notification banner"
+            },
+          })}
+        </div>
+      </div>
       ${
         renderInlineString(Hero, {
           params: {

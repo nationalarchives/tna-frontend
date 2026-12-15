@@ -48,7 +48,8 @@ LIGHT THEME
 =========================================
 */
 $colour-palette-light: (
-  "background": #f4f4f4,
+  "page-background": #f4f4f4,
+  "background": var(--page-background),
   "background-tint": var(--brand-light-grey),
   "font-base": #343338,
   "font-dark": var(--brand-black),
@@ -121,7 +122,7 @@ DARK THEME
 =========================================
 */
 $colour-palette-dark: (
-  "background": #212223,
+  "page-background": #212223,
   "background-tint": #323334,
   "font-base": brand-colour("white", 0.95),
   "font-dark": var(--brand-white),
@@ -155,7 +156,7 @@ HIGH_CONTRAST THEME - LIGHT
 $colour-palette-high-contrast-light: map.merge(
   $colour-palette-light,
   (
-    "background": var(--brand-white),
+    "page-background": var(--brand-white),
     "background-tint": #ddd,
     "font-base": var(--brand-black),
     "font-light": var(--brand-black),
@@ -184,7 +185,7 @@ HIGH_CONTRAST THEME - DARK
 $colour-palette-high-contrast-dark: map.merge(
   $colour-palette-dark,
   (
-    "background": #111,
+    "page-background": #111,
     "font-base": var(--brand-white),
     "font-light": var(--brand-white),
     "icon-light": brand-colour("white", 0.8),

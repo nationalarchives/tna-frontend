@@ -43,12 +43,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Refactored skip link component to add support for multiple skip links and improved accessibility, renamed from `skip-link` to `skip-links` in templates, scripts and styles
 - Migrated from Webpack to Vite for the build process
 - Table components observe container widths with `ResizeObserver` to handle responsive layouts more effectively
+- Notification banner component now supports `html` and a `caller()` function
 
 ### Deprecated
 
-- Remove separate Internet Explorer stylesheet (`ie.scss`)
-- Remove support for `relative-font-size` SCSS mixins
+- Removed separate Internet Explorer stylesheet (`ie.scss`)
+- Removed support for `relative-font-size` SCSS mixins
 - Removed `checkTableForScroll` utility function - this is now handled by the table component
+- Removed support for `level` in notification banner component
 
 ### Removed
 

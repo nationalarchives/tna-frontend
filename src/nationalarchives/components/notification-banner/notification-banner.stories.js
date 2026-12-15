@@ -1,11 +1,10 @@
 import Cookies from "@nationalarchives/cookies/src/index.js";
-import nunjucks from "nunjucks";
 import { expect, userEvent, within } from "storybook/test";
+
+import { renderString } from "../../../../.storybook/nunjucks.js";
 
 import macroOptions from "./macro-options.json";
 import Template from "./template.njk?raw";
-
-nunjucks.configure(import.meta.env.PROD ? "" : "src");
 
 export default {
   title: "Components/Notification banner",
@@ -14,10 +13,7 @@ export default {
       heading: { control: "text" },
       headingLevel: { control: { type: "number", min: 1, max: 6 } },
       text: { control: "text" },
-      level: {
-        control: "inline-radio",
-        options: ["[none]", "low", "medium", "high"],
-      },
+      html: { control: "text" },
       dismiss: { control: "object" },
       classes: { control: "text" },
       attributes: { control: "object" },
@@ -39,15 +35,14 @@ export default {
       },
     ]),
   ),
-  render: (params) => nunjucks.renderString(Template, { params }),
+  render: (params) => renderString(Template, { params }, { padded: true }),
 };
 
 export const Standard = {
   args: {
     id: "notification-1",
-    heading: "Notification",
-    headingLevel: 2,
-    text: "Your changes have been saved.",
+    heading: "Visitor notice",
+    html: '<p>On Thursday 17 December we expect our <a href="https://www.nationalarchives.gov.uk/news/industrial-action-on-17-december/">services to be affected by industrial action</a>. This will include an early closure of the building at 17:00. We apologise for any inconvenience caused.</p>',
   },
 };
 
@@ -57,8 +52,6 @@ export const Dismissible = {
   },
   args: {
     id: "notification-2",
-    heading: "Notification",
-    headingLevel: 2,
     text: "Your changes have been saved.",
     dismiss: {
       notificationId: "1",
@@ -113,8 +106,6 @@ export const Dismissed = {
   },
   args: {
     id: "notification-3",
-    heading: "Notification",
-    headingLevel: 2,
     text: "Your changes have been saved.",
     dismiss: {
       notificationId: "2",

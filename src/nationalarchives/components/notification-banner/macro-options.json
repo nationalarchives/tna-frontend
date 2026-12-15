@@ -26,10 +26,10 @@
     "description": "The notification text."
   },
   {
-    "name": "level",
+    "name": "html",
     "type": "string",
     "required": false,
-    "description": "The banner level: low, medium, high. If not specified, no level is set, a plain border is used."
+    "description": "The HTML for the notification. Takes precedence over `text` when non-empty. An alternative is to use the `caller` function to include content from a block."
   },
   {
     "name": "dismiss",

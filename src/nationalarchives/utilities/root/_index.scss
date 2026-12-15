@@ -1,4 +1,4 @@
-@use "../../variables/borders" as borderVars;
+@use "../../variables/borders" as bordersVars;
 @use "../../variables/forms" as formVars;
 @use "../../variables/grid" as gridVars;
 @use "../../variables/media" as mediaVars;
@@ -17,7 +17,7 @@
     5vw,
     #{gridVars.$gutter-width}rem
   );
-  --border-radius: #{borderVars.$rounded-border-radius};
+  --border-radius: #{bordersVars.$rounded-border-radius};
   --border-radius-none: 0.1px;
   --input-border-width: #{formVars.$form-field-border-width};
 

@@ -5,6 +5,7 @@ import { DateInputProgressive } from "../src/nationalarchives/components/date-in
 import { ErrorSummary } from "../src/nationalarchives/components/error-summary/error-summary.mjs";
 import { FileInputDroppable } from "../src/nationalarchives/components/file-input/file-input.mjs";
 import { Footer } from "../src/nationalarchives/components/footer/footer.mjs";
+import { NotificationBanner } from "../src/nationalarchives/components/notification-banner/notification-banner.mjs";
 import { SkipLinks } from "../src/nationalarchives/components/skip-links/skip-links.mjs";
 import { Tabs } from "../src/nationalarchives/components/tabs/tabs.mjs";
 import TextAreaCharacterCount from "../src/nationalarchives/components/textarea/TextAreaCharacterCount.mjs";
@@ -250,6 +251,86 @@ describe("component fallback and edge paths", () => {
     picker.onChange();
     expect(picker.$pseudoSelectFileText.textContent).toBe("No files selected");
     picker.showDropTarget({ dataTransfer: { types: [], items: [] } }, false);
+  });
+
+  test("notification banner handles missing modules, preferences, and dismissals", () => {
+    new NotificationBanner();
+
+    document.body.innerHTML =
+      '<div><button class="tna-notification-banner__dismiss"></button></div>';
+    new NotificationBanner(document.querySelector("div"));
+
+    document.cookie = `cookie_preferences=${encodeURIComponent(
+      JSON.stringify({
+        usage: false,
+        settings: true,
+        marketing: false,
+        essential: true,
+      }),
+    )}`;
+
+    document.body.innerHTML = `
+      <div data-cookie-name="custom_dismissals">
+        <button class="tna-notification-banner__dismiss" value="notice" hidden></button>
+      </div>
+    `;
+    let module = document.querySelector("div");
+    document.cookie = `custom_dismissals=${encodeURIComponent(
+      JSON.stringify(["notice"]),
+    )}`;
+    let banner = new NotificationBanner(module);
+    expect(module.hidden).toBe(true);
+    expect(banner.dismissedNotifications).toEqual(["notice"]);
+
+    document.cookie = "custom_dismissals=; max-age=-1";
+    document.body.innerHTML = `
+      <div>
+        <button class="tna-notification-banner__dismiss" value="default-notice" hidden></button>
+      </div>
+    `;
+    module = document.querySelector("div");
+    banner = new NotificationBanner(module);
+    expect(banner.cookieName).toBe("dismissed_notifications");
+    expect(banner.dismissedNotifications).toEqual([]);
+    expect(module.hidden).toBe(false);
+    expect(module.querySelector("button").hidden).toBe(false);
+    module.querySelector("button").click();
+    expect(module.hidden).toBe(true);
+    expect(banner.dismissedNotifications).toEqual(["default-notice"]);
+
+    banner.dismissedNotifications = ["default-notice", "default-notice"];
+    banner.handleDismiss();
+    expect(banner.dismissedNotifications).toEqual(["default-notice"]);
+    banner.hide();
+    expect(module.hidden).toBe(true);
+
+    document.body.innerHTML = `
+      <div>
+        <button class="tna-notification-banner__dismiss" value="deferred-notice" hidden></button>
+      </div>
+    `;
+    module = document.querySelector("div");
+    document.cookie = `cookie_preferences=${encodeURIComponent(
+      JSON.stringify({
+        usage: false,
+        settings: false,
+        marketing: false,
+        essential: true,
+      }),
+    )}`;
+    banner = new NotificationBanner(module);
+    banner.cookies.events.trigger("changePreference", { settings: false });
+    expect(module.hidden).toBe(false);
+
+    document.body.innerHTML = `
+      <div>
+        <button class="tna-notification-banner__dismiss" value="enabled-notice" hidden></button>
+      </div>
+    `;
+    module = document.querySelector("div");
+    banner = new NotificationBanner(module);
+    banner.cookies.events.trigger("changePreference", { settings: true });
+    expect(module.hidden).toBe(false);
   });
 
   test("footer updates theme consent and selects a stored preference", () => {

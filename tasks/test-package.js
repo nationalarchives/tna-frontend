@@ -121,6 +121,7 @@ const checkExists = [
   ...componentFiles("header", "Header"),
   ...componentFiles("hero"),
   ...componentFiles("index-grid"),
+  ...componentFiles("notification-banner", "NotificationBanner"),
   ...componentFiles("pagination"),
   ...componentFiles("panel"),
   ...componentFiles("phase-banner"),

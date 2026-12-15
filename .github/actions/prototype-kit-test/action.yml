@@ -57,6 +57,7 @@ runs:
         echo -e "{% from \"nationalarchives/components/header/macro.njk\" import tnaHeader %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/hero/macro.njk\" import tnaHero %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/index-grid/macro.njk\" import tnaIndexGrid %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
+        echo -e "{% from \"nationalarchives/components/notification-banner/macro.njk\" import tnaNotificationBanner %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/pagination/macro.njk\" import tnaPagination %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/panel/macro.njk\" import tnaPanel %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
         echo -e "{% from \"nationalarchives/components/phase-banner/macro.njk\" import tnaPhaseBanner %}\n$(cat prototype/app/views/index.html)" > prototype/app/views/index.html &&
@@ -100,6 +101,7 @@ runs:
         echo "{{ tnaHeader({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaHero({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaIndexGrid({}) }}" >> prototype/app/views/index.html &&
+        echo "{{ tnaNotificationBanner({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaPagination({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaPanel({}) }}" >> prototype/app/views/index.html &&
         echo "{{ tnaPhaseBanner({}) }}" >> prototype/app/views/index.html &&
@@ -156,6 +158,7 @@ runs:
         curl --silent http://localhost:3000 | grep 'class="tna-header' || (echo "Header component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-hero' || (echo "Hero component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-index-grid' || (echo "Index grid component not found" && exit 1)
+        curl --silent http://localhost:3000 | grep 'class="tna-notification-banner' || (echo "Notification banner component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-pagination' || (echo "Pagination component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-panel' || (echo "Panel component not found" && exit 1)
         curl --silent http://localhost:3000 | grep 'class="tna-phase-banner' || (echo "Phase banner component not found" && exit 1)

@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/nationalarchives/tna-frontend/compare/v1.7.0...HEAD)
+## [Unreleased](https://github.com/nationalarchives/tna-frontend/compare/v1.8.0...HEAD)
 
 ### Added
 
@@ -62,11 +62,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed lazy loaded picture elements not rendering at their correct sizes before loading
 - Improved close button visibility on hero details for forced-colors mode
 - Improved robustness of clicking on theme selector buttons in footer component
 
 ### Security
+
+## [1.8.0](https://github.com/nationalarchives/tna-frontend/compare/v1.7.0...v1.8.0) - 2026-12-14
+
+### Added
+
+- Added notification banner component
+
+### Fixed
+
+- Fixed lazy loaded picture elements not rendering at their correct sizes before loading
 
 ## [1.7.0](https://github.com/nationalarchives/tna-frontend/compare/v1.6.3...v1.7.0) - 2026-11-20
 

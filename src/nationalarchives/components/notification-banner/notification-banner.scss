@@ -1,0 +1,62 @@
+@use "../../tools/borders";
+@use "../../tools/colour";
+@use "../../tools/media";
+@use "../../tools/spacing";
+@use "../../tools/typography";
+
+.tna-notification-banner {
+  @include spacing.space-above;
+  padding: spacing.space(0.75) spacing.space(1);
+
+  position: relative;
+
+  @include colour.thick-keyline;
+  @include borders.rounded-border;
+
+  &--high {
+    @include colour.thick-keyline-error;
+  }
+
+  &--medium {
+    @include colour.yellow-accent;
+
+    @include colour.thick-keyline-accent;
+  }
+
+  &--low {
+    @include colour.blue-accent;
+
+    @include colour.thick-keyline-accent;
+  }
+
+  &__heading {
+    display: inline-block;
+
+    @include typography.font-size(18);
+    @include typography.main-font-weight-bold;
+    @include colour.thick-keyline-dark(bottom);
+  }
+
+  &__text {
+    margin-top: spacing.space(0.5);
+
+    p + p {
+      margin-top: spacing.space(0.25);
+    }
+  }
+
+  &__dismiss {
+  }
+
+  @include media.on-larger-than-mobile {
+    &__heading {
+      margin-right: 10rem;
+    }
+
+    &__dismiss {
+      position: absolute;
+      top: spacing.space(0.25);
+      right: spacing.space(0.25);
+    }
+  }
+}

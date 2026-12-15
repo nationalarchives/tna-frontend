@@ -1,0 +1,74 @@
+{
+  "component": "notification-banner",
+  "fixtures": [
+    {
+      "name": "default",
+      "options": {
+        "id": "notification-1",
+        "text": "Your changes have been saved."
+      },
+      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-1-heading\"><h2 id=\"notification-1-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+    },
+    {
+      "name": "with custom heading",
+      "options": {
+        "id": "notification-2",
+        "heading": "Update",
+        "text": "Your changes have been saved."
+      },
+      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-2-heading\"><h2 id=\"notification-2-heading\" class=\"tna-notification-banner__heading\">Update</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+    },
+    {
+      "name": "with custom heading level",
+      "options": {
+        "id": "notification-3",
+        "headingLevel": 3,
+        "text": "Your changes have been saved."
+      },
+      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-3-heading\"><h3 id=\"notification-3-heading\" class=\"tna-notification-banner__heading\">Notification</h3><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+    },
+    {
+      "name": "with level",
+      "options": {
+        "id": "notification-4",
+        "text": "Your changes have been saved.",
+        "level": "medium"
+      },
+      "html": "<section class=\"tna-notification-banner tna-notification-banner--medium\" aria-labelledby=\"notification-4-heading\"><h2 id=\"notification-4-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+    },
+    {
+      "name": "dismissible",
+      "options": {
+        "id": "notification-5",
+        "text": "There was a problem saving your changes.",
+        "dismiss": {
+          "notificationId": "5",
+          "cookieName": "no_show_notifications",
+          "buttonText": "Dismiss this notification"
+        }
+      },
+      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-5-heading\" data-module=\"tna-notification-banner\" data-cookie-name=\"no_show_notifications\"><h2 id=\"notification-5-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">There was a problem saving your changes.</p><div class=\"tna-button-group tna-!--no-margin-top\"><button class=\"tna-button tna-notification-banner__dismiss tna-!--margin-top-xs tna-!--no-margin-top-large tna-!--no-margin-top-medium tna-button--small tna-button--plain\" type=\"button\" hidden value=\"5\">Dismiss this notification</button></div></section>"
+    },
+    {
+      "name": "with classes",
+      "options": {
+        "id": "notification-6",
+        "text": "Your changes have been saved.",
+        "classes": "custom-class"
+      },
+      "html": "<section class=\"tna-notification-banner custom-class\" aria-labelledby=\"notification-6-heading\"><h2 id=\"notification-6-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+    },
+    {
+      "name": "with attributes",
+      "options": {
+        "id": "notification-7",
+        "text": "Your changes have been saved.",
+        "attributes": {
+          "data-fixturetest-a": "pass",
+          "data-fixturetest2": ""
+        }
+      },
+      "html": "<section class=\"tna-notification-banner\" aria-labelledby=\"notification-7-heading\" data-fixturetest-a=\"pass\" data-fixturetest2><h2 id=\"notification-7-heading\" class=\"tna-notification-banner__heading\">Notification</h2><p class=\"tna-notification-banner__text\">Your changes have been saved.</p></section>"
+    }
+  ]
+}
